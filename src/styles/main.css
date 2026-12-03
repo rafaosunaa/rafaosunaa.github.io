@@ -262,25 +262,6 @@ button { cursor: pointer; }
   .project:first-child .project-label { grid-area: label; border-top: 0; padding: 1.65rem clamp(1.5rem, 4vw, 4rem); }
 }
 .art-wrap { display: block; aspect-ratio: 640/340; position: relative; overflow: hidden; isolation: isolate; background: var(--folio-paper); }
-.art-shutter {
-  position: absolute;
-  z-index: 2;
-  inset: -2% 0 -7%;
-  opacity: 0;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 4px #102e5455);
-}
-.art-shutter::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #17447817 1px, transparent 1px) 50% 50% / 24px 24px,
-    linear-gradient(#17447817 1px, transparent 1px) 50% 50% / 24px 24px,
-    linear-gradient(155deg, #f8f0de, #e8dfcb);
-  clip-path: polygon(0 0, 100% 0, 100% 94%, 96% 95%, 92% 94%, 87% 96%, 83% 95%, 78% 96%, 74% 94%, 70% 95%, 65% 94%, 61% 96%, 57% 96%, 52% 98%, 47% 97%, 43% 99%, 39% 98%, 34% 100%, 30% 98%, 26% 99%, 22% 98%, 17% 99%, 14% 97%, 9% 98%, 5% 96%, 0 97%);
-}
-.project-trigger:focus-visible .art-shutter { visibility: hidden; }
 .project-art, .project-image { display: block; height: 100%; width: 100%; object-fit: cover; }
 .project-art { color: var(--folio-ink); background: radial-gradient(ellipse at 52% 38%, #fcf5e6, #e7e5d8 100%); }
 .art-blueprint, .art-network, .art-connect { background: radial-gradient(ellipse at 52% 38%, #f0f3ee, #d5e0e7 100%); }

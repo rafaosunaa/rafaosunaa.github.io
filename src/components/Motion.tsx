@@ -62,29 +62,12 @@ function observeHeroTitle(root: HTMLElement, isIntroPlaying: () => boolean) {
 
 function animateSectionEdges(root: HTMLElement) {
   for (const tear of root.querySelectorAll<SVGGElement>('.section-tear')) {
-    const edge = tear.ownerSVGElement
     gsap.timeline({
-      scrollTrigger: { trigger: edge, start: 'top bottom', end: 'top 32%', scrub: .4 },
+      scrollTrigger: { trigger: tear.ownerSVGElement, start: 'top bottom', end: 'top 32%', scrub: .4 },
     })
-      .to(tear, { attr: { transform: edge?.parentElement?.classList.contains('work') ? 'scale(1 1.24)' : 'scale(1 1.08)' }, duration: .5, ease: 'sine.inOut' })
+      .to(tear, { attr: { transform: 'scale(1 1.08)' }, duration: .5, ease: 'sine.inOut' })
       .to(tear, { attr: { transform: 'scale(1 1)' }, duration: .5, ease: 'sine.inOut' })
   }
-}
-
-function animateFeaturedArtwork(root: HTMLElement) {
-  const shutter = root.querySelector<HTMLElement>('.art-shutter')
-  if (!shutter) return
-
-  gsap.fromTo(shutter, { yPercent: 0, opacity: 1 }, {
-    yPercent: -105,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: shutter.parentElement,
-      start: 'top 96%',
-      end: 'top 58%',
-      scrub: .25,
-    },
-  })
 }
 
 function animateResumeCircuit(root: HTMLElement) {
@@ -112,7 +95,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
 
     const motion = gsap.context(() => {
       animateSectionEdges(root)
-      animateFeaturedArtwork(root)
       animateResumeCircuit(root)
       for (const item of root.querySelectorAll('[data-reveal]')) {
         if (item.getBoundingClientRect().top <= innerHeight) continue
