@@ -528,10 +528,37 @@ button { cursor: pointer; }
 @media (hover: hover) {
   .terminal-button:hover { box-shadow: inset 0 0 0 1px #ffb38ab3; }
 }
+.terminal-callout {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + .8rem);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #883719;
+  border-radius: 4px;
+  padding: .36rem .63rem;
+  color: #fffaf0;
+  background: var(--hot);
+  box-shadow: 0 2px 0 #883719, 0 4px 8px #102e5433;
+  font: 650 .85rem/1.2 var(--folio-mono);
+  white-space: nowrap;
+}
+.terminal-callout::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #883719;
+}
+.terminal-button:is(:hover, :focus-visible) .terminal-callout { background: #933c1f; }
 .terminal-hint {
   position: absolute;
-  inset: .4rem auto auto 69%;
-  width: clamp(1.35rem, 8cqw, 1.85rem);
+  inset: 30% auto auto 56%;
+  width: clamp(2.15rem, 12cqw, 2.85rem);
 }
 .terminal-hint svg {
   position: relative;
@@ -540,20 +567,22 @@ button { cursor: pointer; }
   aspect-ratio: 1;
   filter: drop-shadow(0 1px 2px #102e5466);
   transform-origin: 5% 5%;
-  animation: terminal-pointer-click 3.2s ease-in-out infinite;
+  animation: terminal-pointer-click 2.35s ease-in-out infinite;
 }
-.terminal-hint::before {
+.terminal-hint::before, .terminal-hint::after {
   content: '';
   position: absolute;
   top: 5%;
   left: 5%;
-  width: .9rem;
+  width: 1.12rem;
   aspect-ratio: 1;
-  border: 1px solid var(--hot-light);
+  border: 2px solid var(--hot-light);
   border-radius: 50%;
+  opacity: 0;
   pointer-events: none;
-  animation: terminal-click-ring 3.2s ease-out infinite;
+  animation: terminal-click-ring 2.35s ease-out infinite;
 }
+.terminal-hint::after { animation-delay: .13s; }
 .orbital[data-running] .terminal-idle { visibility: hidden; }
 .terminal-lines {
   position: absolute;
@@ -570,14 +599,14 @@ button { cursor: pointer; }
 .terminal-name { animation: terminal-type .48s steps(18, end) .32s both; }
 @keyframes terminal-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes terminal-pointer-click {
-  0%, 62%, 100% { transform: translate(4px, -4px); }
+  0%, 67%, 100% { transform: translate(9px, 7px); }
   20%, 36% { transform: translate(0, 0); }
-  28% { transform: scale(.83); }
+  28% { transform: scale(.76); }
 }
 @keyframes terminal-click-ring {
   0%, 25% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
   28% { opacity: .9; transform: translate(-50%, -50%) scale(.45); }
-  47%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55); }
+  54%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
 }
 
 .orbit-location { padding-top: .2rem; }
