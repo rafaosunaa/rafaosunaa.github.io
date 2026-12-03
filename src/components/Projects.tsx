@@ -67,11 +67,12 @@ export function Projects() {
           <a href="#catalogo" className="pill paper-control">{t('Ver todos los proyectos')}</a>
         </div>
         <div className="work-grid" aria-label={t('Proyectos destacados')}>
-          {featured.map(project => (
+          {featured.map((project, index) => (
             <article key={project.id} className="project">
               <button type="button" className="project-trigger" aria-label={`${t("Ver destacado")}: ${t(project.title)}`} onClick={event => openProject(project, event.currentTarget)}>
                 <span className="art-wrap">
                   <Media project={project} />
+                  {index === 0 && <span className="art-shutter" aria-hidden="true"/>}
                   {!project.image && <span className="art-caption">{t('Ilustración conceptual')}</span>}
                   <span className="project-open" aria-hidden="true"><CirclePlus size={23} strokeWidth={1.4}/></span>
                 </span>

@@ -262,6 +262,25 @@ button { cursor: pointer; }
   .project:first-child .project-label { grid-area: label; border-top: 0; padding: 1.65rem clamp(1.5rem, 4vw, 4rem); }
 }
 .art-wrap { display: block; aspect-ratio: 640/340; position: relative; overflow: hidden; isolation: isolate; background: var(--folio-paper); }
+.art-shutter {
+  position: absolute;
+  z-index: 2;
+  inset: -2% 0 -7%;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px #102e5455);
+}
+.art-shutter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #17447817 1px, transparent 1px) 50% 50% / 24px 24px,
+    linear-gradient(#17447817 1px, transparent 1px) 50% 50% / 24px 24px,
+    linear-gradient(155deg, #f8f0de, #e8dfcb);
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 96% 95%, 92% 94%, 87% 96%, 83% 95%, 78% 96%, 74% 94%, 70% 95%, 65% 94%, 61% 96%, 57% 96%, 52% 98%, 47% 97%, 43% 99%, 39% 98%, 34% 100%, 30% 98%, 26% 99%, 22% 98%, 17% 99%, 14% 97%, 9% 98%, 5% 96%, 0 97%);
+}
+.project-trigger:focus-visible .art-shutter { visibility: hidden; }
 .project-art, .project-image { display: block; height: 100%; width: 100%; object-fit: cover; }
 .project-art { color: var(--folio-ink); background: radial-gradient(ellipse at 52% 38%, #fcf5e6, #e7e5d8 100%); }
 .art-blueprint, .art-network, .art-connect { background: radial-gradient(ellipse at 52% 38%, #f0f3ee, #d5e0e7 100%); }
@@ -329,9 +348,58 @@ button { cursor: pointer; }
 .resume-content { display: grid; min-width: 0; gap: clamp(2.8rem, 5.5vw, 5rem); }
 .resume-content h3 { font-size: clamp(2.75rem, 5vw, 5.3rem); margin: 0 0 1rem; }
 .timeline { list-style: none; }
-.timeline > li { display: grid; grid-template-columns: minmax(8.5rem, .7fr) minmax(0, 2.3fr); column-gap: clamp(1rem, 2.6vw, 2rem); padding: 1.12rem 0 1.4rem; border-top: 1px solid var(--folio-rule); }
+.timeline > li {
+  --trace-gap: 1.6rem;
+  --trace-node: 1.75rem;
+  --trace-signal: min(100%, calc(var(--trace-progress, 0) * 750%));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(8.5rem, .7fr) minmax(0, 2.3fr);
+  column-gap: clamp(1rem, 2.6vw, 2rem);
+  padding: 1.12rem 0 1.4rem var(--trace-gap);
+  border-top: 1px solid var(--folio-rule);
+}
+.timeline > li::before, .timeline > li::after {
+  content: '';
+  position: absolute;
+  inset-block: var(--trace-node) calc(-1px - var(--trace-node));
+  inset-inline-start: .25rem;
+  width: 1px;
+  background: var(--folio-rule);
+  pointer-events: none;
+}
+.timeline > li:last-child::before, .timeline > li:last-child::after { inset-block-end: 0; }
+.timeline > li::after {
+  background: var(--hot);
+  transform: scaleY(var(--trace-progress, 0));
+  transform-origin: top;
+}
+.timeline > li > .milestone-date {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin-top: .25rem;
+  font-size: .84rem;
+  color: var(--muted);
+}
+.milestone-date::before, .milestone-date::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--trace-node) - 1.37rem);
+  inset-inline-start: calc(.25rem - var(--trace-gap));
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--hot) var(--trace-signal), var(--folio-rule));
+}
+.milestone-date::before {
+  z-index: 1;
+  width: .55rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--hot) var(--trace-signal), var(--folio-ink));
+  transform: translate(-45%, -50%);
+}
+.milestone-date::after { width: calc(var(--trace-gap) - .55rem); height: 1px; }
 .timeline > li > * { grid-column: 2; }
-.timeline > li > .milestone-date { grid-column: 1; grid-row: 1; align-self: start; margin-top: .25rem; font-size: .84rem; color: var(--muted); }
 .timeline h4 { font-size: clamp(1.2rem, 2.1vw, 1.85rem); font-weight: 630; letter-spacing: -.025em; grid-row: 1; }
 .timeline .organization { font-weight: 630; }
 .timeline ul { list-style: disc; margin-left: 1rem; margin-top: .5rem; }
@@ -379,6 +447,7 @@ button { cursor: pointer; }
   .timeline > li { grid-template-columns: minmax(0, 1fr); }
   .timeline > li > *, .timeline > li > .milestone-date, .timeline h4 { grid-column: 1; grid-row: auto; }
   .timeline > li > .milestone-date { margin: 0 0 .25rem; }
+  .milestone-date::before, .milestone-date::after { top: calc(var(--trace-node) - 1.12rem); }
   .about h2 { max-width: none; font-size: clamp(2.2rem, 8.6vw, 3.6rem); overflow-wrap: normal; }
 }
 
@@ -507,6 +576,4 @@ button { cursor: pointer; }
 .project-name { text-decoration: underline transparent 2px; text-underline-offset: .14em; transition: text-decoration-color .25s; }
 .project-label:hover .project-name, .project-trigger:focus-visible .project-name { text-decoration-color: var(--hot-light); }
 
-.timeline > li > .milestone-date { display: flex; align-items: center; gap: .55rem; }
-.timeline > li > .milestone-date::before { content: ''; flex: none; width: .45rem; height: .45rem; background: var(--hot); transform: rotate(45deg); }
 .chapter-nav a:hover span, .chapter-nav a[aria-current] span { border-color: var(--hot-light); }

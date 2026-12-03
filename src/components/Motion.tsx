@@ -62,11 +62,38 @@ function observeHeroTitle(root: HTMLElement, isIntroPlaying: () => boolean) {
 
 function animateSectionEdges(root: HTMLElement) {
   for (const tear of root.querySelectorAll<SVGGElement>('.section-tear')) {
+    const edge = tear.ownerSVGElement
     gsap.timeline({
-      scrollTrigger: { trigger: tear.ownerSVGElement, start: 'top bottom', end: 'top 32%', scrub: .4 },
+      scrollTrigger: { trigger: edge, start: 'top bottom', end: 'top 32%', scrub: .4 },
     })
-      .to(tear, { attr: { transform: 'scale(1 1.08)' }, duration: .5, ease: 'sine.inOut' })
+      .to(tear, { attr: { transform: edge?.parentElement?.classList.contains('work') ? 'scale(1 1.24)' : 'scale(1 1.08)' }, duration: .5, ease: 'sine.inOut' })
       .to(tear, { attr: { transform: 'scale(1 1)' }, duration: .5, ease: 'sine.inOut' })
+  }
+}
+
+function animateFeaturedArtwork(root: HTMLElement) {
+  const shutter = root.querySelector<HTMLElement>('.art-shutter')
+  if (!shutter) return
+
+  gsap.fromTo(shutter, { yPercent: 0, opacity: 1 }, {
+    yPercent: -105,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: shutter.parentElement,
+      start: 'top 96%',
+      end: 'top 58%',
+      scrub: .25,
+    },
+  })
+}
+
+function animateResumeCircuit(root: HTMLElement) {
+  for (const milestone of root.querySelectorAll('.timeline > li')) {
+    gsap.fromTo(milestone, { '--trace-progress': 0 }, {
+      '--trace-progress': 1,
+      ease: 'none',
+      scrollTrigger: { trigger: milestone, start: 'top+=28 60%', end: 'bottom+=28 60%', scrub: true },
+    })
   }
 }
 
@@ -85,6 +112,8 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
 
     const motion = gsap.context(() => {
       animateSectionEdges(root)
+      animateFeaturedArtwork(root)
+      animateResumeCircuit(root)
       for (const item of root.querySelectorAll('[data-reveal]')) {
         if (item.getBoundingClientRect().top <= innerHeight) continue
         gsap.from(item, {
@@ -97,7 +126,12 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
         scrollTrigger: { trigger: root.querySelector('.hero'), start: 'top top', end: 'bottom top', scrub: true },
       })
     }, root)
+    const main = root.querySelector('main')
+    const layout = new ResizeObserver(() => ScrollTrigger.refresh(true))
+    if (main) layout.observe(main)
+
     return () => {
+      layout.disconnect()
       document.removeEventListener('portfolio:preloaded', playTitle)
       disposePreloader?.()
       title?.dispose()
