@@ -1,7 +1,7 @@
 import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
-import { useEffect, useRef, useState } from 'react'
-import { CirclePlus, CodeXml, FileText, GitFork, Play, Search, X } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { CirclePlus, CodeXml, FileText, GitFork, Play, X } from 'lucide-react'
 import { categories, projects } from '../data/projects'
 import type { Category, Project } from '../data/projects'
 import { ProjectArtwork } from './Artwork'
@@ -48,11 +48,27 @@ export function Projects() {
     setSelected(project)
   }
 
-  useEffect(() => {
-    if (!selected || !dialog.current) return
-    dialog.current.showModal()
+  useLayoutEffect(() => {
+    const panel = dialog.current
+    if (!selected || !panel) return
+
+    const source = trigger.current?.getBoundingClientRect()
     document.body.classList.add('dialog-open')
+    panel.showModal()
+    let opening: Animation | undefined
+    if (source?.width && source.height) {
+      const target = panel.getBoundingClientRect()
+      const x = Math.min(innerWidth, Math.max(0, source.left + source.width / 2)) - (target.left + target.width / 2)
+      const y = Math.min(innerHeight, Math.max(0, source.top + source.height / 2)) - (target.top + target.height / 2)
+      const scale = Math.max(.64, Math.min(.9, source.width / target.width, source.height / target.height))
+      opening = panel.animate(
+        [{ transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .35 }, { transform: 'none', opacity: 1 }],
+        { duration: 360, easing: 'cubic-bezier(.22,.68,.23,1)' },
+      )
+    }
+
     return () => {
+      opening?.cancel()
       document.body.classList.remove('dialog-open')
     }
   }, [selected])
@@ -86,16 +102,18 @@ export function Projects() {
         <section className="catalog" id="catalogo" aria-labelledby="catalog-title">
           <div className="catalog-heading">
             <h3 id="catalog-title">{t('Todos los proyectos')}</h3>
+          <div className="catalog-console">
             <label className="catalog-search">
-              <Search size={18} aria-hidden="true"/>
+              <span className="catalog-prompt" aria-hidden="true">&gt;</span>
               <input type="search" placeholder={t('Buscar proyectos')} value={query} onChange={event => setQuery(event.currentTarget.value)} />
               <span className="sr-only">{t('Buscar proyectos')}</span>
             </label>
+            <p className="catalog-count" role="status">{visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}</p>
+          </div>
           </div>
           <div className="filters" role="group" aria-label={t('Filtrar proyectos')}>
             {filters.map(filter => <button type="button" className="paper-control" key={filter} aria-pressed={category === filter} onClick={() => setCategory(filter)}>{t(filter)}</button>)}
           </div>
-          <p className="catalog-count" role="status">{visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}</p>
           {visible.length > 0 ? <ul className="catalog-list" key={category}>
             {visible.map(project => <li key={project.id}>
               <button type="button" className="catalog-entry" onClick={event => openProject(project, event.currentTarget)}>
@@ -112,7 +130,7 @@ export function Projects() {
           </div>}
         </section>
       </div>
-      <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} onClose={() => { setSelected(null); trigger.current?.focus() }}>
+      <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} onClose={() => { setSelected(null); trigger.current?.focus({ preventScroll: true }) }}>
         {selected && <div className="dialog-content">
           <button type="button" className="dialog-close paper-control" aria-label={t('Cerrar proyecto')} autoFocus onClick={() => dialog.current?.close()}><X size={22}/></button>
           <figure className="dialog-art">
