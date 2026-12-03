@@ -42,13 +42,15 @@
   <g fill="#b8d2e8" stroke="none">
     <circle cx="135" cy="169" r="2"/><circle cx="142" cy="169" r="2"/><circle cx="149" cy="169" r="2"/>
   </g>
-  <path d="m137 188 5 4-5 4m9 0h7" fill="none" stroke="#f8f0de" stroke-width="2"/>
-  <g fill="none" stroke="#b8d2e8">
-    <path d="M138 206h15m6 0h62M138 216h35m6 0h62M138 226h19m6 0h40" opacity=".67"/>
-    <path d="M138 236h15m6 0h32" opacity=".42"/>
-    <path class="computer-output" d="M159 192h49" pathLength="1"/>
+  <g class="terminal-idle">
+    <path d="m137 188 5 4-5 4m9 0h7" fill="none" stroke="#f8f0de" stroke-width="2"/>
+    <g fill="none" stroke="#b8d2e8">
+      <path d="M138 206h15m6 0h62M138 216h35m6 0h62M138 226h19m6 0h40" opacity=".67"/>
+      <path d="M138 236h15m6 0h32" opacity=".42"/>
+      <path class="computer-output" d="M159 192h49" pathLength="1"/>
+    </g>
+    <rect class="computer-cursor" x="213" y="188" width="5" height="8" rx="1" fill="#ffb38a" stroke="none"/>
   </g>
-  <rect class="computer-cursor" x="213" y="188" width="5" height="8" rx="1" fill="#ffb38a" stroke="none"/>
   <path d="M189 274h46" stroke="#819bb3"/>
   <circle cx="292" cy="274" r="2.5" fill="#b24a25" stroke="none"/>
 

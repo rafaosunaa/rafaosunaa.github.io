@@ -228,14 +228,30 @@ button { cursor: pointer; }
 .work h2, .resume h2, .contact h2 { margin: 0; font-size: clamp(3.5rem, 8vw, 9rem); }
 .filters { display: flex; flex-wrap: wrap; gap: .42rem; }
 .filters button {
-  padding: .55rem .74rem;
+  padding: .55rem .74rem .55rem 1.6rem;
   min-height: 2.75rem;
   font: 500 .9rem var(--folio-mono);
+}
+.filters button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: .65rem;
+  width: .44rem;
+  aspect-ratio: 1;
+  border: 1px solid #8a7962;
+  transform: translateY(-50%);
+  transition: background-color .18s, box-shadow .18s;
 }
 .filters button[aria-pressed="true"] {
   background: #e3edf6;
   border-color: #8babc7;
   box-shadow: inset 0 -3px #5f86ad, 0 2px 4px #102e5438;
+}
+.filters button[aria-pressed="true"]::before {
+  border-color: var(--hot);
+  background: var(--hot);
+  box-shadow: 0 0 0 2px #b24a2524;
 }
 .work-grid {
   display: grid;
@@ -403,6 +419,20 @@ button { cursor: pointer; }
 .email { font-size: clamp(1.2rem, 3.8vw, 3.6rem); font-weight: 560; line-height: 1.15; letter-spacing: -.025em; text-decoration: underline 1px var(--hot-light); text-underline-offset: .19em; overflow-wrap: anywhere; }
 .email:hover { color: var(--light-ink); }
 .copy-button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
+.copy-confirmation {
+  position: absolute;
+  inset: calc(100% + .35rem) 0 auto auto;
+  z-index: 1;
+  width: max-content;
+  border: 1px solid #b7a98f;
+  border-radius: 3px;
+  padding: .19rem .43rem;
+  color: var(--deep-ink);
+  background: var(--folio-paper);
+  font: 500 .85rem/1.2 var(--folio-mono);
+  pointer-events: none;
+  animation: feedback-in .18s ease-out both;
+}
 .copy-status { color: var(--inverse-muted); min-height: 1.2rem; font: 400 .875rem var(--folio-mono); margin-top: .45rem; }
 .contact .link-row { gap: .55rem 1.15rem; margin-top: .65rem; }
 .contact .link-row .pill { border: 0; background: none; box-shadow: none; color: var(--inverse-muted); padding-inline: 0; transform: none; }
@@ -444,7 +474,8 @@ button { cursor: pointer; }
 .catalog-search input::placeholder { color: var(--inverse-muted); }
 .catalog-search input:focus { outline: none; }
 .catalog-count { margin: 1.05rem 0 .6rem; color: var(--inverse-muted); font: 400 .875rem var(--folio-mono); }
-.catalog-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.6rem); }
+.catalog-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 3vw, 2.6rem); animation: feedback-in .23s ease-out both; }
+@keyframes feedback-in { from { opacity: .35; } to { opacity: 1; } }
 .catalog-list li { border-bottom: 1px solid var(--inverse-rule); }
 .catalog-list li:nth-child(-n+2) { border-top: 1px solid var(--inverse-rule); }
 .catalog-entry { display: flex; align-items: center; justify-content: space-between; gap: .85rem; width: 100%; height: 100%; padding: .7rem .45rem; min-height: 4.8rem; text-align: left; transition: color .24s, background .24s; }
@@ -471,7 +502,46 @@ button { cursor: pointer; }
 .header-controls { display: flex; align-items: center; gap: clamp(.65rem, 2vw, 2rem); }
 .language-select { min-height: 2.75rem; padding: .35rem .6rem; font: 500 .875rem var(--folio-mono); }
 
+.orbital { position: relative; container-type: inline-size; }
 .orbital svg { display: block; width: 100%; height: auto; aspect-ratio: 500 / 475; }
+.terminal-button {
+  position: absolute;
+  /* Match the screen bounds (122, 159, 182, 104) in the 500 × 475 SVG. */
+  inset: 33.47% 39.2% 44.63% 24.4%;
+  border-radius: 4px;
+  color: var(--folio-paper);
+  text-align: left;
+  touch-action: manipulation;
+}
+.terminal-button:focus-visible { outline: 2px solid var(--hot-light); outline-offset: -2px; }
+@media (hover: hover) {
+  .terminal-button:hover { box-shadow: inset 0 0 0 1px #ffb38ab3; }
+}
+.terminal-hint {
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  color: var(--hot-light);
+  font: 600 clamp(.7rem, 4.1cqw, .95rem)/1 var(--folio-mono);
+  animation: terminal-hint 3s ease-in-out infinite;
+}
+.terminal-button:is(:hover, :focus-visible) .terminal-hint { animation: none; }
+.orbital[data-running] .terminal-idle { visibility: hidden; }
+.terminal-lines {
+  position: absolute;
+  inset: 24% 8% 12%;
+  display: grid;
+  align-content: start;
+  gap: .14em;
+  font: 500 3.35cqw/1.12 var(--folio-mono);
+}
+.terminal-command {
+  color: var(--hot-light);
+  animation: terminal-type .28s steps(8, end) both;
+}
+.terminal-name { animation: terminal-type .48s steps(18, end) .32s both; }
+@keyframes terminal-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes terminal-hint { 50% { opacity: .45; } }
 
 .orbit-location { padding-top: .2rem; }
 

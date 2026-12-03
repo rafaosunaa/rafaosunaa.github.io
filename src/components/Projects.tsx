@@ -96,7 +96,7 @@ export function Projects() {
             {filters.map(filter => <button type="button" className="paper-control" key={filter} aria-pressed={category === filter} onClick={() => setCategory(filter)}>{t(filter)}</button>)}
           </div>
           <p className="catalog-count" role="status">{visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}</p>
-          {visible.length > 0 ? <ul className="catalog-list">
+          {visible.length > 0 ? <ul className="catalog-list" key={category}>
             {visible.map(project => <li key={project.id}>
               <button type="button" className="catalog-entry" onClick={event => openProject(project, event.currentTarget)}>
                 <span>

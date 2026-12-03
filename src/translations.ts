@@ -15,6 +15,8 @@ const rows = [
 ['Correo copiado.','Email address copied.','Adresse e-mail copiée.'],
 ['Puedes seleccionar y copiar la dirección de correo.','You can select and copy the email address.','Vous pouvez sélectionner et copier l’adresse e-mail.'],
 ['Copiar correo','Copy email address','Copier l’adresse e-mail'],
+['Copiado','Copied','Copié'],
+['Ejecutar whoami en el terminal','Run whoami in the terminal','Exécuter whoami dans le terminal'],
 ['Descargar código fuente','Download source code','Télécharger le code source'],
 ['Volver arriba','Back to top','Retour en haut'],
 ['Saltar al contenido','Skip to content','Aller au contenu'],

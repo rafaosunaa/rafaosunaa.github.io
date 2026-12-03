@@ -152,12 +152,19 @@ function About() {
 function Contact() {
   const { t } = useLanguage()
   const [copyStatus, setCopyStatus] = useState('')
+  const copyTimer = useRef<number | undefined>(undefined)
+  const copied = copyStatus === 'Correo copiado.'
+  useEffect(() => () => window.clearTimeout(copyTimer.current), [])
+
   async function copyEmail() {
     if (!personal.email) return
     try {
       await navigator.clipboard.writeText(personal.email)
+      window.clearTimeout(copyTimer.current)
       setCopyStatus('Correo copiado.')
+      copyTimer.current = window.setTimeout(() => setCopyStatus(''), 2400)
     } catch {
+      window.clearTimeout(copyTimer.current)
       setCopyStatus('Puedes seleccionar y copiar la dirección de correo.')
     }
   }
@@ -168,9 +175,11 @@ function Contact() {
       <h2 data-reveal>{t('Hablemos')}<span className="accent">.</span></h2>
       {personal.email && <div className="email-line">
         <a className="email" href={`mailto:${personal.email}`}>{personal.email}</a>
-        <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} title={t('Copiar correo')}>{copyStatus === 'Correo copiado.' ? <Check size={19}/> : <Copy size={19}/>}</button>
+        <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} title={t('Copiar correo')}>
+          {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
+        </button>
       </div>}
-      <p className="copy-status" role="status">{t(copyStatus)}</p>
+      <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
       <div className="link-row">
         {personal.github && <a className="pill paper-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
         {personal.linkedin && <a className="pill paper-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
