@@ -1,4 +1,4 @@
-import { MapPin, Mouse } from 'lucide-react'
+import { MapPin, MousePointer } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { personal } from '../data/personal'
 import { useLanguage } from '../language'
@@ -24,7 +24,7 @@ export function Orbit({ location }: { location: string }) {
             <div className="orbital" data-running={run !== null ? '' : undefined}>
               <div aria-hidden="true" dangerouslySetInnerHTML={artwork}/>
               <button type="button" className="terminal-button" aria-label={t('Ejecutar whoami en el terminal')} onClick={() => setRun(value => (value ?? 0) + 1)}>
-                {run === null && <span className="terminal-hint" aria-hidden="true"><Mouse size={16} strokeWidth={1.6}/></span>}
+                {run === null && <span className="terminal-hint" aria-hidden="true"><MousePointer size={16} strokeWidth={1.8}/></span>}
                 {run !== null && <span className="terminal-lines" key={run} aria-hidden="true">
                   <span className="terminal-command">&gt; whoami</span>
                   <span className="terminal-name">{personal.name}</span>
