@@ -96,6 +96,20 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
     const motion = gsap.context(() => {
       animateSectionEdges(root)
       animateResumeCircuit(root)
+      const interests = root.querySelector('.about-copy .tags')
+      if (interests?.children.length) {
+        gsap.from(interests.children, {
+          y: 7, opacity: .5, duration: .32, stagger: .07, ease: 'power2.out', clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: interests, start: 'top 91%', once: true },
+        })
+      }
+      const contactLine = root.querySelector('.contact .email-line')
+      if (contactLine) {
+        gsap.to(contactLine, {
+          '--contact-trace': 1, duration: .7, ease: 'power2.out',
+          scrollTrigger: { trigger: contactLine, start: 'top 93%', once: true },
+        })
+      }
       for (const item of root.querySelectorAll('[data-reveal]')) {
         if (item.getBoundingClientRect().top <= innerHeight) continue
         gsap.from(item, {

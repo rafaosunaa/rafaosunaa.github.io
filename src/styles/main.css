@@ -416,6 +416,17 @@ button { cursor: pointer; }
 
 .contact { padding-top: clamp(3.75rem, 7vw, 7.5rem); background: var(--deep-ink); }
 .contact .email-line { display: grid; grid-template-columns: fit-content(calc(100% - 3.55rem)) auto; justify-content: start; align-items: center; gap: .8rem; margin-top: clamp(1.5rem, 3vw, 3rem); border-top: 1px solid var(--inverse-rule); padding-top: clamp(1rem, 2.2vw, 2rem); }
+.contact .email-line { position: relative; --contact-trace: 0; }
+.contact .email-line::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--hot-light);
+  transform: scaleX(var(--contact-trace));
+  transform-origin: left center;
+  pointer-events: none;
+}
 .email { font-size: clamp(1.2rem, 3.8vw, 3.6rem); font-weight: 560; line-height: 1.15; letter-spacing: -.025em; text-decoration: underline 1px var(--hot-light); text-underline-offset: .19em; overflow-wrap: anywhere; }
 .email:hover { color: var(--light-ink); }
 .copy-button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
@@ -519,12 +530,20 @@ button { cursor: pointer; }
 }
 .terminal-hint {
   position: absolute;
-  right: 7%;
-  bottom: 7%;
-  color: var(--hot-light);
-  font: 600 clamp(.7rem, 4.1cqw, .95rem)/1 var(--folio-mono);
+  inset: -.95rem auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: 1px solid #b7a98f;
+  border-radius: 50%;
+  color: var(--hot);
+  background: var(--folio-paper);
+  box-shadow: 0 2px 6px #102e5430;
   animation: terminal-hint 3s ease-in-out infinite;
 }
+.terminal-hint svg { width: 1rem; height: 1rem; aspect-ratio: 1; }
 .terminal-button:is(:hover, :focus-visible) .terminal-hint { animation: none; }
 .orbital[data-running] .terminal-idle { visibility: hidden; }
 .terminal-lines {
@@ -541,7 +560,7 @@ button { cursor: pointer; }
 }
 .terminal-name { animation: terminal-type .48s steps(18, end) .32s both; }
 @keyframes terminal-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes terminal-hint { 50% { opacity: .45; } }
+@keyframes terminal-hint { 50% { transform: translate(-50%, -3px); } }
 
 .orbit-location { padding-top: .2rem; }
 
