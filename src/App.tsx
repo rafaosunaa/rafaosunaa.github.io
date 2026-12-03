@@ -3,6 +3,7 @@ import { Orbit } from './components/Orbit'
 import { SectionEdge } from './components/SectionEdge'
 import { assetUrl } from './assets'
 import { useEffect, useRef, useState } from 'react'
+import type { PointerEvent } from 'react'
 import { ArrowDown, Check, Copy, Download, CodeXml, BriefcaseBusiness, Menu, X } from 'lucide-react'
 import { personal } from './data/personal'
 import { Projects } from './components/Projects'
@@ -62,7 +63,11 @@ function Header() {
           {open ? <X size={20}/> : <Menu size={20}/>}<span>{t(open ? 'Cerrar' : 'Menú')}</span>
         </button>
         <nav id="navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label={t('Navegación principal')}>
-          {navigation.map(([label, href]) => <a key={href} href={href} className="paper-control" aria-current={active === href.slice(1) ? 'location' : undefined} onClick={() => setOpen(false)}>{t(label)}</a>)}
+          {navigation.map(([label, href]) => (
+            <a key={href} href={href} className="paper-control" aria-current={active === href.slice(1) ? 'location' : undefined} onClick={() => setOpen(false)}>
+              <span className="nav-label">{t(label)}</span>
+            </a>
+          ))}
         </nav>
         <LanguageSelector/>
       </div>
@@ -72,6 +77,10 @@ function Header() {
 
 function Hero() {
   const { t } = useLanguage()
+  function releaseKey(event: PointerEvent<HTMLDivElement>) {
+    if (event.isPrimary) event.currentTarget.querySelector('[data-key-pressed]')?.removeAttribute('data-key-pressed')
+  }
+
   return <section className="hero" id="inicio" aria-labelledby="hero-title">
     <div className="shell">
       <div className="hero-title">
@@ -88,7 +97,16 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-role">{t(personal.role)}</p>
           <p className="hero-tagline">{t(personal.tagline)}</p>
-          <div className="hero-actions">
+          <div
+            className="hero-actions"
+            onPointerDown={event => {
+              if (!event.isPrimary || event.pointerType === 'mouse' || !(event.target instanceof Element)) return
+              event.target.closest('.paper-control')?.setAttribute('data-key-pressed', '')
+            }}
+            onPointerUp={releaseKey}
+            onPointerCancel={releaseKey}
+            onPointerLeave={releaseKey}
+          >
             <a className="scroll-link paper-control" href="#proyectos">
               {t('Explorar proyectos')}
               <ArrowDown className="scroll-icon" size={16} aria-hidden="true"/>
