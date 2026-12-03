@@ -530,21 +530,30 @@ button { cursor: pointer; }
 }
 .terminal-hint {
   position: absolute;
-  inset: -.95rem auto auto 50%;
-  display: grid;
-  place-items: center;
-  width: 1.65rem;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border: 1px solid #b7a98f;
-  border-radius: 50%;
-  color: var(--hot);
-  background: var(--folio-paper);
-  box-shadow: 0 2px 6px #102e5430;
-  animation: terminal-hint 3s ease-in-out infinite;
+  inset: .4rem auto auto 69%;
+  width: clamp(1.35rem, 8cqw, 1.85rem);
 }
-.terminal-hint svg { width: 1rem; height: 1rem; aspect-ratio: 1; }
-.terminal-button:is(:hover, :focus-visible) .terminal-hint { animation: none; }
+.terminal-hint svg {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 1px 2px #102e5466);
+  transform-origin: 5% 5%;
+  animation: terminal-pointer-click 3.2s ease-in-out infinite;
+}
+.terminal-hint::before {
+  content: '';
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: .9rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--hot-light);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: terminal-click-ring 3.2s ease-out infinite;
+}
 .orbital[data-running] .terminal-idle { visibility: hidden; }
 .terminal-lines {
   position: absolute;
@@ -560,7 +569,16 @@ button { cursor: pointer; }
 }
 .terminal-name { animation: terminal-type .48s steps(18, end) .32s both; }
 @keyframes terminal-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes terminal-hint { 50% { transform: translate(-50%, -3px); } }
+@keyframes terminal-pointer-click {
+  0%, 62%, 100% { transform: translate(4px, -4px); }
+  20%, 36% { transform: translate(0, 0); }
+  28% { transform: scale(.83); }
+}
+@keyframes terminal-click-ring {
+  0%, 25% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  28% { opacity: .9; transform: translate(-50%, -50%) scale(.45); }
+  47%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55); }
+}
 
 .orbit-location { padding-top: .2rem; }
 
