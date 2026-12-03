@@ -407,12 +407,21 @@ button { cursor: pointer; }
 .orbit-cross { --orbit-duration: 5s; animation-name: orbit-cross-turn; }
 .orbit-cross.two { animation-direction: reverse; }
 .orbit-guides { --orbit-duration: 32s; animation-name: orbit-turn; }
-.planet-glow { --orbit-duration: 9s; animation-name: orbit-turn; }
-.planet-mesh { --orbit-duration: 9s; animation-name: orbit-turn; }
 .orbit-rings { --orbit-duration: 10s; animation-name: orbit-tilt; animation-timing-function: ease-in-out; }
 .orbit-stars { --orbit-duration: 18s; animation-name: orbit-turn; animation-direction: reverse; }
-.planet-satellite { --orbit-duration: 6s; animation-name: orbit-turn; }
-.planet-satellite.second { --orbit-duration: 11s; animation-direction: reverse; }
+.orbit-satellite { --orbit-duration: 6s; animation-name: orbit-turn; }
+.orbit-satellite.second { --orbit-duration: 11s; animation-direction: reverse; }
+
+.computer-cursor { animation: computer-blink 1.15s step-end infinite; }
+.computer-output { stroke-dasharray: 1; animation: computer-type 4s steps(14, end) infinite; }
+.computer-status { animation: computer-status 3s ease-in-out infinite; }
+
+@keyframes computer-blink { 50% { opacity: 0; } }
+@keyframes computer-type {
+  0% { stroke-dashoffset: 1; }
+  36%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes computer-status { 50% { opacity: .35; } }
 
 @keyframes orbit-turn { to { transform: rotate(1turn); } }
 @keyframes orbit-float { 50% { transform: translateY(-10px) rotate(4deg); } }
