@@ -17,7 +17,6 @@ const rows = [
 ['Copiar correo','Copy email address','Copier l’adresse e-mail'],
 ['Copiado','Copied','Copié'],
 ['Ejecutar whoami en el terminal','Run whoami in the terminal','Exécuter whoami dans le terminal'],
-['Pulsa aquí','Click here','Cliquez ici'],
 ['Descargar código fuente','Download source code','Télécharger le code source'],
 ['Volver arriba','Back to top','Retour en haut'],
 ['Saltar al contenido','Skip to content','Aller au contenu'],
