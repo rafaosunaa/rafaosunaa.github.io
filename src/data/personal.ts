@@ -11,7 +11,6 @@ export interface Personal {
   email?: string
   github?: string
   linkedin?: string
-  cv?: string
   photo?: string
 }
 
@@ -28,5 +27,4 @@ export const personal: Personal = {
   email: 'rafaelosunaventura@gmail.com',
   github: 'https://github.com/rafaosunaa',
   linkedin: 'https://www.linkedin.com/in/rafael-osuna-ventura/',
-  cv: '/rafael-osuna-ventura-cv.pdf',
 }

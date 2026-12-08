@@ -101,7 +101,7 @@ function Hero() {
             className="hero-actions"
             onPointerDown={event => {
               if (!event.isPrimary || event.pointerType === 'mouse' || !(event.target instanceof Element)) return
-              event.target.closest('.paper-control')?.setAttribute('data-key-pressed', '')
+              event.target.closest('.paper-control:not(:disabled)')?.setAttribute('data-key-pressed', '')
             }}
             onPointerUp={releaseKey}
             onPointerCancel={releaseKey}
@@ -127,7 +127,7 @@ function Hero() {
 
 function DownloadCV() {
   const { t } = useLanguage()
-  return personal.cv && <a className="pill paper-control" href={assetUrl(personal.cv)} download><Download size={17}/> {t('Descargar CV')}</a>
+  return <button type="button" className="pill paper-control" disabled><Download size={17} aria-hidden="true"/> {t('Descargar CV')}</button>
 }
 
 function About() {
