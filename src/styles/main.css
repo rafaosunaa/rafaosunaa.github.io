@@ -226,7 +226,7 @@ button { cursor: pointer; }
 .section-tear-face { fill: var(--edge-source); }
 .section-tear-backing {
   fill: #fffaf0;
-  filter: drop-shadow(0 2px 2px #102e5440);
+  filter: drop-shadow(0 var(--edge-shadow-y, 2px) var(--edge-shadow-blur, 2px) #102e5455);
 }
 
 .work, .about, .resume { padding-block: clamp(3.75rem, 7vw, 7.5rem); }
@@ -239,6 +239,17 @@ button { cursor: pointer; }
   background: repeating-linear-gradient(90deg, transparent 0 31px, #d8e9fa24 31px 32px),
     repeating-linear-gradient(0deg, transparent 0 31px, #d8e9fa24 31px 32px);
   mask-image: radial-gradient(ellipse at 74% 0%, #000 0%, transparent 76%);
+  opacity: var(--work-grid-strength, 1);
+  pointer-events: none;
+}
+.work::after, .contact::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  height: clamp(7rem, 19vw, 17rem);
+  background: linear-gradient(180deg, #6f9bc166, transparent);
+  opacity: var(--edge-light, 0);
   pointer-events: none;
 }
 .work-heading { display: flex; justify-content: space-between; align-items: end; gap: .85rem 1.5rem; flex-wrap: wrap; margin: .65rem 0 clamp(1.6rem, 3.5vw, 3.25rem); }
@@ -361,6 +372,42 @@ button { cursor: pointer; }
 }
 
 .resume { background: var(--paper-secondary); }
+.resume > .shell { position: relative; }
+.resume-connector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.resume-connector path {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.resume-end {
+  --end-signal: 0;
+  --end-color: color-mix(in srgb, var(--hot) calc(var(--end-signal) * 100%), var(--folio-rule));
+  position: relative;
+  height: 1px;
+  margin-top: clamp(2.4rem, 5vw, 5.2rem);
+  background: linear-gradient(90deg, var(--end-color), transparent min(46%, 28rem));
+}
+.resume-end::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: .56rem;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid var(--end-color);
+  background: color-mix(in srgb, var(--hot) calc(var(--end-signal) * 100%), var(--paper-secondary));
+  box-shadow: 0 0 0 calc(var(--end-signal) * 4px) #b24a2529;
+}
 .resume h2, .contact h2 { margin-top: .68rem; }
 .resume-layout { display: grid; grid-template-columns: minmax(10rem, .55fr) minmax(0, 2.3fr); gap: clamp(1.4rem, 4.5vw, 5rem); margin-top: clamp(1.5rem, 3.6vw, 3.5rem); padding-top: clamp(1.4rem, 2.8vw, 2.5rem); border-top: 1px solid var(--folio-rule); }
 .chapter-nav { display: grid; align-self: start; position: sticky; top: 7rem; border-top: 1px solid var(--folio-rule); border-left: 1px solid var(--folio-rule); }
@@ -447,6 +494,7 @@ button { cursor: pointer; }
 .accordion ul:not(.tags) { list-style: disc; padding-left: 1.5rem; color: var(--muted); }
 
 .contact { padding-top: clamp(3.75rem, 7vw, 7.5rem); background: var(--deep-ink); }
+.contact::before { background: linear-gradient(180deg, #507ba459, transparent); }
 .contact .email-line { display: grid; grid-template-columns: fit-content(calc(100% - 3.55rem)) auto; justify-content: start; align-items: center; gap: .8rem; margin-top: clamp(1.5rem, 3vw, 3rem); border-top: 1px solid var(--inverse-rule); padding-top: clamp(1rem, 2.2vw, 2rem); }
 .contact .email-line { position: relative; --contact-trace: 0; }
 .contact .email-line::before {

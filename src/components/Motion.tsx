@@ -80,6 +80,66 @@ function animateResumeCircuit(root: HTMLElement) {
   }
 }
 
+function animateSectionHandoffs(root: HTMLElement) {
+  const work = root.querySelector('.work')
+  if (work) {
+    gsap.fromTo(work, { '--work-grid-strength': .36, '--edge-light': 1 }, {
+      '--work-grid-strength': 1, '--edge-light': 0, ease: 'none',
+      scrollTrigger: { trigger: work, start: 'top bottom', end: 'top 47%', scrub: .22 },
+    })
+  }
+
+  const about = root.querySelector('.about')
+  if (about) {
+    gsap.fromTo(about, { '--edge-shadow-y': '8px', '--edge-shadow-blur': '7px' }, {
+      '--edge-shadow-y': '2px', '--edge-shadow-blur': '2px', ease: 'none',
+      scrollTrigger: { trigger: about, start: 'top bottom', end: 'top 44%', scrub: .22 },
+    })
+  }
+
+  const contact = root.querySelector('.contact')
+  const endpoint = root.querySelector('.resume-end')
+  if (contact && endpoint) {
+    gsap.timeline({
+      scrollTrigger: { trigger: contact, start: 'top 96%', end: 'clamp(top 46%)', scrub: .22 },
+    })
+      .to(endpoint, { '--end-signal': 1, duration: .45, ease: 'none' })
+      .fromTo(contact, { '--edge-light': .95 }, { '--edge-light': 0, duration: .7, ease: 'none' }, '<.18')
+  }
+}
+
+function connectResumeTitle(root: HTMLElement) {
+  const svg = root.querySelector('.resume-connector')
+  const path = svg?.querySelector('path')
+  const title = root.querySelector('#resume-title')
+  const layout = root.querySelector('.resume-layout')
+  const first = root.querySelector<HTMLElement>('#experiencia .timeline > li:first-child')
+  if (!svg || !path || !title || !layout || !first) return
+
+  const drawConnector = () => {
+    const origin = svg.getBoundingClientRect()
+    const heading = title.getBoundingClientRect()
+    const milestone = first.getBoundingClientRect()
+    const trace = getComputedStyle(first, '::before')
+    const startX = heading.left - origin.left + 30
+    const startY = heading.bottom - origin.top + 6
+    const elbowY = layout.getBoundingClientRect().top - origin.top
+    const endX = milestone.left - origin.left + parseFloat(trace.left) + .5
+    const endY = milestone.top - origin.top + first.clientTop + parseFloat(trace.top)
+    const gutterX = endX - 11
+    path.setAttribute('d', `M${startX} ${startY}V${elbowY}H${gutterX}V${endY}H${endX}`)
+  }
+
+  gsap.to(path, {
+    strokeDashoffset: 0,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: title, start: 'top 85%', endTrigger: first, end: 'top 59%', scrub: .22,
+      onRefresh: drawConnector,
+    },
+  })
+}
+
 export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const root = scope.current
@@ -95,6 +155,8 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
 
     const sectionTitles = gsap.matchMedia(root)
     sectionTitles.add('(prefers-reduced-motion: no-preference)', () => {
+      animateSectionHandoffs(root)
+      connectResumeTitle(root)
       for (const heading of root.querySelectorAll('[data-title-reveal]')) {
         gsap.fromTo(heading,
           { clipPath: 'inset(-.12em -.16em 100% -.16em)', opacity: .35 },
@@ -131,14 +193,15 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
       const contactLine = root.querySelector('.contact .email-line')
       if (contactLine) {
         gsap.to(contactLine, {
-          '--contact-trace': 1, duration: .7, ease: 'power2.out',
+          '--contact-trace': 1, delay: .12, duration: .7, ease: 'power2.out',
           scrollTrigger: { trigger: contactLine, start: 'top 93%', once: true },
         })
       }
       for (const item of root.querySelectorAll('[data-reveal]')) {
         if (item.getBoundingClientRect().top <= innerHeight) continue
         gsap.from(item, {
-          y: 12, opacity: .75, duration: .45, ease: 'power2.out', clearProps: 'transform,opacity',
+          y: 12, opacity: .75, delay: item.matches('.about-copy') ? .14 : 0,
+          duration: .45, ease: 'power2.out', clearProps: 'transform,opacity',
           scrollTrigger: { trigger: item, start: 'top 93%', once: true },
         })
       }

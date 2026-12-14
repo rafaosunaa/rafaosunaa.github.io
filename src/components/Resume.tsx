@@ -61,6 +61,9 @@ export function Resume() {
     <section id="trayectoria" className="resume" aria-labelledby="resume-title">
       <SectionEdge/>
       <div className="shell">
+        <svg className="resume-connector" aria-hidden="true" focusable="false">
+          <path pathLength="1"/>
+        </svg>
         <p className="eyebrow"><span className="section-mark"/> {t('Currículum')}</p>
         <h2 id="resume-title" data-title-reveal>{t('Trayectoria')}<span className="accent">.</span></h2>
         <div className="resume-layout">
@@ -68,8 +71,8 @@ export function Resume() {
             {chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} aria-current={active === chapter.id ? 'location' : undefined}><span/>{t(chapter.label)}</a>)}
           </nav>
           <div className="resume-content">
-            <section id="experiencia" data-reveal>
-              <h3>{t('Experiencia')}</h3>
+            <section id="experiencia">
+              <h3 data-reveal>{t('Experiencia')}</h3>
               <Timeline items={[...experience, ...volunteering]}/>
             </section>
             <section id="formacion" data-reveal>
@@ -91,6 +94,7 @@ export function Resume() {
             </section>
           </div>
         </div>
+        <div className="resume-end" aria-hidden="true"/>
       </div>
     </section>
   )
