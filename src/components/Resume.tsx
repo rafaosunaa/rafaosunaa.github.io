@@ -62,7 +62,7 @@ export function Resume() {
       <SectionEdge/>
       <div className="shell">
         <p className="eyebrow"><span className="section-mark"/> {t('Currículum')}</p>
-        <h2 id="resume-title" data-reveal>{t('Trayectoria')}<span className="accent">.</span></h2>
+        <h2 id="resume-title" data-title-reveal>{t('Trayectoria')}<span className="accent">.</span></h2>
         <div className="resume-layout">
           <nav className="chapter-nav" aria-label={t('Capítulos del currículum')}>
             {chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} aria-current={active === chapter.id ? 'location' : undefined}><span/>{t(chapter.label)}</a>)}

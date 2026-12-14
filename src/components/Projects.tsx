@@ -78,8 +78,8 @@ export function Projects() {
       <SectionEdge/>
       <div className="shell">
         <p className="eyebrow"><span className="section-mark"/> {t('Portafolio')}</p>
-        <div className="work-heading" data-reveal>
-          <h2 id="work-title">{t('Proyectos')}<span className="accent">.</span></h2>
+        <div className="work-heading">
+          <h2 id="work-title" data-title-reveal>{t('Proyectos')}<span className="accent">.</span></h2>
           <a href="#catalogo" className="pill paper-control">{t('Ver todos los proyectos')}</a>
         </div>
         <div className="work-grid" aria-label={t('Proyectos destacados')}>

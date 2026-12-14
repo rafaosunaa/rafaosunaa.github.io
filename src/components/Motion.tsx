@@ -93,9 +93,34 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
     document.addEventListener('portfolio:preloaded', playTitle, { once: true })
     const disposePreloader = animatePreloader(root)
 
+    const sectionTitles = gsap.matchMedia(root)
+    sectionTitles.add('(prefers-reduced-motion: no-preference)', () => {
+      for (const heading of root.querySelectorAll('[data-title-reveal]')) {
+        gsap.fromTo(heading,
+          { clipPath: 'inset(-.12em -.16em 100% -.16em)', opacity: .35 },
+          {
+            clipPath: 'inset(-.12em -.16em -.16em -.16em)',
+            opacity: 1,
+            duration: .68,
+            ease: 'power3.out',
+            clearProps: 'clipPath,opacity',
+            scrollTrigger: { trigger: heading, start: 'top 97%', once: true },
+          },
+        )
+      }
+    })
+
     const motion = gsap.context(() => {
       animateSectionEdges(root)
       animateResumeCircuit(root)
+      const header = root.querySelector('.site-header')
+      if (header) {
+        gsap.to(header, {
+          '--reading-progress': 1,
+          ease: 'none',
+          scrollTrigger: { start: 0, end: 'max', scrub: true },
+        })
+      }
       const interests = root.querySelector('.about-copy .tags')
       if (interests?.children.length) {
         gsap.from(interests.children, {
@@ -132,6 +157,7 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
       disposePreloader?.()
       title?.dispose()
       motion.revert()
+      sectionTitles.revert()
     }
   }, [scope])
 }

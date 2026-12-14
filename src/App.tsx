@@ -136,9 +136,9 @@ function About() {
     <SectionEdge/>
     <div className="shell">
       <p className="eyebrow"><span className="section-mark"/> {t('Sobre mí')}</p>
-      <div className="about-grid" data-reveal>
-        <h2 id="about-title">{t(personal.aboutHeadline)}</h2>
-        <div className="about-copy">
+      <div className="about-grid">
+        <h2 id="about-title" data-title-reveal>{t(personal.aboutHeadline)}</h2>
+        <div className="about-copy" data-reveal>
           {personal.photo && <img className="portrait" src={assetUrl(personal.photo)} alt={personal.name} loading="lazy" />}
           <p>{t(personal.bio)}</p>
           <ul className="tags">{personal.interests.map(interest => <li key={interest}>{t(interest)}</li>)}</ul>
@@ -172,7 +172,7 @@ function Contact() {
     <SectionEdge/>
     <div className="shell">
       <p className="eyebrow"><span className="section-mark"/> {t('Contacto')}</p>
-      <h2 data-reveal>{t('Hablemos')}<span className="accent">.</span></h2>
+      <h2 data-title-reveal>{t('Hablemos')}<span className="accent">.</span></h2>
       {personal.email && <div className="email-line">
         <a className="email" href={`mailto:${personal.email}`}>{personal.email}</a>
         <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} title={t('Copiar correo')}>

@@ -73,6 +73,18 @@ button { cursor: pointer; }
 .site-header { position: sticky; z-index: 10; top: 0; background: var(--folio-paper); color: var(--folio-ink); }
 .header-inner { position: relative; min-height: 4.9rem; display: flex; align-items: center; justify-content: space-between; }
 .header-inner::after { content: ''; position: absolute; height: 1px; bottom: 0; inset-inline: var(--pad); background: var(--folio-rule); }
+.header-inner::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  height: 2px;
+  bottom: 0;
+  inset-inline: var(--pad);
+  background: var(--hot);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
 .brand { display: grid; place-items: center; min-height: 2.75rem; }
 .brand img { display: block; width: 3.3rem; height: auto; }
 .main-nav { display: flex; align-items: center; gap: clamp(.4rem, .9vw, .95rem); }
@@ -218,6 +230,17 @@ button { cursor: pointer; }
 }
 
 .work, .about, .resume { padding-block: clamp(3.75rem, 7vw, 7.5rem); }
+.work::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  height: min(41rem, 100%);
+  background: repeating-linear-gradient(90deg, transparent 0 31px, #d8e9fa24 31px 32px),
+    repeating-linear-gradient(0deg, transparent 0 31px, #d8e9fa24 31px 32px);
+  mask-image: radial-gradient(ellipse at 74% 0%, #000 0%, transparent 76%);
+  pointer-events: none;
+}
 .work-heading { display: flex; justify-content: space-between; align-items: end; gap: .85rem 1.5rem; flex-wrap: wrap; margin: .65rem 0 clamp(1.6rem, 3.5vw, 3.25rem); }
 .work h2, .about h2, .resume h2, .contact h2, .catalog-heading h3, .resume-content h3, .dialog-body h3 {
   font-family: var(--display-font);
@@ -279,7 +302,15 @@ button { cursor: pointer; }
     align-items: center;
   }
   .project:first-child .art-wrap { grid-area: illustration; border-left: 1px solid var(--inverse-rule); }
-  .project:first-child .project-label { grid-area: label; border-top: 0; padding: 1.65rem clamp(1.5rem, 4vw, 4rem); }
+  .project:first-child .project-label {
+    grid-area: label;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: 0;
+    padding: 1.65rem clamp(1.5rem, 4vw, 4rem);
+  }
 }
 .art-wrap { display: block; aspect-ratio: 640/340; position: relative; overflow: hidden; isolation: isolate; background: var(--folio-paper); }
 .project-art, .project-image { display: block; height: 100%; width: 100%; object-fit: cover; }
@@ -475,6 +506,15 @@ button { cursor: pointer; }
   .timeline > li > .milestone-date { margin: 0 0 .25rem; }
   .milestone-date::before, .milestone-date::after { top: calc(var(--trace-node) - 1.12rem); }
   .about h2 { max-width: none; font-size: clamp(2.2rem, 8.6vw, 3.6rem); overflow-wrap: normal; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .main-nav.is-open a { animation: nav-item-in .32s var(--motion) backwards; }
+  .main-nav.is-open a:nth-child(2) { animation-delay: .04s; }
+  .main-nav.is-open a:nth-child(3) { animation-delay: .08s; }
+  .main-nav.is-open a:nth-child(4) { animation-delay: .12s; }
+}
+@keyframes nav-item-in {
+  from { opacity: 0; transform: translateY(-6px); }
 }
 
 .catalog { margin-top: clamp(3.5rem, 8vw, 8rem); border-top: 1px solid var(--inverse-rule); padding-top: clamp(1.5rem, 3.3vw, 3rem); }
@@ -716,7 +756,26 @@ button { cursor: pointer; }
 .hero-index .idx { font-style: normal; color: var(--hot); margin-right: .7rem; transition: color .25s; }
 .hero-index a:is(:hover, :focus-visible) .idx { color: var(--hot-light); }
 
-.project-name { text-decoration: underline transparent 2px; text-underline-offset: .14em; transition: text-decoration-color .25s; }
-.project-label:hover .project-name, .project-trigger:focus-visible .project-name { text-decoration-color: var(--hot-light); }
+.project-label {
+  position: relative;
+  transition: background-color .24s var(--motion);
+}
+.project-label::after {
+  content: '';
+  position: absolute;
+  inset: auto auto 0 0;
+  width: min(4.5rem, 24%);
+  height: 2px;
+  background: var(--hot-light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .24s var(--motion);
+  pointer-events: none;
+}
+.project-label:hover, .project-trigger:focus-visible .project-label { background: #d8e9fa0f; }
+.project-label:hover::after, .project-trigger:focus-visible .project-label::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .project-label, .project-label::after { transition: none; }
+}
 
 .chapter-nav a:hover span, .chapter-nav a[aria-current] span { border-color: var(--hot-light); }
