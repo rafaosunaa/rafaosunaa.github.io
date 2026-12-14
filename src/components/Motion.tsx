@@ -83,16 +83,16 @@ function animateResumeCircuit(root: HTMLElement) {
 function animateSectionHandoffs(root: HTMLElement) {
   const work = root.querySelector('.work')
   if (work) {
-    gsap.fromTo(work, { '--work-grid-strength': .36, '--edge-light': 1 }, {
-      '--work-grid-strength': 1, '--edge-light': 0, ease: 'none',
-      scrollTrigger: { trigger: work, start: 'top bottom', end: 'top 47%', scrub: .22 },
+    gsap.fromTo(work, { '--work-grid-strength': .24, '--work-grid-offset': '14px', '--edge-light': 1 }, {
+      '--work-grid-strength': 1, '--work-grid-offset': '0px', '--edge-light': 0, ease: 'sine.inOut',
+      scrollTrigger: { trigger: work, start: 'top bottom', end: 'top 34%', scrub: .24 },
     })
   }
 
   const about = root.querySelector('.about')
   if (about) {
-    gsap.fromTo(about, { '--edge-shadow-y': '8px', '--edge-shadow-blur': '7px' }, {
-      '--edge-shadow-y': '2px', '--edge-shadow-blur': '2px', ease: 'none',
+    gsap.fromTo(about, { '--edge-shadow-y': '9px', '--edge-shadow-blur': '7px', '--edge-shadow-strength': '49%' }, {
+      '--edge-shadow-y': '2px', '--edge-shadow-blur': '2px', '--edge-shadow-strength': '32%', ease: 'none',
       scrollTrigger: { trigger: about, start: 'top bottom', end: 'top 44%', scrub: .22 },
     })
   }
@@ -158,12 +158,17 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
       animateSectionHandoffs(root)
       connectResumeTitle(root)
       for (const heading of root.querySelectorAll('[data-title-reveal]')) {
+        const isProjects = heading.id === 'work-title'
         gsap.fromTo(heading,
-          { clipPath: 'inset(-.12em -.16em 100% -.16em)', opacity: .35 },
+          {
+            clipPath: isProjects ? 'inset(-.12em 100% -.16em -.16em)' : 'inset(-.12em -.16em 100% -.16em)',
+            opacity: .35,
+          },
           {
             clipPath: 'inset(-.12em -.16em -.16em -.16em)',
             opacity: 1,
-            duration: .68,
+            delay: isProjects ? .08 : 0,
+            duration: isProjects ? .8 : .68,
             ease: 'power3.out',
             clearProps: 'clipPath,opacity',
             scrollTrigger: { trigger: heading, start: 'top 97%', once: true },
@@ -193,7 +198,7 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
       const contactLine = root.querySelector('.contact .email-line')
       if (contactLine) {
         gsap.to(contactLine, {
-          '--contact-trace': 1, delay: .12, duration: .7, ease: 'power2.out',
+          '--contact-trace': 1, delay: .12, duration: .83, ease: 'power2.out',
           scrollTrigger: { trigger: contactLine, start: 'top 93%', once: true },
         })
       }

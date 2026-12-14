@@ -226,7 +226,8 @@ button { cursor: pointer; }
 .section-tear-face { fill: var(--edge-source); }
 .section-tear-backing {
   fill: #fffaf0;
-  filter: drop-shadow(0 var(--edge-shadow-y, 2px) var(--edge-shadow-blur, 2px) #102e5455);
+  filter: drop-shadow(0 var(--edge-shadow-y, 2px) var(--edge-shadow-blur, 2px)
+    color-mix(in srgb, #102e54 var(--edge-shadow-strength, 32%), transparent));
 }
 
 .work, .about, .resume { padding-block: clamp(3.75rem, 7vw, 7.5rem); }
@@ -236,8 +237,9 @@ button { cursor: pointer; }
   z-index: -2;
   inset: 0 0 auto;
   height: min(41rem, 100%);
-  background: repeating-linear-gradient(90deg, transparent 0 31px, #d8e9fa24 31px 32px),
-    repeating-linear-gradient(0deg, transparent 0 31px, #d8e9fa24 31px 32px);
+  background: repeating-linear-gradient(90deg, transparent 0 31px, #d8e9fa33 31px 32px),
+    repeating-linear-gradient(0deg, transparent 0 31px, #d8e9fa33 31px 32px);
+  background-position: 0 var(--work-grid-offset, 0px);
   mask-image: radial-gradient(ellipse at 74% 0%, #000 0%, transparent 76%);
   opacity: var(--work-grid-strength, 1);
   pointer-events: none;
@@ -251,6 +253,10 @@ button { cursor: pointer; }
   background: linear-gradient(180deg, #6f9bc166, transparent);
   opacity: var(--edge-light, 0);
   pointer-events: none;
+}
+.work::after {
+  height: clamp(11rem, 25vw, 22rem);
+  background: linear-gradient(180deg, #6f9bc19e, #527fa364 28%, transparent);
 }
 .work-heading { display: flex; justify-content: space-between; align-items: end; gap: .85rem 1.5rem; flex-wrap: wrap; margin: .65rem 0 clamp(1.6rem, 3.5vw, 3.25rem); }
 .work h2, .about h2, .resume h2, .contact h2, .catalog-heading h3, .resume-content h3, .dialog-body h3 {
@@ -383,7 +389,7 @@ button { cursor: pointer; }
 .resume-connector path {
   fill: none;
   stroke: var(--hot);
-  stroke-width: 1.5px;
+  stroke-width: 2px;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -501,7 +507,7 @@ button { cursor: pointer; }
   content: '';
   position: absolute;
   inset: -1px 0 auto;
-  height: 1px;
+  height: 2px;
   background: var(--hot-light);
   transform: scaleX(var(--contact-trace));
   transform-origin: left center;
