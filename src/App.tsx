@@ -1,10 +1,11 @@
 import { LanguageSelector, useLanguage } from './language'
+import { Properties, MailComposer, ConsoleWindow } from './components/Desktop'
 import { Orbit } from './components/Orbit'
 import { SectionEdge } from './components/SectionEdge'
 import { assetUrl } from './assets'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { ArrowDown, Check, Copy, Download, CodeXml, BriefcaseBusiness, Menu, X } from 'lucide-react'
+import { ArrowDown, Check, Copy, Save, CodeXml, BriefcaseBusiness, Menu, X } from 'lucide-react'
 import { personal } from './data/personal'
 import { Projects } from './components/Projects'
 import { Resume } from './components/Resume'
@@ -69,6 +70,7 @@ function Header() {
             </a>
           ))}
         </nav>
+        <ConsoleWindow/>
         <LanguageSelector/>
       </div>
     </div>
@@ -127,7 +129,7 @@ function Hero() {
 
 function DownloadCV() {
   const { t } = useLanguage()
-  return <button type="button" className="pill paper-control" disabled><Download size={17} aria-hidden="true"/> {t('Descargar CV')}</button>
+  return <button type="button" className="pill paper-control" disabled><Save className="disk" size={18} aria-hidden="true"/> {t('Descargar CV')}</button>
 }
 
 function About() {
@@ -137,13 +139,15 @@ function About() {
     <div className="shell">
       <p className="eyebrow"><span className="section-mark"/> {t('Sobre mí')}</p>
       <div className="about-grid">
-        <h2 id="about-title" data-title-reveal>{t(personal.aboutHeadline)}</h2>
-        <div className="about-copy" data-reveal>
-          {personal.photo && <img className="portrait" src={assetUrl(personal.photo)} alt={personal.name} loading="lazy" />}
-          <p>{t(personal.bio)}</p>
-          <ul className="tags">{personal.interests.map(interest => <li key={interest}>{t(interest)}</li>)}</ul>
-          <div className="link-row"><DownloadCV/></div>
+        <div>
+          <h2 id="about-title" data-title-reveal>{t(personal.aboutHeadline)}</h2>
+          <div className="about-copy" data-reveal>
+            {personal.photo && <img className="portrait" src={assetUrl(personal.photo)} alt={personal.name} loading="lazy" />}
+            <p>{t(personal.bio)}</p>
+            <div className="link-row"><DownloadCV/></div>
+          </div>
         </div>
+        <Properties/>
       </div>
     </div>
   </section>
@@ -172,18 +176,23 @@ function Contact() {
     <SectionEdge/>
     <div className="shell">
       <p className="eyebrow"><span className="section-mark"/> {t('Contacto')}</p>
-      <h2 data-title-reveal>{t('Hablemos')}<span className="accent">.</span></h2>
-      {personal.email && <div className="email-line">
-        <a className="email" href={`mailto:${personal.email}`}>{personal.email}</a>
-        <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} title={t('Copiar correo')}>
-          {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
-        </button>
-      </div>}
-      <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
-      <div className="link-row">
-        {personal.github && <a className="pill paper-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
-        {personal.linkedin && <a className="pill paper-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
-        <DownloadCV/>
+      <div className="contact-grid">
+        <div>
+          <h2 data-title-reveal>{t('Hablemos')}<span className="accent">.</span></h2>
+          {personal.email && <div className="email-line">
+            <a className="email" href={`mailto:${personal.email}`}>{personal.email}</a>
+            <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
+              {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
+            </button>
+          </div>}
+          <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
+          <div className="link-row">
+            {personal.github && <a className="pill paper-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
+            {personal.linkedin && <a className="pill paper-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
+            <DownloadCV/>
+          </div>
+        </div>
+        {personal.email && <MailComposer/>}
       </div>
       <div className="footer-bar">
         <span>© {new Date().getFullYear()} {personal.name}</span>

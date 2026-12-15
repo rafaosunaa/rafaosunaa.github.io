@@ -156,6 +156,17 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
     const sectionTitles = gsap.matchMedia(root)
     sectionTitles.add('(prefers-reduced-motion: no-preference)', () => {
       animateSectionHandoffs(root)
+      for (const track of root.querySelectorAll('.edge-wires, .board')) {
+        gsap.fromTo(track, {'--power':0}, {'--power':1,ease:'none',scrollTrigger:{
+          trigger:track,start:'top 96%',end:'top 48%',scrub:.2,
+        }})
+      }
+      for (const caption of root.querySelectorAll('.shell > .eyebrow, .hero-tagline')) {
+        gsap.fromTo(caption, {clipPath:'inset(0 100% 0 0)'}, {
+          clipPath:'inset(0 0% 0 0)', duration:.7, ease:'steps(18)',
+          scrollTrigger:{trigger:caption,start:'top 94%',once:true},
+        })
+      }
       connectResumeTitle(root)
       for (const heading of root.querySelectorAll('[data-title-reveal]')) {
         const isProjects = heading.id === 'work-title'
@@ -186,13 +197,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
           '--reading-progress': 1,
           ease: 'none',
           scrollTrigger: { start: 0, end: 'max', scrub: true },
-        })
-      }
-      const interests = root.querySelector('.about-copy .tags')
-      if (interests?.children.length) {
-        gsap.from(interests.children, {
-          y: 7, opacity: .5, duration: .32, stagger: .07, ease: 'power2.out', clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: interests, start: 'top 91%', once: true },
         })
       }
       const contactLine = root.querySelector('.contact .email-line')

@@ -1,26 +1,43 @@
 import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
-import { CirclePlus, CodeXml, FileText, GitFork, LayoutGrid, List, Play, X } from 'lucide-react'
+import type { KeyboardEvent, PointerEvent } from 'react'
+import {
+  CirclePlus,
+  CodeXml,
+  FileText,
+  GitFork,
+  LayoutGrid,
+  List,
+  Play,
+  X,
+  Square,
+  Minus,
+  Copy,
+  FolderOpen,
+} from 'lucide-react'
 import { categories, projects } from '../data/projects'
 import type { Category, Project } from '../data/projects'
+import { AppPreview } from './AppPreviews'
 import { ProjectFolder, folderName } from './ProjectFolder'
 import { ProjectArtwork } from './Artwork'
 import { SectionEdge } from './SectionEdge'
 
 const filters = ['Todos', ...categories] as const
-const featured = projects.filter(project => project.featured)
+const featured = projects.filter((project) => project.featured)
 
 function searchable(value: string) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
 }
 
 function navigateExplorer(event: KeyboardEvent<HTMLUListElement>) {
   if (!event.key.startsWith('Arrow') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   const grid = event.currentTarget
   const entries = Array.from(grid.querySelectorAll<HTMLButtonElement>('.catalog-entry'))
-  const index = entries.findIndex(entry => entry === event.target)
+  const index = entries.findIndex((entry) => entry === event.target)
   if (index < 0) return
 
   // Use the rendered grid so vertical moves follow the current viewport and view.
@@ -35,13 +52,26 @@ function navigateExplorer(event: KeyboardEvent<HTMLUListElement>) {
 
 function ProjectMeta({ project }: { project: Project }) {
   const { t } = useLanguage()
-  return <span className="project-meta">{t(project.category)}{project.context && ` · ${t(project.context)}`}</span>
+  return (
+    <span className="project-meta">
+      {t(project.category)}
+      {project.context && ` · ${t(project.context)}`}
+    </span>
+  )
 }
 
 function Media({ project }: { project: Project }) {
   const { t } = useLanguage()
   if (project.image) {
-    return <img className="project-image" loading="lazy" decoding="async" src={assetUrl(project.image.src)} alt={t(project.image.alt)} />
+    return (
+      <img
+        className="project-image"
+        loading="lazy"
+        decoding="async"
+        src={assetUrl(project.image.src)}
+        alt={t(project.image.alt)}
+      />
+    )
   }
   return <ProjectArtwork kind={project.artwork} />
 }
@@ -52,19 +82,86 @@ export function Projects() {
   const [folders, setFolders] = useState(true)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<Project | null>(null)
+  const [minimized, setMinimized] = useState<Project[]>([])
+  const savedWindows = useRef(new Map<string, { scroll: number; maximized: boolean; trigger: HTMLButtonElement | null }>())
+  const [maximized, setMaximized] = useState(false)
+  const status = useRef<HTMLSpanElement>(null)
+  const grid = useRef<HTMLUListElement>(null)
+  const previous = useRef(new Map<string, DOMRect>())
+  const drag = useRef<{ x: number; y: number } | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
   const terms = searchable(query.trim()).split(/\s+/).filter(Boolean)
-  const visible = projects.filter(project => {
+  const visible = projects.filter((project) => {
     if (category !== 'Todos' && project.category !== category) return false
     if (!terms.length) return true
-    const termsInProject = [project.title, folderName(project), project.category, project.context ?? '', project.description, ...project.technologies, ...(project.examples ?? [])]
+    const termsInProject = [
+      project.title,
+      folderName(project),
+      project.category,
+      project.context ?? '',
+      project.description,
+      ...project.technologies,
+      ...(project.examples ?? []),
+    ]
     const text = searchable([...termsInProject, ...termsInProject.map(t)].join(' '))
-    return terms.every(term => text.includes(term))
+    return terms.every((term) => text.includes(term))
   })
 
+  function showStatus(project: Project | null) {
+    if (status.current) status.current.textContent = project ? t(project.title) + ' · ' + t(project.category) : ''
+  }
+
+  function snapshot() {
+    previous.current.clear()
+    showStatus(null)
+    if (!folders || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    for (const item of grid.current?.children ?? []) {
+      previous.current.set(item.getAttribute('data-id')!, item.getBoundingClientRect())
+    }
+  }
+
+  useLayoutEffect(() => {
+    if (!previous.current.size) return
+    for (const item of grid.current?.children ?? []) {
+      const old = previous.current.get(item.getAttribute('data-id')!)
+      item.getAnimations().forEach((animation) => animation.cancel())
+      const box = item.getBoundingClientRect()
+      item.animate(
+        [
+          old
+            ? { transform: 'translate(' + (old.x - box.x) + 'px,' + (old.y - box.y) + 'px)' }
+            : { opacity: 0, transform: 'scale(.88)' },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 320, easing: 'cubic-bezier(.2,.72,.26,1)' },
+      )
+    }
+    previous.current.clear()
+  }, [category, query])
+
+  function startDrag(event: PointerEvent<HTMLElement>) {
+    if (maximized || event.button !== 0 || event.pointerType !== 'mouse' || (event.target as Element).closest('button'))
+      return
+    const box = dialog.current!.getBoundingClientRect()
+    drag.current = { x: event.clientX - box.x, y: event.clientY - box.y }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function moveWindow(event: PointerEvent<HTMLElement>) {
+    const panel = dialog.current
+    if (!panel || !drag.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return
+    const left = Math.max(0, Math.min(innerWidth - panel.offsetWidth, event.clientX - drag.current.x))
+    const top = Math.max(0, Math.min(innerHeight - panel.offsetHeight, event.clientY - drag.current.y))
+    panel.style.translate =
+      left - (innerWidth - panel.offsetWidth) / 2 + 'px ' + (top - (innerHeight - panel.offsetHeight) / 2) + 'px'
+  }
+
   function openProject(project: Project, button: HTMLButtonElement) {
-    trigger.current = button
+    const saved = savedWindows.current.get(project.id)
+    trigger.current = button.closest('.window-dock') && saved?.trigger?.isConnected ? saved.trigger : button
+    setMaximized(saved?.maximized ?? false)
+    setMinimized((items) => items.filter((item) => item !== project))
     setSelected(project)
   }
 
@@ -74,20 +171,34 @@ export function Projects() {
 
     const source = trigger.current?.getBoundingClientRect()
     document.body.classList.add('dialog-open')
+    panel.style.translate = ''
     panel.showModal()
+    const saved = savedWindows.current.get(selected.id)
+    if (saved) {
+      panel.querySelector<HTMLElement>('.window-page')!.scrollTop = saved.scroll
+      savedWindows.current.delete(selected.id)
+    }
+    const center = () => {
+      panel.style.translate = ''
+    }
+    window.addEventListener('resize', center)
     let opening: Animation | undefined
     if (source?.width && source.height) {
       const target = panel.getBoundingClientRect()
       const x = Math.min(innerWidth, Math.max(0, source.left + source.width / 2)) - (target.left + target.width / 2)
       const y = Math.min(innerHeight, Math.max(0, source.top + source.height / 2)) - (target.top + target.height / 2)
-      const scale = Math.max(.64, Math.min(.9, source.width / target.width, source.height / target.height))
+      const scale = Math.max(0.64, Math.min(0.9, source.width / target.width, source.height / target.height))
       opening = panel.animate(
-        [{ transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .35 }, { transform: 'none', opacity: 1 }],
+        [
+          { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0.35 },
+          { transform: 'none', opacity: 1 },
+        ],
         { duration: 360, easing: 'cubic-bezier(.22,.68,.23,1)' },
       )
     }
 
     return () => {
+      window.removeEventListener('resize', center)
       opening?.cancel()
       document.body.classList.remove('dialog-open')
     }
@@ -95,25 +206,36 @@ export function Projects() {
 
   return (
     <section className="work dark-section" id="proyectos" aria-labelledby="work-title">
-      <SectionEdge/>
+      <SectionEdge />
       <div className="shell">
-        <p className="eyebrow"><span className="section-mark"/> {t('Portafolio')}</p>
+        <p className="eyebrow">
+          <span className="section-mark" /> {t('Portafolio')}
+        </p>
         <div className="work-heading">
-          <h2 id="work-title" data-title-reveal>{t('Proyectos')}<span className="accent">.</span></h2>
-          <a href="#catalogo" className="pill paper-control">{t('Ver todos los proyectos')}</a>
+          <h2 id="work-title" data-title-reveal>
+            {t('Proyectos')}
+            <span className="accent">.</span>
+          </h2>
+          <a href="#catalogo" className="pill paper-control">
+            {t('Ver todos los proyectos')}
+          </a>
         </div>
         <div className="work-grid" aria-label={t('Proyectos destacados')}>
-          {featured.map(project => (
+          {featured.map((project) => (
             <article key={project.id} className="project">
-              <button type="button" className="project-trigger" aria-label={`${t("Ver destacado")}: ${t(project.title)}`} onClick={event => openProject(project, event.currentTarget)}>
+              <button
+                type="button"
+                className="project-trigger"
+                aria-label={`${t('Ver destacado')}: ${t(project.title)}`}
+                onClick={(event) => openProject(project, event.currentTarget)}
+              >
                 <span className="art-wrap">
-                  <Media project={project} />
-                  {!project.image && <span className="art-caption">{t('Ilustración conceptual')}</span>}
-                  <span className="project-open" aria-hidden="true"><CirclePlus size={23} strokeWidth={1.4}/></span>
+                  <AppPreview project={project} />
                 </span>
                 <span className="project-label">
-                  <ProjectMeta project={project}/>
+                  <ProjectMeta project={project} />
                   <span className="project-name">{t(project.title)}</span>
+                  <span className="demo-caption">{t('Simulación visual')}</span>
                 </span>
               </button>
             </article>
@@ -123,61 +245,266 @@ export function Projects() {
           <div className="catalog-heading">
             <h3 id="catalog-title">{t('Todos los proyectos')}</h3>
             <label className="catalog-search">
-              <span className="catalog-prompt" aria-hidden="true">&gt;</span>
-              <input type="search" placeholder={t('Buscar proyectos')} value={query} onChange={event => setQuery(event.currentTarget.value)} />
+              <span className="catalog-prompt" aria-hidden="true">
+                &gt;
+              </span>
+              <input
+                type="search"
+                placeholder={t('Buscar proyectos')}
+                value={query}
+                onChange={(event) => {
+                  snapshot()
+                  setQuery(event.currentTarget.value)
+                }}
+              />
               <span className="sr-only">{t('Buscar proyectos')}</span>
             </label>
           </div>
           <div className="explorer">
             <div className="catalog-console">
               <div className="catalog-views">
-                <button type="button" aria-label={t('Vista de carpetas')} title={t('Vista de carpetas')} aria-pressed={folders} onClick={() => setFolders(true)}><LayoutGrid size={17}/></button>
-                <button type="button" aria-label={t('Vista de lista')} title={t('Vista de lista')} aria-pressed={!folders} onClick={() => setFolders(false)}><List size={18}/></button>
+                <button
+                  type="button"
+                  aria-label={t('Vista de carpetas')}
+                  title={t('Vista de carpetas')}
+                  aria-pressed={folders}
+                  onClick={() => setFolders(true)}
+                >
+                  <LayoutGrid size={17} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={t('Vista de lista')}
+                  title={t('Vista de lista')}
+                  aria-pressed={!folders}
+                  onClick={() => setFolders(false)}
+                >
+                  <List size={18} />
+                </button>
               </div>
-              <span className="catalog-path" aria-hidden="true">C:\<span>Rafael\</span>{t('Proyectos')}</span>
-              <p className="catalog-count" role="status">{visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}</p>
+              <span className="catalog-path" aria-hidden="true">
+                C:\<span>Rafael\</span>
+                {t('Proyectos')}
+              </span>
+              <p className="catalog-count" role="status">
+                {visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}
+              </p>
             </div>
             <div className="filters" role="group" aria-label={t('Filtrar proyectos')}>
-              {filters.map(filter => <button type="button" key={filter} aria-pressed={category === filter} onClick={() => setCategory(filter)}>{t(filter)}</button>)}
-            </div>
-            {visible.length > 0 ? <ul className={folders ? 'catalog-folders' : 'catalog-list'} key={category} onKeyDown={navigateExplorer}>
-              {visible.map(project => <li key={project.id}>
-                <button type="button" className="catalog-entry" aria-haspopup="dialog" title={folders ? t(project.title) : undefined} onClick={event => openProject(project, event.currentTarget)}>
-                  {folders ? <ProjectFolder project={project}><Media project={project}/></ProjectFolder> : <>
-                    <span><ProjectMeta project={project}/><span className="catalog-name">{t(project.title)}</span></span>
-                    <CirclePlus size={22} strokeWidth={1.4} aria-hidden="true"/>
-                  </>}
+              {filters.map((filter) => (
+                <button
+                  type="button"
+                  key={filter}
+                  aria-pressed={category === filter}
+                  onClick={() => {
+                    if (category !== filter) {
+                      snapshot()
+                      setCategory(filter)
+                    }
+                  }}
+                >
+                  {t(filter)}
                 </button>
-              </li>)}
-            </ul> : <div className="catalog-empty">
-              <p>{t('No hay proyectos que coincidan con la búsqueda.')}</p>
-              <button type="button" className="pill paper-control" onClick={() => { setCategory('Todos'); setQuery('') }}>{t('Restablecer filtros')}</button>
-            </div>}
+              ))}
+            </div>
+            {visible.length > 0 ? (
+              <ul ref={grid} className={folders ? 'catalog-folders' : 'catalog-list'} onKeyDown={navigateExplorer}>
+                {visible.map((project) => (
+                  <li key={project.id} data-id={project.id}>
+                    <button
+                      type="button"
+                      className="catalog-entry"
+                      aria-haspopup="dialog"
+                      title={folders ? t(project.title) : undefined}
+                      onPointerEnter={() => showStatus(project)}
+                      onPointerLeave={() => showStatus(null)}
+                      onFocus={() => showStatus(project)}
+                      onBlur={() => showStatus(null)}
+                      onClick={(event) => openProject(project, event.currentTarget)}
+                    >
+                      {folders ? (
+                        <ProjectFolder project={project}>
+                          <Media project={project} />
+                        </ProjectFolder>
+                      ) : (
+                        <>
+                          <span>
+                            <ProjectMeta project={project} />
+                            <span className="catalog-name">{t(project.title)}</span>
+                          </span>
+                          <CirclePlus size={22} strokeWidth={1.4} aria-hidden="true" />
+                        </>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="catalog-empty">
+                <p>{t('No hay proyectos que coincidan con la búsqueda.')}</p>
+                <button
+                  type="button"
+                  className="pill paper-control"
+                  onClick={() => {
+                    setCategory('Todos')
+                    setQuery('')
+                  }}
+                >
+                  {t('Restablecer filtros')}
+                </button>
+              </div>
+            )}
+            <div className="explorer-status">
+              <FolderOpen size={16} />
+              <span ref={status} />
+              <span>
+                {t(category)} · {visible.length} / {projects.length}
+              </span>
+            </div>
           </div>
         </section>
       </div>
-      <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} onClose={() => { setSelected(null); trigger.current?.focus({ preventScroll: true }) }}>
-        {selected && <div className="dialog-content">
-          <button type="button" className="dialog-close paper-control" aria-label={t('Cerrar proyecto')} autoFocus onClick={() => dialog.current?.close()}><X size={22}/></button>
-          <figure className="dialog-art">
-            <Media project={selected}/>
-            {(!selected.image || selected.image.caption) && <figcaption className="art-caption">{t(selected.image?.caption ?? 'Ilustración conceptual')}</figcaption>}
-          </figure>
-          <div className="dialog-body">
-            <p className="eyebrow">{t(selected.category)}{selected.context && ` · ${t(selected.context)}`}</p>
-            <h3 id="project-dialog-title">{t(selected.title)}</h3>
-            <p>{t(selected.description)}</p>
-            {selected.examples?.length ? <ul className="project-examples">{selected.examples.map(example => <li key={example}>{t(example)}</li>)}</ul> : null}
-            {selected.technologies.length > 0 && <ul className="tags">{selected.technologies.map(technology => <li key={technology}>{t(technology)}</li>)}</ul>}
-            {selected.video && <video controls preload="none" src={assetUrl(selected.video)}><a href={assetUrl(selected.video)}>{t('Descargar vídeo')}</a></video>}
-            <div className="link-row">
-              {selected.github && <a href={selected.github} className="pill paper-control"><GitFork size={17}/> {t('Repositorio')}</a>}
-              {selected.resource && <a href={selected.resource.url} className="pill paper-control"><FileText size={17}/> {t(selected.resource.label)}</a>}
-              {selected.walkthrough && <a href={selected.walkthrough} className="pill paper-control"><Play size={17}/> {t('Ver vídeo')}</a>}
-              {selected.demo && <a href={selected.demo} className="pill paper-control"><CodeXml size={17}/> {t('Demo')}</a>}
+      {minimized.length > 0 && (
+        <div className="window-dock">
+          {minimized.map((project) => (
+            <button
+              type="button"
+              className="os-key"
+              key={project.id}
+              aria-label={t('Restaurar') + ' ' + t(project.title)}
+              onClick={(event) => openProject(project, event.currentTarget)}
+            >
+              <FolderOpen size={16} />
+              {t(folderName(project))}
+            </button>
+          ))}
+        </div>
+      )}
+      <dialog
+        ref={dialog}
+        className={'project-dialog os-frame' + (maximized ? ' maximized' : '')}
+        aria-labelledby="project-dialog-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close()
+        }}
+        onClose={() => {
+          setSelected(null)
+          ;(trigger.current?.isConnected ? trigger.current : grid.current?.querySelector('button'))?.focus({
+            preventScroll: true,
+          })
+        }}
+      >
+        {selected && (
+          <div className="dialog-content">
+            <div
+              className="title-strip window-handle"
+              onPointerDown={startDrag}
+              onPointerMove={moveWindow}
+              onLostPointerCapture={() => {
+                drag.current = null
+              }}
+            >
+              <FolderOpen size={17} />
+              <span>{t(folderName(selected))}</span>
+              <button
+                type="button"
+                className="os-key"
+                aria-label={t('Minimizar')}
+                data-tip={t('Minimizar')}
+                onClick={() => {
+                  savedWindows.current.set(selected.id, {
+                    scroll: dialog.current!.querySelector('.window-page')!.scrollTop,
+                    maximized,
+                    trigger: trigger.current,
+                  })
+                  setMinimized((items) => [...items, selected])
+                  dialog.current?.close()
+                }}
+              >
+                <Minus size={17} />
+              </button>
+              <button
+                type="button"
+                className="os-key"
+                aria-label={t(maximized ? 'Restaurar' : 'Maximizar')}
+                data-tip={t(maximized ? 'Restaurar' : 'Maximizar')}
+                onClick={() => {
+                  dialog.current!.style.translate = ''
+                  setMaximized(!maximized)
+                }}
+              >
+                {maximized ? <Copy size={15} /> : <Square size={15} />}
+              </button>
+              <button
+                type="button"
+                className="dialog-close os-key"
+                aria-label={t('Cerrar proyecto')}
+                data-tip={t('Cerrar')}
+                autoFocus
+                onClick={() => dialog.current?.close()}
+              >
+                <X size={19} />
+              </button>
+            </div>
+            <div className="window-page">
+              <figure className="dialog-art">
+                <Media project={selected} />
+                {(!selected.image || selected.image.caption) && (
+                  <figcaption className="art-caption">{t(selected.image?.caption ?? 'Ilustración conceptual')}</figcaption>
+                )}
+              </figure>
+              <div className="dialog-body">
+                <p className="eyebrow">
+                  {t(selected.category)}
+                  {selected.context && ` · ${t(selected.context)}`}
+                </p>
+                <h3 id="project-dialog-title">{t(selected.title)}</h3>
+                <p>{t(selected.description)}</p>
+                {selected.examples?.length ? (
+                  <ul className="project-examples">
+                    {selected.examples.map((example) => (
+                      <li key={example}>{t(example)}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {selected.technologies.length > 0 && (
+                  <ul className="tags">
+                    {selected.technologies.map((technology) => (
+                      <li key={technology}>{t(technology)}</li>
+                    ))}
+                  </ul>
+                )}
+                {selected.video && (
+                  <video controls preload="none" src={assetUrl(selected.video)}>
+                    <a href={assetUrl(selected.video)}>{t('Descargar vídeo')}</a>
+                  </video>
+                )}
+                <div className="link-row">
+                  {selected.github && (
+                    <a href={selected.github} className="pill paper-control">
+                      <GitFork size={17} /> {t('Repositorio')}
+                    </a>
+                  )}
+                  {selected.resource && (
+                    <a href={selected.resource.url} className="pill paper-control">
+                      <FileText size={17} /> {t(selected.resource.label)}
+                    </a>
+                  )}
+                  {selected.walkthrough && (
+                    <a href={selected.walkthrough} className="pill paper-control">
+                      <Play size={17} /> {t('Ver vídeo')}
+                    </a>
+                  )}
+                  {selected.demo && (
+                    <a href={selected.demo} className="pill paper-control">
+                      <CodeXml size={17} /> {t('Demo')}
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
-        </div>}
+        )}
       </dialog>
     </section>
   )

@@ -30,6 +30,10 @@ export function SectionEdge() {
         <path className="section-tear-backing" d={backing}/>
         <path className="section-tear-face" d={face}/>
       </g>
+      <g className="edge-wires" fill="none" stroke="var(--hot)" strokeWidth="1.8">
+        <path pathLength="1" d="M122 0v9l12 12h65l13 13v22M134 0v5l10 10h61l15 15v20"/>
+        <circle cx="212" cy="56" r="3"/><circle cx="220" cy="50" r="2"/>
+      </g>
     </svg>
   )
 }

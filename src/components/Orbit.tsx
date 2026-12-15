@@ -22,6 +22,10 @@ export function Orbit({ location }: { location: string }) {
         <div className="orbits-float">
           <div className="orbit-scene">
             <div className="orbital" data-running={run !== null ? '' : undefined}>
+              {run !== null && <div className="mini-processes" key={run} aria-hidden="true">
+                <span>&gt; pwd<b>/home/rafael</b></span>
+                <span>&gt; ls<b>{t('Proyectos')}/</b></span>
+              </div>}
               <div aria-hidden="true" dangerouslySetInnerHTML={artwork}/>
               <button type="button" className="terminal-button" aria-label={t('Ejecutar whoami en el terminal')} onClick={() => setRun(value => (value ?? 0) + 1)}>
                 {run === null && <span className="terminal-hint" aria-hidden="true">
@@ -32,6 +36,7 @@ export function Orbit({ location }: { location: string }) {
                 {run !== null && <span className="terminal-lines" key={run} aria-hidden="true">
                   <span className="terminal-command">&gt; whoami</span>
                   <span className="terminal-name">{personal.name}</span>
+                  <span className="terminal-next">&gt; help <b>[`]</b></span>
                 </span>}
               </button>
             </div>
