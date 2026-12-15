@@ -1,9 +1,11 @@
 import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { CirclePlus, CodeXml, FileText, GitFork, Play, X } from 'lucide-react'
+import type { KeyboardEvent } from 'react'
+import { CirclePlus, CodeXml, FileText, GitFork, LayoutGrid, List, Play, X } from 'lucide-react'
 import { categories, projects } from '../data/projects'
 import type { Category, Project } from '../data/projects'
+import { ProjectFolder, folderName } from './ProjectFolder'
 import { ProjectArtwork } from './Artwork'
 import { SectionEdge } from './SectionEdge'
 
@@ -12,6 +14,23 @@ const featured = projects.filter(project => project.featured)
 
 function searchable(value: string) {
   return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
+}
+
+function navigateExplorer(event: KeyboardEvent<HTMLUListElement>) {
+  if (!event.key.startsWith('Arrow') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  const grid = event.currentTarget
+  const entries = Array.from(grid.querySelectorAll<HTMLButtonElement>('.catalog-entry'))
+  const index = entries.findIndex(entry => entry === event.target)
+  if (index < 0) return
+
+  // Use the rendered grid so vertical moves follow the current viewport and view.
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+  const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }
+  const next = entries[index + offsets[event.key]]
+  if (next) {
+    event.preventDefault()
+    next.focus()
+  }
 }
 
 function ProjectMeta({ project }: { project: Project }) {
@@ -30,6 +49,7 @@ function Media({ project }: { project: Project }) {
 export function Projects() {
   const { t } = useLanguage()
   const [category, setCategory] = useState<Category | 'Todos'>('Todos')
+  const [folders, setFolders] = useState(true)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<Project | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -38,7 +58,7 @@ export function Projects() {
   const visible = projects.filter(project => {
     if (category !== 'Todos' && project.category !== category) return false
     if (!terms.length) return true
-    const termsInProject = [project.title, project.category, project.context ?? '', project.description, ...project.technologies, ...(project.examples ?? [])]
+    const termsInProject = [project.title, folderName(project), project.category, project.context ?? '', project.description, ...project.technologies, ...(project.examples ?? [])]
     const text = searchable([...termsInProject, ...termsInProject.map(t)].join(' '))
     return terms.every(term => text.includes(term))
   })
@@ -102,32 +122,38 @@ export function Projects() {
         <section className="catalog" id="catalogo" aria-labelledby="catalog-title">
           <div className="catalog-heading">
             <h3 id="catalog-title">{t('Todos los proyectos')}</h3>
-          <div className="catalog-console">
             <label className="catalog-search">
               <span className="catalog-prompt" aria-hidden="true">&gt;</span>
               <input type="search" placeholder={t('Buscar proyectos')} value={query} onChange={event => setQuery(event.currentTarget.value)} />
               <span className="sr-only">{t('Buscar proyectos')}</span>
             </label>
-            <p className="catalog-count" role="status">{visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}</p>
           </div>
+          <div className="explorer">
+            <div className="catalog-console">
+              <div className="catalog-views">
+                <button type="button" aria-label={t('Vista de carpetas')} title={t('Vista de carpetas')} aria-pressed={folders} onClick={() => setFolders(true)}><LayoutGrid size={17}/></button>
+                <button type="button" aria-label={t('Vista de lista')} title={t('Vista de lista')} aria-pressed={!folders} onClick={() => setFolders(false)}><List size={18}/></button>
+              </div>
+              <span className="catalog-path" aria-hidden="true">C:\<span>Rafael\</span>{t('Proyectos')}</span>
+              <p className="catalog-count" role="status">{visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}</p>
+            </div>
+            <div className="filters" role="group" aria-label={t('Filtrar proyectos')}>
+              {filters.map(filter => <button type="button" key={filter} aria-pressed={category === filter} onClick={() => setCategory(filter)}>{t(filter)}</button>)}
+            </div>
+            {visible.length > 0 ? <ul className={folders ? 'catalog-folders' : 'catalog-list'} key={category} onKeyDown={navigateExplorer}>
+              {visible.map(project => <li key={project.id}>
+                <button type="button" className="catalog-entry" aria-haspopup="dialog" title={folders ? t(project.title) : undefined} onClick={event => openProject(project, event.currentTarget)}>
+                  {folders ? <ProjectFolder project={project}><Media project={project}/></ProjectFolder> : <>
+                    <span><ProjectMeta project={project}/><span className="catalog-name">{t(project.title)}</span></span>
+                    <CirclePlus size={22} strokeWidth={1.4} aria-hidden="true"/>
+                  </>}
+                </button>
+              </li>)}
+            </ul> : <div className="catalog-empty">
+              <p>{t('No hay proyectos que coincidan con la búsqueda.')}</p>
+              <button type="button" className="pill paper-control" onClick={() => { setCategory('Todos'); setQuery('') }}>{t('Restablecer filtros')}</button>
+            </div>}
           </div>
-          <div className="filters" role="group" aria-label={t('Filtrar proyectos')}>
-            {filters.map(filter => <button type="button" className="paper-control" key={filter} aria-pressed={category === filter} onClick={() => setCategory(filter)}>{t(filter)}</button>)}
-          </div>
-          {visible.length > 0 ? <ul className="catalog-list" key={category}>
-            {visible.map(project => <li key={project.id}>
-              <button type="button" className="catalog-entry" onClick={event => openProject(project, event.currentTarget)}>
-                <span>
-                  <ProjectMeta project={project}/>
-                  <span className="catalog-name">{t(project.title)}</span>
-                </span>
-                <span className="catalog-open paper-control" aria-hidden="true"><CirclePlus size={22} strokeWidth={1.4}/></span>
-              </button>
-            </li>)}
-          </ul> : <div className="catalog-empty">
-            <p>{t('No hay proyectos que coincidan con la búsqueda.')}</p>
-            <button type="button" className="pill paper-control" onClick={() => { setCategory('Todos'); setQuery('') }}>{t('Restablecer filtros')}</button>
-          </div>}
         </section>
       </div>
       <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} onClose={() => { setSelected(null); trigger.current?.focus({ preventScroll: true }) }}>
