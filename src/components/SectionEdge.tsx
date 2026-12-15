@@ -1,38 +1,14 @@
-const edgeWidth = 1200
-const samples = 160
-
-function grain(index: number) {
-  const value = Math.sin(index * 127.1 + 311.7) * 43758.5453
-  return value - Math.floor(value)
-}
-
-const tornEdge = Array.from({ length: samples + 1 }, (_, index) => {
-  const progress = index / samples
-  const x = progress * edgeWidth + (index > 0 && index < samples ? 5 * (grain(index + samples) - .5) : 0)
-  const face = 11 + 28 * progress + 2.9 * Math.sin(progress * 14) + 1.5 * Math.sin(progress * 37)
-    + 4.5 * (grain(index) - .5)
-  const backing = face + 5 + 3.6 * grain(index + 2 * samples)
-  return { x, face, backing }
-})
-
-function paperPath(layer: 'face' | 'backing') {
-  const points = tornEdge.map(point => `${point.x.toFixed(1)} ${point[layer].toFixed(1)}`)
-  return `M0 0 L${points.join(' L')} L${edgeWidth} 0 Z`
-}
-
-const face = paperPath('face')
-const backing = paperPath('backing')
-
 export function SectionEdge() {
   return (
-    <svg className="section-edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-      <g className="section-tear" transform="scale(1 1)">
-        <path className="section-tear-backing" d={backing}/>
-        <path className="section-tear-face" d={face}/>
+    <svg className="section-edge" viewBox="0 0 1200 42" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="currentColor">
+        <path opacity=".36" d="M0 5H306L329 28H515L537 6H1200M0 11H302L325 34H519L541 12H1200" />
+        <path opacity=".28" d="M0 17H216L233 34H282M598 20H740L753 33H1200" />
       </g>
-      <g className="edge-wires" fill="none" stroke="var(--hot)" strokeWidth="1.8">
-        <path pathLength="1" d="M122 0v9l12 12h65l13 13v22M134 0v5l10 10h61l15 15v20"/>
-        <circle cx="212" cy="56" r="3"/><circle cx="220" cy="50" r="2"/>
+      <g className="edge-wires" fill="none" stroke="var(--hot)" strokeWidth="2">
+        <path pathLength="1" d="M0 5H306L329 28H515L537 6H1200" />
+        <path pathLength="1" d="M0 17H216L233 34H282M598 20H740L753 33H1200" />
+        <circle cx="285" cy="34" r="3" /><circle cx="595" cy="20" r="3" />
       </g>
     </svg>
   )

@@ -219,7 +219,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
             {t('Proyectos')}
             <span className="accent">.</span>
           </h2>
-          <a href="#catalogo" className="pill paper-control">
+          <a href="#catalogo" className="pill os-control">
             {t('Ver todos los proyectos')}
           </a>
         </div>
@@ -347,7 +347,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                 <p>{t('No hay proyectos que coincidan con la búsqueda.')}</p>
                 <button
                   type="button"
-                  className="pill paper-control"
+                  className="pill os-control"
                   onClick={() => {
                     setCategory('Todos')
                     setQuery('')
@@ -487,22 +487,22 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                 )}
                 <div className="link-row">
                   {selected.github && (
-                    <a href={selected.github} className="pill paper-control">
+                    <a href={selected.github} className="pill os-control">
                       <GitFork size={17} /> {t('Repositorio')}
                     </a>
                   )}
                   {selected.resource && (
-                    <a href={selected.resource.url} className="pill paper-control">
+                    <a href={selected.resource.url} className="pill os-control">
                       <FileText size={17} /> {t(selected.resource.label)}
                     </a>
                   )}
                   {selected.walkthrough && (
-                    <a href={selected.walkthrough} className="pill paper-control">
+                    <a href={selected.walkthrough} className="pill os-control">
                       <Play size={17} /> {t('Ver vídeo')}
                     </a>
                   )}
                   {selected.demo && (
-                    <a href={selected.demo} className="pill paper-control">
+                    <a href={selected.demo} className="pill os-control">
                       <CodeXml size={17} /> {t('Demo')}
                     </a>
                   )}

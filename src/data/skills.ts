@@ -1,16 +1,86 @@
-export interface SkillGroup {
-  title: string
-  items: string[]
-}
+import { Cpu, Database, Network, ShieldCheck, MemoryStick, Radio, Globe, Wrench, Boxes } from 'lucide-react'
 
-export const skills: SkillGroup[] = [
-  { title: 'Lenguajes de programación', items: ['C', 'C++', 'Java', 'JavaScript', 'PHP', 'Python', 'C#'] },
-  { title: 'Desarrollo web', items: ['HTML5', 'CSS3', 'WordPress'] },
-  { title: 'Sistemas operativos', items: ['Windows', 'Linux', 'macOS', 'KVM', 'Active Directory'] },
-  { title: 'Redes', items: ['TCP/IP', 'Equipos Cisco', 'VLAN', 'BIND9', 'DHCP'] },
-  { title: 'Ciberseguridad', items: ['Firewalls', 'VPN', 'Proxies', 'Virtualización', 'Alta disponibilidad'] },
-  { title: 'Bases de datos', items: ['MySQL', 'SQL', 'Procedimientos almacenados', 'Disparadores'] },
-  { title: 'Domótica', items: ['Arduino', 'Raspberry Pi', 'Sensores', 'Alarmas'] },
-  { title: 'Herramientas de desarrollo', items: ['Git', 'GitHub', 'PowerShell', 'Shell Script', 'Unity'] },
-  { title: 'Otras tecnologías', items: ['Lego EV3', 'OpenGL', 'Adobe Photoshop', 'Hardware y mantenimiento'] },
+export const skills = [
+  {
+    code: 'CPU',
+    icon: Cpu,
+    label: 'Programación',
+    title: 'Lenguajes de programación',
+    items: ['C', 'C++', 'Java', 'JavaScript', 'PHP', 'Python', 'C#'],
+    project: 'connect-4',
+    example: 'El procesador evalúa las jugadas que explora el algoritmo Minimax.',
+  },
+  {
+    code: 'RAM',
+    icon: MemoryStick,
+    label: 'Sistemas',
+    title: 'Sistemas operativos',
+    items: ['Windows', 'Linux', 'macOS', 'KVM', 'Active Directory'],
+    project: 'admin-sistemas',
+    example: 'Al crear una máquina virtual con KVM, asigno parte de la memoria del equipo al sistema invitado.',
+  },
+  {
+    code: 'LAN',
+    icon: Network,
+    label: 'Redes',
+    title: 'Redes',
+    items: ['TCP/IP', 'Equipos Cisco', 'VLAN', 'BIND9', 'DHCP'],
+    project: 'packet-tracer',
+    example: 'En Packet Tracer probé cómo cambia la comunicación de un equipo al mover su puerto a otra VLAN.',
+  },
+  {
+    code: 'SSD',
+    icon: Database,
+    label: 'Datos',
+    title: 'Bases de datos',
+    items: ['MySQL', 'SQL', 'Procedimientos almacenados', 'Disparadores'],
+    project: 'admin-bbdd',
+    example: 'Un disparador comprueba el importe de cada movimiento antes de guardar el cambio en la base de datos.',
+  },
+  {
+    code: 'TPM',
+    icon: ShieldCheck,
+    label: 'Seguridad',
+    title: 'Ciberseguridad',
+    items: ['Firewalls', 'VPN', 'Proxies', 'Virtualización', 'Alta disponibilidad'],
+    project: 'redes',
+    example:
+      'La protección del equipo incluye la gestión de credenciales y la recuperación de datos mediante copias de seguridad.',
+  },
+  {
+    code: 'GPIO',
+    icon: Radio,
+    label: 'Domótica',
+    title: 'Domótica',
+    items: ['Arduino', 'Raspberry Pi', 'Sensores', 'Alarmas'],
+    project: 'invernadero',
+    example: 'El Arduino lee los sensores y activa el ventilador del invernadero cuando la temperatura alcanza el umbral.',
+  },
+  {
+    code: 'WWW',
+    icon: Globe,
+    label: 'Web',
+    title: 'Desarrollo web',
+    items: ['HTML5', 'CSS3', 'WordPress'],
+    project: 'lenguajes-marcas',
+    example: 'En el visor de imágenes, las miniaturas siguen visibles mientras se abre la foto seleccionada en otro panel.',
+  },
+  {
+    code: 'DEV',
+    icon: Wrench,
+    label: 'Herramientas',
+    title: 'Herramientas de desarrollo',
+    items: ['Git', 'GitHub', 'PowerShell', 'Shell Script', 'Unity'],
+    project: 'lego-ev3',
+    example: 'El repositorio de GitHub reúne el código Java de la aplicación y el programa en Python que ejecuta el robot.',
+  },
+  {
+    code: 'GPU',
+    icon: Boxes,
+    label: 'Otros',
+    title: 'Otras tecnologías',
+    items: ['Lego EV3', 'OpenGL', 'Adobe Photoshop', 'Hardware y mantenimiento'],
+    project: 'solar-system',
+    example: 'Con OpenGL dibujé la misma órbita desde distintas cámaras para comparar las vistas en pantalla dividida.',
+  },
 ]

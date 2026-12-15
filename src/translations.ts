@@ -1,4 +1,8 @@
 const rows = [
+['Herramientas','Tools','Outils'],
+['En el visor de imágenes, las miniaturas siguen visibles mientras se abre la foto seleccionada en otro panel.','In the image viewer, thumbnails stay visible as the selected photo opens in a separate panel.','Dans la visionneuse, les miniatures restent visibles quand la photo sélectionnée s’ouvre dans un autre volet.'],
+['El repositorio de GitHub reúne el código Java de la aplicación y el programa en Python que ejecuta el robot.','The GitHub repository contains both the Java application and the Python program that runs on the robot.','Le dépôt GitHub regroupe le code Java de l’application et le programme Python exécuté par le robot.'],
+['Con OpenGL dibujé la misma órbita desde distintas cámaras para comparar las vistas en pantalla dividida.','I rendered the same orbit from different camera angles in OpenGL to compare the views on a split screen.','Avec OpenGL, j’ai représenté la même orbite sous plusieurs angles pour comparer les vues sur un écran partagé.'],
 ['Propiedades del sistema','System properties','Propriétés système'],
 ['Usuario','User','Utilisateur'],
 ['Ubicación','Location','Lieu'],

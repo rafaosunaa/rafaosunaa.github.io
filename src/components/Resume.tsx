@@ -8,7 +8,6 @@ import { experience, volunteering } from '../data/experience'
 import type { Milestone } from '../data/experience'
 import { education } from '../data/education'
 import { certifications } from '../data/certifications'
-import { skills } from '../data/skills'
 
 const chapters = [
   { id: 'experiencia', label: 'Experiencia' },
@@ -136,25 +135,6 @@ export function Resume({ openProject }: { openProject: OpenProject }) {
             <section id="habilidades" data-reveal>
               <h3>{t('Habilidades')}</h3>
               <SkillBoard openProject={openProject} />
-              <div className="skill-list">
-                {skills
-                  .filter((skill) =>
-                    ['Desarrollo web', 'Herramientas de desarrollo', 'Otras tecnologías'].includes(skill.title),
-                  )
-                  .map((skill) => (
-                    <details className="accordion" key={skill.title}>
-                      <summary>
-                        {t(skill.title)}
-                        <Plus size={19} />
-                      </summary>
-                      <ul className="tags">
-                        {skill.items.map((item) => (
-                          <li key={item}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  ))}
-              </div>
             </section>
           </div>
         </div>

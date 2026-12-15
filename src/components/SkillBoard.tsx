@@ -1,64 +1,15 @@
 import { useState } from 'react'
-import { ArrowUpRight, CircuitBoard, Cpu, Database, Network, ShieldCheck, MemoryStick, Radio } from 'lucide-react'
+import { ArrowUpRight, CircuitBoard } from 'lucide-react'
 import { skills } from '../data/skills'
 import { projects } from '../data/projects'
 import { useLanguage } from '../language'
 import type { OpenProject } from './Projects'
 
-const modules = [
-  {
-    code: 'CPU',
-    icon: Cpu,
-    label: 'Programación',
-    group: 'Lenguajes de programación',
-    project: 'connect-4',
-    example: 'El procesador evalúa las jugadas que explora el algoritmo Minimax.',
-  },
-  {
-    code: 'RAM',
-    icon: MemoryStick,
-    label: 'Sistemas',
-    group: 'Sistemas operativos',
-    project: 'admin-sistemas',
-    example: 'Al crear una máquina virtual con KVM, asigno parte de la memoria del equipo al sistema invitado.',
-  },
-  {
-    code: 'LAN',
-    icon: Network,
-    label: 'Redes',
-    group: 'Redes',
-    project: 'packet-tracer',
-    example: 'En Packet Tracer probé cómo cambia la comunicación de un equipo al mover su puerto a otra VLAN.',
-  },
-  {
-    code: 'SSD',
-    icon: Database,
-    label: 'Datos',
-    group: 'Bases de datos',
-    project: 'admin-bbdd',
-    example: 'Un disparador comprueba el importe de cada movimiento antes de guardar el cambio en la base de datos.',
-  },
-  {
-    code: 'TPM',
-    icon: ShieldCheck,
-    label: 'Seguridad',
-    group: 'Ciberseguridad',
-    project: 'redes',
-    example:
-      'La protección del equipo incluye la gestión de credenciales y la recuperación de datos mediante copias de seguridad.',
-  },
-  {
-    code: 'GPIO',
-    icon: Radio,
-    label: 'Domótica',
-    group: 'Domótica',
-    project: 'invernadero',
-    example: 'El Arduino lee los sensores y activa el ventilador del invernadero cuando la temperatura alcanza el umbral.',
-  },
-] as const
-
-// The six connectors meet at the central bus. Only the selected trace carries a pulse.
+// All rows connect to the output along the right edge. Only the selected trace carries a pulse.
 function Circuit({ active }: { active: number }) {
+  const x = 104 + (active % 3) * 146
+  const y = 123 + Math.floor(active / 3) * 104
+  const trace = `M${x} ${y - 33}v21l12 12H459L480 ${y - 21}H500`
   return (
     <svg viewBox="0 0 500 360" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -77,25 +28,31 @@ function Circuit({ active }: { active: number }) {
         )),
       )}
       <path d="M65 346h124v14H65zM200 346h49v14h-49zM268 346h158v14H268zM300 0h110v14H300z" fill="url(#pcb-pins)" />
-      {modules.map(({ code }, i) => {
-        const y = 72 + Math.floor(i / 2) * 108
-        const x = i % 2 ? 300 : 200
-        const d = 'M' + x + ' ' + y + 'H250V314L272 336H439L454 321V300H500'
-        return (
-          <g fill="none" stroke="#8ab0c9" key={code}>
-            {[-9, -4, 4, 9].map((n) => (
-              <path key={n} d={d} transform={'translate(' + n + ' ' + n + ')'} />
-            ))}
-            <path d={'M0 ' + (y - 12) + 'H46L66 ' + (y + 8) + 'H430L450 ' + (y - 12) + 'H500'} opacity=".65" />
-            {active === i && (
-              <>
-                <path className="live-track" pathLength="1" d={d} strokeWidth="3" stroke="#ffc783" />
-                <path className="board-pulse" pathLength="1" d={d} strokeWidth="4" stroke="#fff9dc" />
-              </>
-            )}
+      <g fill="none" stroke="#7097bd" strokeWidth="1.25">
+        {[67, 176, 285].map((y) => (
+          <g key={y} transform={`translate(0 ${y})`}>
+            <path d="M0 0h46m100 0h50m105 0h50m100 0h49M0 6h46m100 0h50m105 0h50m100 0h49" />
+            <path d="M0 15h15l14 14h436l14-14h21" />
           </g>
-        )
-      })}
+        ))}
+        {[92, 250, 408].map((x) => (
+          <path key={x} d={`M${x} 12v308l14 14v20m-7 0v-17l-13-13V12`} />
+        ))}
+        {[0, 1, 2].map((row) => {
+          const y = 123 + row * 104
+          return (
+            <g key={row}>
+              <path d={`M0 ${y - 10}h48l10 10h401l21 -21h20`} />
+              <path d={`M0 ${y - 4}h46l10 10h405l21 -21h18`} />
+              <circle cx="19" cy={y + 3} r="3" />
+            </g>
+          )
+        })}
+      </g>
+      <g key={active} fill="none">
+        <path className="live-track" pathLength="1" d={trace} strokeWidth="3" stroke="#ffc783" />
+        <path className="board-pulse" pathLength="1" d={trace} strokeWidth="4" stroke="#fff9dc" />
+      </g>
     </svg>
   )
 }
@@ -103,8 +60,7 @@ function Circuit({ active }: { active: number }) {
 export function SkillBoard({ openProject }: { openProject: OpenProject }) {
   const { t } = useLanguage()
   const [active, setActive] = useState(0)
-  const current = modules[active]
-  const group = skills.find((skill) => skill.title === current.group)!
+  const current = skills[active]
   const project = projects.find((item) => item.id === current.project)!
   return (
     <>
@@ -112,10 +68,11 @@ export function SkillBoard({ openProject }: { openProject: OpenProject }) {
       <div className="board-layout">
         <div className="board" role="group" aria-label={t('Placa base')}>
           <Circuit active={active} />
-          {modules.map(({ code, label, icon: Icon }, i) => (
+          {skills.map(({ code, label, title, icon: Icon }, i) => (
             <button
               type="button"
               key={code}
+              aria-label={t(title)}
               aria-pressed={i === active}
               aria-controls="chip-details"
               className={'chip chip-' + code}
@@ -136,9 +93,9 @@ export function SkillBoard({ openProject }: { openProject: OpenProject }) {
             {current.code}
           </div>
           <div className="chip-summary" key={current.code}>
-            <h4>{t(group.title)}</h4>
+            <h4>{t(current.title)}</h4>
             <ul className="tags">
-              {group.items.map((item) => (
+              {current.items.map((item) => (
                 <li key={item}>{t(item)}</li>
               ))}
             </ul>

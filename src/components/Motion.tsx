@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { animatePreloader } from './preloader'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -60,16 +59,6 @@ function observeHeroTitle(root: HTMLElement, isIntroPlaying: () => boolean) {
   }
 }
 
-function animateSectionEdges(root: HTMLElement) {
-  for (const tear of root.querySelectorAll<SVGGElement>('.section-tear')) {
-    gsap.timeline({
-      scrollTrigger: { trigger: tear.ownerSVGElement, start: 'top bottom', end: 'top 32%', scrub: .4 },
-    })
-      .to(tear, { attr: { transform: 'scale(1 1.08)' }, duration: .5, ease: 'sine.inOut' })
-      .to(tear, { attr: { transform: 'scale(1 1)' }, duration: .5, ease: 'sine.inOut' })
-  }
-}
-
 function animateResumeCircuit(root: HTMLElement) {
   for (const milestone of root.querySelectorAll('.timeline > li')) {
     gsap.fromTo(milestone, { '--trace-progress': 0 }, {
@@ -86,14 +75,6 @@ function animateSectionHandoffs(root: HTMLElement) {
     gsap.fromTo(work, { '--work-grid-strength': .24, '--work-grid-offset': '14px', '--edge-light': 1 }, {
       '--work-grid-strength': 1, '--work-grid-offset': '0px', '--edge-light': 0, ease: 'sine.inOut',
       scrollTrigger: { trigger: work, start: 'top bottom', end: 'top 34%', scrub: .24 },
-    })
-  }
-
-  const about = root.querySelector('.about')
-  if (about) {
-    gsap.fromTo(about, { '--edge-shadow-y': '9px', '--edge-shadow-blur': '7px', '--edge-shadow-strength': '49%' }, {
-      '--edge-shadow-y': '2px', '--edge-shadow-blur': '2px', '--edge-shadow-strength': '32%', ease: 'none',
-      scrollTrigger: { trigger: about, start: 'top bottom', end: 'top 44%', scrub: .22 },
     })
   }
 
@@ -151,7 +132,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
     const title = observeHeroTitle(root, () => document.documentElement.hasAttribute('data-preloading'))
     const playTitle = () => queueMicrotask(() => title?.playIfVisible())
     document.addEventListener('portfolio:preloaded', playTitle, { once: true })
-    const disposePreloader = animatePreloader(root)
 
     const sectionTitles = gsap.matchMedia(root)
     sectionTitles.add('(prefers-reduced-motion: no-preference)', () => {
@@ -189,7 +169,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
     })
 
     const motion = gsap.context(() => {
-      animateSectionEdges(root)
       animateResumeCircuit(root)
       const header = root.querySelector('.site-header')
       if (header) {
@@ -226,7 +205,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
     return () => {
       layout.disconnect()
       document.removeEventListener('portfolio:preloaded', playTitle)
-      disposePreloader?.()
       title?.dispose()
       motion.revert()
       sectionTitles.revert()
@@ -258,8 +236,8 @@ export function usePointerEffects(scope: RefObject<HTMLDivElement | null>) {
         const bounds = target.getBoundingClientRect()
         const x = (event.clientX - bounds.left) / bounds.width - .5
         const y = (event.clientY - bounds.top) / bounds.height - .5
-        target.style.setProperty('--shift-x', `${x * 14}px`)
-        target.style.setProperty('--shift-y', `${y * 14}px`)
+        target.style.setProperty('--shift-x', `${Math.round(x * 14)}px`)
+        target.style.setProperty('--shift-y', `${Math.round(y * 14)}px`)
       }
     }
 

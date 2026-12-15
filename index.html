@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f0de">
+    <meta name="theme-color" content="#f4f7fc">
     <meta name="description" content="Portfolio de Rafael Osuna Ventura, técnico superior en ASIR y estudiante de Ingeniería Informática. Software, sistemas y ciberseguridad.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rafael Osuna Ventura · Portfolio">
@@ -15,53 +15,38 @@
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://rafaosunaa.github.io/">
-    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <title>Rafael Osuna Ventura · Portfolio</title>
     <style>
-      .intro {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        overflow: hidden;
-        visibility: hidden;
-        pointer-events: none;
-        --intro-y: 44%;
+      .intro { display:none; }
+      html[data-preloading] .intro {
+        position:fixed; inset:0; z-index:100; display:grid; place-items:center;
+        background:#1b3ca6 radial-gradient(#8eaaff55 1px, transparent 1px) center / 12px 12px;
+        color:#142849; font:600 14px/1.45 "IBM Plex Mono",monospace;
       }
-      html[data-preloading] .intro { visibility: visible; pointer-events: auto; }
-      html[data-preloading] .site-header .brand { opacity: 0; }
-      .intro-sheet { position: absolute; inset: 0; background: #f8f0de; }
-      .intro-sheet[data-burst] {
-        --intro-opening: 0px;
-        mask-image: radial-gradient(circle at 50% var(--intro-y), transparent calc(var(--intro-opening) - 2px), #000 var(--intro-opening));
+      .intro > div { width:min(430px,88vw); }
+      .boot-window {
+        width:100%; box-sizing:border-box; border:2px solid #101831;
+        box-shadow:6px 6px #101831, inset 3px 3px white, inset -3px -3px #a4afc4;
+        background:#edf1f8; padding:6px;
       }
-      .intro-canvas { position: absolute; display: block; }
-      .intro-seed {
-        position: absolute;
-        top: var(--intro-y);
-        left: 50%;
-        width: .72rem;
-        height: .72rem;
-        margin: -.36rem 0 0 -.36rem;
-        border-radius: 50%;
-        background: #174478;
-        animation: intro-seed .9s ease-in-out infinite alternate;
+      .boot-bar { display:flex; align-items:center; gap:10px; padding:6px 10px; background:#162b56; color:white; }
+      .boot-bar::after { content:''; flex:1; height:13px; background:repeating-linear-gradient(#a6bbe8 0 1px, transparent 1px 3px); }
+      .boot-body { padding:clamp(18px,5vw,36px); }
+      .boot-logo { display:block; margin:4px auto 16px; width:43%; height:auto; }
+      .boot-name { text-align:center; font-size:clamp(14px,4vw,18px); }
+      .boot-line { margin:32px 0 8px; display:flex; justify-content:space-between; font-size:clamp(11px,3vw,13px); }
+      .boot-meter { padding:3px; border:1px solid #172446; background:white; box-shadow:inset 2px 2px #a4afc4; }
+      .boot-meter div { height:18px; background:repeating-linear-gradient(90deg,#2953ee 0 4%,transparent 4% 5%); clip-path:inset(0 100% 0 0); }
+      .boot-skip { margin-top:1.55rem; text-align:center; color:white; font-size:12px; font-weight:400; }
+      @media (prefers-reduced-motion:no-preference) {
+        .boot-window { animation:boot-open .38s ease-out both; }
+        .boot-logo { animation:boot-mark .9s steps(10) both; }
+        .intro.is-ready { animation:boot-exit .48s cubic-bezier(.76,0,.24,1) forwards; }
+        @keyframes boot-mark { from { clip-path:inset(0 0 100%); } to { clip-path:inset(0); } }
+        @keyframes boot-open { from { transform:translateY(12px); opacity:0; } }
+        @keyframes boot-exit { to { clip-path:inset(50% 0); } from { clip-path:inset(0); } }
       }
-      .intro[data-mode] .intro-seed { display: none; }
-      @keyframes intro-seed { from { scale: .65; opacity: .48; } to { scale: 1.16; opacity: 1; } }
-      .intro-brand-slot {
-        position: absolute;
-        top: var(--intro-y);
-        inset-inline: 0;
-        display: flex;
-        justify-content: center;
-        transform: translateY(-50%);
-      }
-      .intro-brand { position: relative; width: clamp(8rem, 28vmin, 18rem); opacity: 0; }
-      .intro[data-mode="fallback"] .intro-brand { opacity: 1; }
-      .intro-brand img { display: block; width: 100%; height: auto; }
-      .intro-fragments, .intro-fragment { position: absolute; inset: 0; }
-      .intro-fragments { visibility: hidden; }
-      .intro-fragment { background-size: 100% 100%; }
     </style>
   </head>
   <body>
@@ -78,33 +63,70 @@
       </div>
     </noscript>
     <div class="intro" aria-hidden="true">
-      <div class="intro-sheet"></div>
-      <div class="intro-seed"></div>
-      <div class="intro-brand-slot">
-        <div class="intro-brand"><img src="/logo-inflated.webp" width="600" height="290" alt="ro." fetchpriority="high"></div>
+      <div>
+        <div class="boot-window">
+          <div class="boot-bar">&gt;_ &nbsp;portfolio.exe</div>
+          <div class="boot-body">
+            <img class="boot-logo" src="/mark.svg" width="100" height="40" alt="" fetchpriority="high">
+            <div class="boot-name">Rafael Osuna Ventura</div>
+            <div class="boot-line"><span id="boot-state"></span><span id="boot-value">0%</span></div>
+            <div class="boot-meter"><div></div></div>
+          </div>
+        </div>
+        <div class="boot-skip"></div>
       </div>
     </div>
     <script>
-      (function () {
-        if (location.hash && location.hash !== '#inicio') return;
-        var page = document.documentElement;
-        var app = document.getElementById('root');
-        document.querySelector('.intro').dataset.started = String(performance.now());
-        var skip = function () { document.dispatchEvent(new Event('portfolio:preloaded')); };
-        var deadline = window.setTimeout(skip, 6900);
-        document.addEventListener('portfolio:preloaded', function () {
-          window.clearTimeout(deadline);
-          window.removeEventListener('pointerdown', skip);
-          window.removeEventListener('keydown', skip);
-          page.removeAttribute('data-preloading');
-          app.inert = false;
-        }, { once: true });
-        // Un clic, un toque o una tecla saltan la introducción.
-        window.addEventListener('pointerdown', skip);
-        window.addEventListener('keydown', skip);
-        page.setAttribute('data-preloading', '');
-        app.inert = true;
-      })();
+      (() => {
+        if (location.hash && location.hash !== '#inicio') return
+        const page = document.documentElement
+        const app = document.getElementById('root')
+        const intro = document.querySelector('.intro')
+        const state = document.getElementById('boot-state')
+        const value = document.getElementById('boot-value')
+        const meter = intro.querySelector('.boot-meter div')
+        const messages = {
+          es: ['Iniciando sistema', 'Montando unidades', 'Cargando escritorio', 'Sistema listo', 'Toca o pulsa una tecla para saltar'],
+          en: ['Starting system', 'Mounting drives', 'Loading desktop', 'System ready', 'Tap or press a key to skip'],
+          fr: ['Démarrage du système', 'Montage des disques', 'Chargement du bureau', 'Système prêt', 'Touchez l’écran ou appuyez sur une touche pour passer']
+        }
+        let labels = messages.es
+        try {
+          const lang = localStorage.getItem('portfolio-language')
+          if (lang === 'en' || lang === 'fr') labels = messages[lang]
+        } catch {}
+        intro.querySelector('.boot-skip').textContent = labels[4]
+        page.setAttribute('data-preloading', '')
+        app.inert = true
+        const start = performance.now()
+        let frame
+        let last = -1
+        function update(now) {
+          const elapsed = now - start
+          const blocks = Math.min(20, Math.floor(elapsed / 232))
+          if (blocks !== last) {
+            last = blocks
+            state.textContent = labels[blocks < 6 ? 0 : blocks < 12 ? 1 : blocks < 20 ? 2 : 3]
+            value.textContent = blocks * 5 + '%'
+            meter.style.clipPath = 'inset(0 ' + (100 - blocks * 5) + '% 0 0)'
+          }
+          if (elapsed >= 5010) intro.classList.add('is-ready')
+          else frame = requestAnimationFrame(update)
+        }
+        function finish() {
+          clearTimeout(deadline)
+          cancelAnimationFrame(frame)
+          window.removeEventListener('pointerdown', finish)
+          window.removeEventListener('keydown', finish)
+          page.removeAttribute('data-preloading')
+          app.inert = false
+          document.dispatchEvent(new Event('portfolio:preloaded'))
+        }
+        const deadline = setTimeout(finish, 5500)
+        update(start)
+        window.addEventListener('pointerdown', finish)
+        window.addEventListener('keydown', finish)
+      })()
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

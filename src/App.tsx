@@ -1,3 +1,4 @@
+import { ShortcutIcon } from './components/ShortcutIcon'
 import { LanguageSelector, useLanguage } from './language'
 import { Properties, ConsoleWindow } from './components/Desktop'
 import { Orbit } from './components/Orbit'
@@ -57,15 +58,15 @@ function Header() {
   }}>
     <div className="shell header-inner">
       <a className="brand" href="#inicio" aria-label={`Rafael Osuna Ventura · ${t("Inicio")}`}>
-        <img src={assetUrl('logo-inflated.webp')} width="600" height="290" alt="ro."/>
+        <img src={assetUrl('/mark.svg')} width="100" height="40" alt="RO"/>
       </a>
       <div className="header-controls">
-        <button className="menu-toggle paper-control" ref={opener} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigation">
+        <button className="menu-toggle os-control" ref={opener} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigation">
           {open ? <X size={20}/> : <Menu size={20}/>}<span>{t(open ? 'Cerrar' : 'Menú')}</span>
         </button>
         <nav id="navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label={t('Navegación principal')}>
           {navigation.map(([label, href]) => (
-            <a key={href} href={href} className="paper-control" aria-current={active === href.slice(1) ? 'location' : undefined} onClick={() => setOpen(false)}>
+            <a key={href} href={href} className="os-control" aria-current={active === href.slice(1) ? 'location' : undefined} onClick={() => setOpen(false)}>
               <span className="nav-label">{t(label)}</span>
             </a>
           ))}
@@ -103,13 +104,13 @@ function Hero() {
             className="hero-actions"
             onPointerDown={event => {
               if (!event.isPrimary || event.pointerType === 'mouse' || !(event.target instanceof Element)) return
-              event.target.closest('.paper-control:not(:disabled)')?.setAttribute('data-key-pressed', '')
+              event.target.closest('.os-control:not(:disabled)')?.setAttribute('data-key-pressed', '')
             }}
             onPointerUp={releaseKey}
             onPointerCancel={releaseKey}
             onPointerLeave={releaseKey}
           >
-            <a className="scroll-link paper-control" href="#proyectos">
+            <a className="scroll-link os-control" href="#proyectos">
               {t('Explorar proyectos')}
               <ArrowDown className="scroll-icon" size={16} aria-hidden="true"/>
             </a>
@@ -120,7 +121,7 @@ function Hero() {
       </div>
       <nav className="hero-index" aria-label={t('Índice de secciones')}>
         {navigation.map(([label, href], index) => (
-          <a key={href} href={href}><span><i className="idx" aria-hidden="true">{String(index + 1).padStart(2, '0')}</i>{t(label)}</span></a>
+          <a key={href} href={href}><ShortcutIcon index={index}/>{t(label)}<i className="idx" aria-hidden="true">{String(index + 1).padStart(2, '0')}</i></a>
         ))}
       </nav>
     </div>
@@ -129,7 +130,7 @@ function Hero() {
 
 function DownloadCV() {
   const { t } = useLanguage()
-  return <button type="button" className="pill paper-control" disabled><Save className="disk" size={18} aria-hidden="true"/> {t('Descargar CV')}</button>
+  return <button type="button" className="pill os-control" disabled><Save className="disk" size={18} aria-hidden="true"/> {t('Descargar CV')}</button>
 }
 
 function About() {
@@ -180,14 +181,14 @@ function Contact() {
         <h2 data-title-reveal>{t('Contacto')}<span className="accent">.</span></h2>
         {personal.email && <div className="email-line">
           <span className="email">{personal.email}</span>
-          <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
+          <button type="button" className="copy-button os-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
             {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
           </button>
         </div>}
         <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
         <div className="link-row">
-          {personal.github && <a className="pill paper-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
-          {personal.linkedin && <a className="pill paper-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
+          {personal.github && <a className="pill os-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
+          {personal.linkedin && <a className="pill os-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
           <DownloadCV/>
         </div>
       </div>
