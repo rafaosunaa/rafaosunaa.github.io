@@ -1,5 +1,5 @@
 import { LanguageSelector, useLanguage } from './language'
-import { Properties, MailComposer, ConsoleWindow } from './components/Desktop'
+import { Properties, ConsoleWindow } from './components/Desktop'
 import { Orbit } from './components/Orbit'
 import { SectionEdge } from './components/SectionEdge'
 import { assetUrl } from './assets'
@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, Check, Copy, Save, CodeXml, BriefcaseBusiness, Menu, X } from 'lucide-react'
 import { personal } from './data/personal'
-import { Projects } from './components/Projects'
+import { Projects, type OpenProject } from './components/Projects'
 import { Resume } from './components/Resume'
 import { usePointerEffects, usePortfolioMotion } from './components/Motion'
 
@@ -175,24 +175,21 @@ function Contact() {
   return <footer id="contacto" className="contact dark-section">
     <SectionEdge/>
     <div className="shell">
-      <p className="eyebrow"><span className="section-mark"/> {t('Contacto')}</p>
-      <div className="contact-grid">
-        <div>
-          <h2 data-title-reveal>{t('Hablemos')}<span className="accent">.</span></h2>
-          {personal.email && <div className="email-line">
-            <a className="email" href={`mailto:${personal.email}`}>{personal.email}</a>
-            <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
-              {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
-            </button>
-          </div>}
-          <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
-          <div className="link-row">
-            {personal.github && <a className="pill paper-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
-            {personal.linkedin && <a className="pill paper-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
-            <DownloadCV/>
-          </div>
+      <p className="eyebrow"><span className="section-mark"/> {t(personal.location)}</p>
+      <div className="contact-details">
+        <h2 data-title-reveal>{t('Contacto')}<span className="accent">.</span></h2>
+        {personal.email && <div className="email-line">
+          <span className="email">{personal.email}</span>
+          <button type="button" className="copy-button paper-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
+            {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
+          </button>
+        </div>}
+        <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
+        <div className="link-row">
+          {personal.github && <a className="pill paper-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
+          {personal.linkedin && <a className="pill paper-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
+          <DownloadCV/>
         </div>
-        {personal.email && <MailComposer/>}
       </div>
       <div className="footer-bar">
         <span>© {new Date().getFullYear()} {personal.name}</span>
@@ -205,6 +202,7 @@ function Contact() {
 
 export default function App() {
   const { t } = useLanguage()
+  const openProject = useRef<OpenProject>(null)
   const scope = useRef<HTMLDivElement>(null)
   usePortfolioMotion(scope)
   usePointerEffects(scope)
@@ -213,9 +211,9 @@ export default function App() {
     <Header/>
     <main id="contenido">
       <Hero/>
-      <Projects/>
+      <Projects ref={openProject}/>
       <About/>
-      <Resume/>
+      <Resume openProject={(project,button)=>openProject.current?.(project,button)}/>
     </main>
     <Contact/>
   </div>

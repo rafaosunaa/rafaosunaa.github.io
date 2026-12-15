@@ -1,7 +1,7 @@
 import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
-import { useLayoutEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, PointerEvent } from 'react'
+import { useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, PointerEvent, Ref } from 'react'
 import {
   CirclePlus,
   CodeXml,
@@ -76,7 +76,10 @@ function Media({ project }: { project: Project }) {
   return <ProjectArtwork kind={project.artwork} />
 }
 
-export function Projects() {
+export type OpenProject = (project: Project, trigger: HTMLButtonElement) => void
+
+export function Projects({ ref }: { ref: Ref<OpenProject> }) {
+  useImperativeHandle(ref, () => openProject)
   const { t } = useLanguage()
   const [category, setCategory] = useState<Category | 'Todos'>('Todos')
   const [folders, setFolders] = useState(true)
@@ -461,11 +464,14 @@ export function Projects() {
                 <h3 id="project-dialog-title">{t(selected.title)}</h3>
                 <p>{t(selected.description)}</p>
                 {selected.examples?.length ? (
-                  <ul className="project-examples">
-                    {selected.examples.map((example) => (
-                      <li key={example}>{t(example)}</li>
-                    ))}
-                  </ul>
+                  <div className="project-details">
+                    <h4>{t('En detalle')}</h4>
+                    <ul className="project-examples">
+                      {selected.examples.map((example) => (
+                        <li key={example}>{t(example)}</li>
+                      ))}
+                    </ul>
+                  </div>
                 ) : null}
                 {selected.technologies.length > 0 && (
                   <ul className="tags">

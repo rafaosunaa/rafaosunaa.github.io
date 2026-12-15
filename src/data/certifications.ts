@@ -8,5 +8,8 @@ export const certifications: Milestone[] = [
   { title: 'Google: Inteligencia Artificial y Productividad' },
   { title: 'Transformación Digital' },
   { title: 'Copilot: Fundamentos de IA de Microsoft' },
+  { title: 'Introducción a Power BI' },
+  { title: 'Gestión de proyectos con metodología Agile' },
+  { title: 'Prompting responsable para empresas' },
   { title: 'Inglés B2', organization: 'Cambridge' },
 ]

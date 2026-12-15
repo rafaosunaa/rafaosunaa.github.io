@@ -29,7 +29,7 @@ const folders: Record<string, [string, string, LucideIcon?]> = {
   'admin-bbdd': ['Admin. BBDD', '#202747', DatabaseZap],
   hardware: ['Hardware y RAID', '#ffda79', HardDrive],
   ensamblador: ['Intel 8085', '#b3d3f0', Cpu],
-  'fundamentos-c': ['Lenguaje C', '#202747', Binary],
+  'fundamentos-c': ['C++', '#202747', Binary],
   emprendimiento: ['BOSS', '#f8ae93', Store],
   unity: ['Tomb Raider', '#c5c0ef', Gamepad2],
   'otro-videojuego': ['Próximo juego', '#d9e3ec', FileClock],

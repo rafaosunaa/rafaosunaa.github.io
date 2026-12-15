@@ -1,5 +1,6 @@
 import { useLanguage } from '../language'
 import { useEffect, useState } from 'react'
+import type { OpenProject } from './Projects'
 import { SkillBoard } from './SkillBoard'
 import { Plus, GitBranch } from 'lucide-react'
 import { SectionEdge } from './SectionEdge'
@@ -52,7 +53,7 @@ function Timeline({ items, branch }: { items: Milestone[]; branch: string }) {
   )
 }
 
-export function Resume() {
+export function Resume({ openProject }: { openProject: OpenProject }) {
   const { t } = useLanguage()
   const [active, setActive] = useState(chapters[0].id)
   useEffect(() => {
@@ -134,10 +135,12 @@ export function Resume() {
             </section>
             <section id="habilidades" data-reveal>
               <h3>{t('Habilidades')}</h3>
-              <SkillBoard />
+              <SkillBoard openProject={openProject} />
               <div className="skill-list">
                 {skills
-                  .filter((skill) => skill.items.length)
+                  .filter((skill) =>
+                    ['Desarrollo web', 'Herramientas de desarrollo', 'Otras tecnologías'].includes(skill.title),
+                  )
                   .map((skill) => (
                     <details className="accordion" key={skill.title}>
                       <summary>

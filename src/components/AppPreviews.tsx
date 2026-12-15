@@ -38,12 +38,10 @@ export function AppPreview({ project }: { project: Project }) {
               <span className="bubble">
                 /start <CheckCheck size={14} />
               </span>
-              <span className="bubble">{t('¿Qué quieres hacer?')}</span>
-              <span className="bubble">
-                {t('Registrar jornada')} <CheckCheck size={14} />
-              </span>
-              <span className="bubble">
-                {t('Jornada registrada')} <b>✓</b>
+              <span className="bubble">{t('Abre la Mini App para registrar tu jornada.')}</span>
+              <span className="mini-report">
+                <strong>Mini App · {t('Parte diario')}</strong>
+                <span>{t('Registrar jornada')} <b>✓</b></span>
               </span>
             </span>
           </span>

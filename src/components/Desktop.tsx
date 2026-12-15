@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, CircuitBoard, Mail, Send, Terminal, X } from 'lucide-react'
+import { ChevronRight, CircuitBoard, Terminal, X } from 'lucide-react'
 import { useLanguage } from '../language'
 import { personal } from '../data/personal'
 import { education } from '../data/education'
@@ -61,39 +61,6 @@ export function Properties() {
         )}
       </div>
     </div>
-  )
-}
-
-export function MailComposer() {
-  const { t } = useLanguage()
-  return (
-    <form
-      className="composer os-frame"
-      onSubmit={(event) => {
-        event.preventDefault()
-        const fields = new FormData(event.currentTarget)
-        const encode = (name: string) => encodeURIComponent(String(fields.get(name)).trim())
-        window.location.href = 'mailto:' + personal.email + '?subject=' + encode('subject') + '&body=' + encode('body')
-      }}
-    >
-      <h3 className="title-strip">
-        <Mail size={18} />
-        {t('Nuevo mensaje')}
-      </h3>
-      <label>
-        {t('Para')}
-        <input readOnly value={personal.email} />
-      </label>
-      <label>
-        {t('Asunto')}
-        <input required name="subject" maxLength={120} />
-      </label>
-      <textarea aria-label={t('Mensaje')} placeholder={t('Escribe tu mensaje…')} name="body" maxLength={1500} required />
-      <button className="os-key" type="submit">
-        <Send size={16} />
-        {t('Abrir en mi correo')}
-      </button>
-    </form>
   )
 }
 

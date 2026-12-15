@@ -490,8 +490,8 @@ button { cursor: pointer; }
   transform-origin: left center;
   pointer-events: none;
 }
-.email { font-size: clamp(1.2rem, 3.8vw, 3.6rem); font-weight: 560; line-height: 1.15; letter-spacing: -.025em; text-decoration: underline 1px var(--hot-light); text-underline-offset: .19em; overflow-wrap: anywhere; }
-.email:hover { color: var(--light-ink); }
+.email { font-size: clamp(1.2rem, 3.8vw, 3.6rem); font-weight: 560; line-height: 1.15; letter-spacing: -.025em; user-select: all; overflow-wrap: anywhere; }
+
 .copy-button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
 .copy-confirmation {
   position: absolute;
