@@ -1,0 +1,121 @@
+/* Each effect runs once. Keep the final text in flow for anchors and the résumé circuit. */
+.title-text, .glyph { position: relative; display: inline-block; }
+.title-text { max-width: 100%; }
+[data-effect="split"] .title-line { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-phase="waiting"] .title-text { opacity: 0; }
+
+  /* Projects — successive keycaps settle on the baseline. */
+  [data-phase="playing"][data-effect="keys"] .glyph {
+    animation: title-key .64s cubic-bezier(.18,.75,.22,1) calc(.058s * var(--i)) backwards;
+  }
+  @keyframes title-key {
+    from { opacity: 0; transform: translateY(65%) rotateX(68deg); }
+    55% { opacity: 1; transform: translateY(-9%); text-shadow: 0 .08em #5273a3; }
+    78% { transform: translateY(3%); }
+    to { transform: none; text-shadow: 0 0 transparent; }
+  }
+
+  /* Catalog — expand a small window from its center. */
+  [data-phase="playing"][data-effect="window"] .title-text {
+    animation: title-window .86s cubic-bezier(.55,0,.2,1) backwards;
+  }
+  @keyframes title-window {
+    0% { clip-path: inset(46% 49%); background: var(--hot-light); }
+    38% { clip-path: inset(45% 0); background: var(--hot-light); }
+    50% { background: #5273a3; }
+    100% { clip-path: inset(-8%); background: transparent; }
+  }
+
+  /* About — select each word, then release the selection. */
+  [data-phase="playing"][data-effect="selection"] .selected-word {
+    animation: title-select .64s steps(6,end) calc(.125s * var(--i)) backwards;
+    background: linear-gradient(var(--selection) 0 0) left center / 0 92% no-repeat;
+  }
+  @keyframes title-select {
+    0% { color: transparent; background-size: 0 92%; }
+    26%, 58% { color: white; background-size: 100% 92%; }
+    100% { color: inherit; background-size: 0 92%; }
+  }
+
+  /* Career — two halves of the same line lock together. */
+  [data-phase="playing"][data-effect="split"] .title-text { overflow: clip; overflow-clip-margin: .04em; }
+  [data-phase="playing"][data-effect="split"] .title-line {
+    animation: title-align .9s cubic-bezier(.18,.68,.2,1) backwards;
+  }
+  [data-phase="playing"][data-effect="split"] .title-text::before {
+    content: attr(data-copy);
+    position: absolute;
+    inset: 0;
+    clip-path: inset(49.9% 0 0);
+    animation: title-align-lower .9s cubic-bezier(.18,.68,.2,1) both;
+  }
+  @keyframes title-align {
+    from { opacity: 0; transform: translateX(-38%); clip-path: inset(0 0 50%); }
+    80% { opacity: 1; transform: none; clip-path: inset(0 0 50%); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes title-align-lower {
+    from { opacity: 0; transform: translateX(38%); color: var(--selection); }
+    80% { opacity: 1; transform: none; }
+    to { opacity: 0; transform: none; }
+  }
+
+  /* Experience — a node draws the first branch. */
+  [data-phase="playing"][data-effect="branch"] .title-text::after {
+    content: '';
+    position: absolute;
+    bottom: -.08em;
+    left: 0;
+    width: .12em;
+    height: .12em;
+    border-radius: 50%;
+    background: var(--hot);
+    animation: title-node .95s ease-in-out both;
+  }
+  [data-phase="playing"][data-effect="branch"] .title-text {
+    animation: title-branch .95s ease-in-out both;
+    background: linear-gradient(var(--hot) 0 0) left bottom / 0 2px no-repeat;
+  }
+  @keyframes title-branch {
+    from { clip-path: inset(-.2em 99% -.2em 0); background-size: 0 2px; }
+    78% { clip-path: inset(-.2em); background-size: 100% 2px; }
+    to { clip-path: inset(-.2em); background-size: 100% 0; }
+  }
+  @keyframes title-node {
+    0% { left: 0; }
+    78% { left: 99%; opacity: 1; }
+    to { left: 99%; opacity: 0; }
+  }
+
+  /* Education — the text comes into focus. */
+  [data-phase="playing"][data-effect="focus"] .title-text {
+    animation: title-focus .82s cubic-bezier(.16,.68,.2,1) both;
+  }
+  @keyframes title-focus {
+    from { opacity: 0; filter: blur(.15em); transform: scale(.74); }
+    72% { opacity: 1; filter: blur(0); transform: scale(1.02); }
+    to { transform: none; }
+  }
+
+  /* Skills — alternate contacts power up from the circuit board. */
+  [data-phase="playing"][data-effect="signal"] .glyph {
+    animation: title-signal .58s steps(5,end) calc(.055s * var(--i)) backwards;
+  }
+  @keyframes title-signal {
+    0% { color: transparent; background-color: #9ab4eb; transform: scaleY(.1); }
+    30% { color: transparent; background-color: var(--selection); transform: scaleY(1); }
+    52% { color: white; background-color: var(--selection); }
+    100% { color: inherit; background-color: transparent; }
+  }
+
+  /* Contact — a single block cursor follows the last typed character. */
+  [data-phase="playing"][data-effect="terminal"] .glyph {
+    animation: title-type .095s steps(1,end) calc(.095s * var(--i)) backwards;
+  }
+  @keyframes title-type {
+    0% { color: transparent; background: transparent; }
+    1%, 99% { color: transparent; background: var(--hot-light); }
+  }
+}

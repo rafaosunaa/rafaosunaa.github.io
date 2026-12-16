@@ -1,3 +1,4 @@
+import { SectionTitle } from './SectionTitle'
 import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
 import { useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
@@ -215,10 +216,9 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
           <span className="section-mark" /> {t('Portafolio')}
         </p>
         <div className="work-heading">
-          <h2 id="work-title" data-title-reveal>
+          <SectionTitle as="h2" id="work-title" effect="keys" dot>
             {t('Proyectos')}
-            <span className="accent">.</span>
-          </h2>
+          </SectionTitle>
           <a href="#catalogo" className="pill os-control">
             {t('Ver todos los proyectos')}
           </a>
@@ -246,7 +246,9 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
         </div>
         <section className="catalog" id="catalogo" aria-labelledby="catalog-title">
           <div className="catalog-heading">
-            <h3 id="catalog-title">{t('Todos los proyectos')}</h3>
+            <SectionTitle as="h3" id="catalog-title" effect="window">
+              {t('Todos los proyectos')}
+            </SectionTitle>
             <label className="catalog-search">
               <span className="catalog-prompt" aria-hidden="true">
                 &gt;

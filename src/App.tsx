@@ -1,3 +1,4 @@
+import { SectionTitle } from './components/SectionTitle'
 import { ShortcutIcon } from './components/ShortcutIcon'
 import { LanguageSelector, useLanguage } from './language'
 import { Properties, ConsoleWindow } from './components/Desktop'
@@ -141,7 +142,7 @@ function About() {
       <p className="eyebrow"><span className="section-mark"/> {t('Sobre mí')}</p>
       <div className="about-grid">
         <div>
-          <h2 id="about-title" data-title-reveal>{t(personal.aboutHeadline)}</h2>
+          <SectionTitle as="h2" id="about-title" effect="selection">{t(personal.aboutHeadline)}</SectionTitle>
           <div className="about-copy" data-reveal>
             {personal.photo && <img className="portrait" src={assetUrl(personal.photo)} alt={personal.name} loading="lazy" />}
             <p>{t(personal.bio)}</p>
@@ -178,7 +179,7 @@ function Contact() {
     <div className="shell">
       <p className="eyebrow"><span className="section-mark"/> {t(personal.location)}</p>
       <div className="contact-details">
-        <h2 data-title-reveal>{t('Contacto')}<span className="accent">.</span></h2>
+        <SectionTitle as="h2" effect="terminal" dot>{t('Contacto')}</SectionTitle>
         {personal.email && <div className="email-line">
           <span className="email">{personal.email}</span>
           <button type="button" className="copy-button os-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>

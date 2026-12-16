@@ -1,3 +1,4 @@
+import { SectionTitle } from './SectionTitle'
 import { useLanguage } from '../language'
 import { useEffect, useState } from 'react'
 import type { OpenProject } from './Projects'
@@ -95,10 +96,9 @@ export function Resume({ openProject }: { openProject: OpenProject }) {
         <p className="eyebrow">
           <span className="section-mark" /> {t('Currículum')}
         </p>
-        <h2 id="resume-title" data-title-reveal>
+        <SectionTitle as="h2" id="resume-title" effect="split" dot>
           {t('Trayectoria')}
-          <span className="accent">.</span>
-        </h2>
+        </SectionTitle>
         <div className="resume-layout">
           <nav className="chapter-nav" aria-label={t('Capítulos del currículum')}>
             {chapters.map((chapter) => (
@@ -110,11 +110,15 @@ export function Resume({ openProject }: { openProject: OpenProject }) {
           </nav>
           <div className="resume-content">
             <section id="experiencia">
-              <h3 data-reveal>{t('Experiencia')}</h3>
+              <SectionTitle as="h3" effect="branch">
+                {t('Experiencia')}
+              </SectionTitle>
               <Timeline branch="main" items={[...experience, ...volunteering]} />
             </section>
-            <section id="formacion" data-reveal>
-              <h3>{t('Formación')}</h3>
+            <section id="formacion">
+              <SectionTitle as="h3" effect="focus">
+                {t('Formación')}
+              </SectionTitle>
               <Timeline branch="education" items={education} />
               {certifications.length > 0 && (
                 <details className="accordion">
@@ -132,8 +136,10 @@ export function Resume({ openProject }: { openProject: OpenProject }) {
                 </details>
               )}
             </section>
-            <section id="habilidades" data-reveal>
-              <h3>{t('Habilidades')}</h3>
+            <section id="habilidades">
+              <SectionTitle as="h3" effect="signal">
+                {t('Habilidades')}
+              </SectionTitle>
               <SkillBoard openProject={openProject} />
             </section>
           </div>

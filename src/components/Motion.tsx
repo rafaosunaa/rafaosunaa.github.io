@@ -148,24 +148,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
         })
       }
       connectResumeTitle(root)
-      for (const heading of root.querySelectorAll('[data-title-reveal]')) {
-        const isProjects = heading.id === 'work-title'
-        gsap.fromTo(heading,
-          {
-            clipPath: isProjects ? 'inset(-.12em 100% -.16em -.16em)' : 'inset(-.12em -.16em 100% -.16em)',
-            opacity: .35,
-          },
-          {
-            clipPath: 'inset(-.12em -.16em -.16em -.16em)',
-            opacity: 1,
-            delay: isProjects ? .08 : 0,
-            duration: isProjects ? .8 : .68,
-            ease: 'power3.out',
-            clearProps: 'clipPath,opacity',
-            scrollTrigger: { trigger: heading, start: 'top 97%', once: true },
-          },
-        )
-      }
     })
 
     const motion = gsap.context(() => {

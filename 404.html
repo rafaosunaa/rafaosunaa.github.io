@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1b3ca6">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/styles/not-found.css">
+    <title>404 · Página no encontrada — Rafael Osuna Ventura</title>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"><img src="/mark.svg" width="70" height="28" alt="RO"><span>Rafael Osuna Ventura</span></a>
+      <select aria-label="Idioma" hidden>
+        <option value="es" lang="es">Español</option>
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </header>
+    <main>
+      <section aria-labelledby="message">
+        <div class="bar">
+          <span aria-hidden="true">&gt;_</span> portfolio.exe
+          <span class="lines"></span>
+          <a class="close" href="/" aria-label="Volver al inicio">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+        </div>
+        <div class="body">
+          <svg class="code" viewBox="0 0 410 164" aria-hidden="true" fill="#162e55">
+            <defs>
+              <path id="four" fill-rule="evenodd" d="M56 14h34v80h16v26H90v26H60v-26H2V80h12V62h12V46h14V30h16zm4 40H50v14H39v14H28v12h32z"/>
+              <pattern id="scan" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5" stroke="white" opacity=".18"/></pattern>
+            </defs>
+            <g fill="#b3c5e7" transform="translate(4 5)"><use href="#four"/><use href="#four" x="300"/></g>
+            <use href="#four"/><use href="#four" x="300"/>
+            <g stroke="#142849" stroke-width="3" stroke-linejoin="round">
+              <path d="M139 151h132" stroke-width="9" stroke="#bfd0ec"/>
+              <path d="M181 116h48v18l20 7v8h-88v-8l20-7z" fill="#adbfdd"/>
+              <path d="M161 141h88v8h-88z" fill="#f3f6ff"/>
+              <g class="monitor">
+                <path d="M128 19l10-10h134l10 10v104H128z" fill="#c6d6ee"/>
+                <rect x="126" y="18" width="158" height="111" rx="6" fill="#d3e1fa"/>
+                <path d="M131 121V24h146" fill="none" stroke="#fff"/>
+                <rect x="137" y="28" width="136" height="84" rx="5" fill="#254cdb"/>
+                <path d="M140 31h130v78H140z" fill="url(#scan)" stroke="none"/>
+                <path class="eyes" d="M166 48l16 16m0-16-16 16m62-16 16 16m0-16-16 16" stroke="#fff" stroke-width="6"/>
+                <path d="M183 97v-8h9v-6h26v6h9v8" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="miter"/>
+                <path d="M142 120h17m79 0h4m5 0h4" />
+                <rect x="258" y="117" width="10" height="6" stroke-width="2" fill="#ff8758"/>
+              </g>
+            </g>
+          </svg>
+          <h1 id="message"><span class="sr">404 · </span><span id="heading">Página no encontrada</span></h1>
+          <p>Puede que el enlace esté roto o que la página haya cambiado de sitio.</p>
+          <nav>
+            <a class="home" href="/">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 10H3m6-6-6 6 6 6"/></svg>
+              <span>Volver al inicio</span>
+            </a>
+            <a class="projects" href="/#catalogo">
+              <svg viewBox="0 0 24 24" stroke="#152e55" stroke-width="1.5" aria-hidden="true"><path d="M1 5h8l2 2h11v13H1z" fill="#95b5ff"/><path d="M1 11h22l-2 9H1z" fill="#345cff"/></svg>
+              <span>Ver proyectos</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/not-found.ts"></script>
+  </body>
+</html>

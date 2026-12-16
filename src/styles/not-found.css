@@ -1,0 +1,67 @@
+@import "./fonts.css";
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  color: #142849;
+  background: #1b3ca6 radial-gradient(#8eaaff55 1px, transparent 1px) center / 12px 12px;
+  font: 600 .9rem/1.4 "IBM Plex Mono", monospace;
+  cursor: url('/cursor.svg') 2 2, default;
+}
+a, select { color: inherit; text-decoration: none; cursor: url('/hand.svg') 10 2, pointer; }
+:focus-visible { outline: 3px solid #ee6b2b; outline-offset: 3px; }
+header, .brand, .bar, nav, nav a { display: flex; align-items: center; gap: .75rem; }
+header { background: #f4f7fc; justify-content: space-between; padding: 1rem 5.7vw; border-bottom: 2px solid #101831; }
+.brand { gap: 1.5rem; }
+main { display: grid; place-items: center; padding: 2rem 1rem 5rem; }
+section {
+  width: min(100%, 41rem);
+  border: 2px solid #101831;
+  box-shadow: 7px 7px #101831, inset 3px 3px #fff, inset -3px -3px #a4afc4;
+  background: #edf1f8;
+  padding: 6px;
+}
+.bar { background: #162e55; color: white; padding: .3rem .35rem .3rem .9rem; }
+.lines { flex: 1; height: 13px; background: repeating-linear-gradient(#a6bbe8 0 1px, transparent 1px 3px); }
+.close, select, nav a {
+  font: inherit;
+  color: #142849;
+  border: 1.5px solid #182b47;
+  box-shadow: inset 2px 2px white, inset -2px -2px #a4afc4, 2px 2px #182b47;
+  background: #e8edf5;
+  padding: .65rem .85rem;
+}
+.close { display: grid; padding: .45rem; }
+.close svg { width: 1.15rem; }
+.close:hover { background: #ffb78e; }
+.body { text-align: center; padding: clamp(1.7rem, 5vw, 3rem) 1rem; }
+.code { width: min(88%, 24rem); display: block; margin: 0 auto 1.5rem; }
+h1 { margin: 0; font: 700 clamp(1.6rem, 5vw, 2.65rem)/1.04 "Chakra Petch", sans-serif; text-transform: uppercase; }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+p { max-width: 39ch; margin: .9rem auto 1.8rem; color: #3b5675; text-wrap: balance; font: 450 1.05rem/1.5 'Space Grotesk Variable', sans-serif; }
+nav { justify-content: center; gap: 1.15rem; flex-wrap: wrap; }
+nav a { min-height: 3rem; justify-content: center; transition: transform .12s; }
+nav svg { width: 1.25rem; flex: none; }
+.home { background: #234ee5; color: white; box-shadow: inset 2px 2px #7496ff, inset -2px -2px #1436b9, 2px 2px #182b47; }
+nav a:hover { transform: translate(-1px,-1px); filter: brightness(1.08); }
+nav a:active, .close:active { transform: translate(2px,2px); box-shadow: inset 2px 2px #14284966; }
+@media (max-width: 540px) {
+  main { padding-block: 1.6rem; }
+  .brand span { display: none; }
+  .brand img { width: 3.5rem; height: auto; }
+  nav { flex-direction: column; gap: .8rem; }
+  nav a { width: min(100%, 17rem); font-size: .82rem; }
+  p { font-size: .98rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  section { animation: open .38s cubic-bezier(.18,.8,.28,1) both; }
+  .monitor { animation: float 4s ease-in-out infinite; }
+  .eyes { transform-origin: 205px 56px; animation: blink 4s ease-out infinite; }
+  @keyframes open { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+  @keyframes float { 50% { transform: translateY(-4px); } }
+  @keyframes blink { 0%, 76%, 83%, 100% { transform: none; } 80% { transform: scaleY(.1); } }
+}
