@@ -1,7 +1,7 @@
 import { SectionTitle } from './SectionTitle'
 import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
-import { useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, Ref } from 'react'
 import {
   CirclePlus,
@@ -44,10 +44,19 @@ function navigateExplorer(event: KeyboardEvent<HTMLUListElement>) {
   const index = entries.findIndex((entry) => entry === event.target)
   if (index < 0) return
 
-  // Use the rendered grid so vertical moves follow the current viewport and view.
-  const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
-  const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }
-  const next = entries[index + offsets[event.key]]
+  let next = entries[index + (event.key === 'ArrowLeft' ? -1 : 1)]
+  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    // The practice section starts on a fresh row even when the previous row isn't full.
+    const current = entries[index].getBoundingClientRect()
+    const direction = event.key === 'ArrowUp' ? -1 : 1
+    const candidates = entries
+      .map((entry) => {
+        const box = entry.getBoundingClientRect()
+        return { entry, dy: (box.top - current.top) * direction, dx: Math.abs(box.left - current.left) }
+      })
+      .filter((item) => item.dy > 1)
+    next = candidates.sort((a, b) => a.dy - b.dy || a.dx - b.dx)[0]?.entry
+  }
   if (next) {
     event.preventDefault()
     next.focus()
@@ -56,6 +65,7 @@ function navigateExplorer(event: KeyboardEvent<HTMLUListElement>) {
 
 function ProjectMeta({ project }: { project: Project }) {
   const { t } = useLanguage()
+  if (project.practices) return <span className="project-meta">{t('Prácticas por área')}</span>
   return (
     <span className="project-meta">
       {t(project.category)}
@@ -137,38 +147,42 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
   const trigger = useRef<HTMLButtonElement | null>(null)
   const terms = searchable(query.trim()).split(/\s+/).filter(Boolean)
   const visible = projects.filter((project) => {
-    if (category !== 'Todos' && project.category !== category) return false
+    const sources = [project, ...(project.practices ?? [])]
+    if (category !== 'Todos' && !sources.some((item) => item.category === category)) return false
     if (!terms.length) return true
-    const termsInProject = [
-      project.title,
-      folderName(project),
-      project.category,
-      project.context ?? '',
-      project.description,
-      ...(project.languages ?? []),
-      ...project.technologies,
-      ...(project.examples ?? []),
-    ]
+    const termsInProject = sources.flatMap((item) => [
+      item.title,
+      folderName(item),
+      item.category,
+      item.context ?? '',
+      item.description,
+      ...(item.languages ?? []),
+      ...item.technologies,
+      ...(item.examples ?? []),
+    ])
     const text = searchable([...termsInProject, ...termsInProject.map(t)].join(' '))
     return terms.every((term) => text.includes(term))
   })
 
   function showStatus(project: Project | null) {
-    if (status.current) status.current.textContent = project ? t(project.title) + ' · ' + t(project.category) : ''
+    if (status.current)
+      status.current.textContent = project
+        ? t(project.title) + ' · ' + t(project.practices ? 'Prácticas por área' : project.category)
+        : ''
   }
 
   function snapshot() {
     previous.current.clear()
     showStatus(null)
     if (!folders || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    for (const item of grid.current?.children ?? []) {
+    for (const item of grid.current?.querySelectorAll<HTMLElement>('[data-id]') ?? []) {
       previous.current.set(item.getAttribute('data-id')!, item.getBoundingClientRect())
     }
   }
 
   useLayoutEffect(() => {
     if (!previous.current.size) return
-    for (const item of grid.current?.children ?? []) {
+    for (const item of grid.current?.querySelectorAll<HTMLElement>('[data-id]') ?? []) {
       const old = previous.current.get(item.getAttribute('data-id')!)
       item.getAnimations().forEach((animation) => animation.cancel())
       const box = item.getBoundingClientRect()
@@ -218,6 +232,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
     document.body.classList.add('dialog-open')
     panel.style.translate = ''
     panel.showModal()
+    panel.focus({ preventScroll: true })
     const saved = savedWindows.current.get(selected.id)
     if (saved) {
       panel.querySelector<HTMLElement>('.window-page')!.scrollTop = saved.scroll
@@ -333,7 +348,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                 {t('Proyectos')}
               </span>
               <p className="catalog-count" role="status">
-                {visible.length} {t(visible.length === 1 ? 'proyecto' : 'proyectos')}
+                {visible.length} {t(visible.length === 1 ? 'carpeta' : 'carpetas')}
               </p>
             </div>
             <div className="filters" role="group" aria-label={t('Filtrar proyectos')}>
@@ -355,38 +370,45 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
             </div>
             {visible.length > 0 ? (
               <ul ref={grid} className={folders ? 'catalog-folders' : 'catalog-list'} onKeyDown={navigateExplorer}>
-                {visible.map((project) => (
-                  <li key={project.id} data-id={project.id}>
-                    <button
-                      type="button"
-                      className="catalog-entry"
-                      aria-haspopup="dialog"
-                      title={folders ? t(project.title) : undefined}
-                      onPointerEnter={() => showStatus(project)}
-                      onPointerLeave={() => showStatus(null)}
-                      onFocus={() => showStatus(project)}
-                      onBlur={() => showStatus(null)}
-                      onClick={(event) => openProject(project, event.currentTarget)}
-                    >
-                      {folders ? (
-                        <ProjectFolder project={project}>
-                          {project.gallery?.length ? (
-                            <img className="project-image" src={assetUrl(project.gallery[0].src)} loading="lazy" alt="" />
-                          ) : (
-                            <ProjectArtwork kind={project.artwork} />
-                          )}
-                        </ProjectFolder>
-                      ) : (
-                        <>
-                          <span>
-                            <ProjectMeta project={project} />
-                            <span className="catalog-name">{t(project.title)}</span>
-                          </span>
-                          <CirclePlus size={22} strokeWidth={1.4} aria-hidden="true" />
-                        </>
-                      )}
-                    </button>
-                  </li>
+                {visible.map((project, index) => (
+                  <Fragment key={project.id}>
+                    {project.practices && !visible[index - 1]?.practices && (
+                      <li className="lab-divider">
+                        <h4>{t('Prácticas por área')}</h4>
+                      </li>
+                    )}
+                    <li data-id={project.id} className={project.practices ? 'lab-folder' : undefined}>
+                      <button
+                        type="button"
+                        className="catalog-entry"
+                        aria-haspopup="dialog"
+                        title={folders ? t(project.title) : undefined}
+                        onPointerEnter={() => showStatus(project)}
+                        onPointerLeave={() => showStatus(null)}
+                        onFocus={() => showStatus(project)}
+                        onBlur={() => showStatus(null)}
+                        onClick={(event) => openProject(project, event.currentTarget)}
+                      >
+                        {folders ? (
+                          <ProjectFolder project={project}>
+                            {project.gallery?.length ? (
+                              <img className="project-image" src={assetUrl(project.gallery[0].src)} loading="lazy" alt="" />
+                            ) : (
+                              <ProjectArtwork kind={project.artwork} />
+                            )}
+                          </ProjectFolder>
+                        ) : (
+                          <>
+                            <span>
+                              <ProjectMeta project={project} />
+                              <span className="catalog-name">{t(project.title)}</span>
+                            </span>
+                            <CirclePlus size={22} strokeWidth={1.4} aria-hidden="true" />
+                          </>
+                        )}
+                      </button>
+                    </li>
+                  </Fragment>
                 ))}
               </ul>
             ) : (
@@ -490,31 +512,21 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                 className="dialog-close os-key"
                 aria-label={t('Cerrar proyecto')}
                 data-tip={t('Cerrar')}
-                autoFocus
                 onClick={() => dialog.current?.close()}
               >
                 <X size={19} />
               </button>
             </div>
             <div className="window-page">
-              <ProjectGallery key={selected.id} project={selected} />
+              {!selected.practices && <ProjectGallery key={selected.id} project={selected} />}
               <div className="dialog-body">
                 <p className="eyebrow">
-                  {t(selected.category)}
-                  {selected.context && ` · ${t(selected.context)}`}
+                  {!selected.practices && t(selected.category)}
+                  {selected.practices ? t('Prácticas por área') : selected.context && ` · ${t(selected.context)}`}
                 </p>
                 <h3 id="project-dialog-title">{t(selected.title)}</h3>
                 <p>{t(selected.description)}</p>
-                {selected.examples?.length ? (
-                  <div className="project-details">
-                    <h4>{t('En detalle')}</h4>
-                    <ul className="project-examples">
-                      {selected.examples.map((example) => (
-                        <li key={example}>{t(example)}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
+                <Examples project={selected} />
                 <div className="project-stack">
                   {(
                     [
@@ -539,33 +551,81 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                     <a href={assetUrl(selected.video)}>{t('Descargar vídeo')}</a>
                   </video>
                 )}
-                <div className="link-row">
-                  {selected.github && (
-                    <a href={selected.github} className="pill os-control">
-                      <GitFork size={17} /> {t('Repositorio')}
-                    </a>
-                  )}
-                  {selected.resource && (
-                    <a href={selected.resource.url} className="pill os-control">
-                      <FileText size={17} /> {t(selected.resource.label)}
-                    </a>
-                  )}
-                  {selected.walkthrough && (
-                    <a href={selected.walkthrough} className="pill os-control">
-                      <Play size={17} /> {t('Ver vídeo')}
-                    </a>
-                  )}
-                  {selected.demo && (
-                    <a href={selected.demo} className="pill os-control">
-                      <CodeXml size={17} /> {t('Demo')}
-                    </a>
-                  )}
-                </div>
+                {selected.practices ? (
+                  <div className="practice-list">
+                    <h4>{t('Material de prácticas')}</h4>
+                    {selected.practices.map((item) => (
+                      <Practice key={item.id} project={item} />
+                    ))}
+                  </div>
+                ) : (
+                  <Links project={selected} />
+                )}
               </div>
             </div>
           </div>
         )}
       </dialog>
     </section>
+  )
+}
+
+function Examples({ project }: { project: Project }) {
+  const { t } = useLanguage()
+  return project.examples?.length ? (
+    <div className="project-details">
+      <h4>{t('En detalle')}</h4>
+      <ul className="project-examples">
+        {project.examples.map((example) => (
+          <li key={example}>{t(example)}</li>
+        ))}
+      </ul>
+    </div>
+  ) : null
+}
+
+function Links({ project }: { project: Project }) {
+  const { t } = useLanguage()
+  return (
+    <div className="link-row">
+      {project.github && (
+        <a href={project.github} className="pill os-control">
+          <GitFork size={17} /> {t('Repositorio')}
+        </a>
+      )}
+      {project.resource && (
+        <a href={project.resource.url} className="pill os-control">
+          <FileText size={17} /> {t(project.resource.label)}
+        </a>
+      )}
+      {project.walkthrough && (
+        <a href={project.walkthrough} className="pill os-control">
+          <Play size={17} /> {t('Ver vídeo')}
+        </a>
+      )}
+      {project.demo && (
+        <a href={project.demo} className="pill os-control">
+          <CodeXml size={17} /> {t('Demo')}
+        </a>
+      )}
+    </div>
+  )
+}
+
+function Practice({ project }: { project: Project }) {
+  const { t } = useLanguage()
+  const [expanded, setExpanded] = useState(false)
+  return (
+    <details onToggle={(event) => setExpanded(event.currentTarget.open)}>
+      <summary>{t(project.title)}</summary>
+      {expanded && (
+        <div>
+          <ProjectGallery project={project} />
+          <p>{t(project.description)}</p>
+          <Examples project={project} />
+          <Links project={project} />
+        </div>
+      )}
+    </details>
   )
 }

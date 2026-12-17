@@ -14,6 +14,8 @@ export interface Project {
   technologies: string[]
   artwork: Artwork
   featured?: boolean
+  practices?: Project[]
+  unpublished?: boolean
   context?: string
   examples?: string[]
   languages?: string[]
@@ -27,7 +29,7 @@ export interface Project {
 
 const github = 'https://github.com/rafaosunaa/'
 
-export const projects: Project[] = [
+export const entries: Project[] = [
   {
     id: 'gestion-agricola', title: 'Gestión agrícola por Telegram', category: 'Software', artwork: 'agriculture', featured: true, context: 'Proyecto privado',
     description: 'Mini App de Telegram para registrar jornadas de campo y centralizar la gestión de los partes diarios.',
@@ -123,7 +125,7 @@ export const projects: Project[] = [
     technologies: ['React', 'GSAP', 'Vite', 'Tailwind CSS', 'GitHub Pages'], github: github + 'rafaosunaa.github.io',
   },
   {
-    id: 'webs', title: 'Proyectos de desarrollo web', category: 'Web', artwork: 'agriculture', context: 'Enlaces pendientes',
+    id: 'webs', unpublished: true, title: 'Proyectos de desarrollo web', category: 'Web', artwork: 'agriculture', context: 'Enlaces pendientes',
     description: 'Selección de páginas web realizadas. Los detalles y enlaces se incorporarán a medida que estén disponibles.',
     technologies: [],
   },
@@ -194,8 +196,59 @@ export const projects: Project[] = [
     technologies: ['Unity'],
   },
   {
-    id: 'otro-videojuego', title: 'Videojuego pendiente de publicar', category: 'Videojuegos', artwork: 'unity', context: 'Publicación pendiente',
+    id: 'otro-videojuego', unpublished: true, title: 'Videojuego pendiente de publicar', category: 'Videojuegos', artwork: 'unity', context: 'Publicación pendiente',
     description: 'Proyecto de videojuego adicional. El título, los detalles y los recursos se añadirán al preparar su publicación.',
     technologies: [],
   },
+]
+
+// Keep the original material available to the skills board and the practice folders.
+function practiceFolder(id: string, title: string, description: string, ids: string[]): Project {
+  const practices = ids.map(key => {
+    const entry = entries.find(item => item.id === key)
+    if (!entry) throw new Error('Unknown practice: ' + key)
+    return entry
+  })
+  return {
+    id, title, description, practices,
+    context: 'Prácticas por área',
+    category: practices[0].category,
+    artwork: practices[0].artwork,
+    languages: [...new Set(practices.flatMap(item => item.languages ?? []))],
+    technologies: [...new Set(practices.flatMap(item => item.technologies))],
+  }
+}
+
+const folders = [
+  practiceFolder(
+    'lab-code', 'Programación y arquitectura',
+    'En C++ trabajé con punteros, recursividad y memoria dinámica. Con el 8085 y DLX seguí los datos entre registros, memoria y puertos para entender qué ocurre al ejecutar cada instrucción.',
+    ['fundamentos-c', 'ensamblador'],
+  ),
+  practiceFolder(
+    'lab-web', 'Desarrollo web y datos',
+    'Creé interfaces con HTML, CSS y JavaScript para filtrar catálogos XML. En el servidor usé PHP y MySQLi para convertir consultas SQL en tablas de inventario y formularios.',
+    ['lenguajes-marcas', 'implantacion-web'],
+  ),
+  practiceFolder(
+    'lab-db', 'Bases de datos y SQL',
+    'Pasé de modelar relaciones y consultar datos de empleados a programar procedimientos y disparadores en MySQL. Practiqué cómo tratar registros duplicados y limitar importes antes de guardarlos.',
+    ['gestion-bbdd', 'admin-bbdd'],
+  ),
+  practiceFolder(
+    'lab-sys', 'Sistemas y hardware',
+    'Trabajé con máquinas virtuales, permisos de usuario y almacenamiento en red. Comparé configuraciones RAID en Windows y Ubuntu y monté un NAS con Raspberry Pi y Samba.',
+    ['admin-sistemas', 'hardware'],
+  ),
+  practiceFolder(
+    'lab-net', 'Redes y seguridad',
+    'Segmenté redes con VLAN en Packet Tracer y configuré DHCP y DNS. También documenté cómo mantener un servicio disponible con un clúster y cómo verificar la integridad de una copia de seguridad.',
+    ['packet-tracer', 'servicios-red', 'redes'],
+  ),
+]
+
+const grouped = new Set(folders.flatMap(folder => folder.practices))
+export const projects = [
+  ...entries.filter(entry => !entry.unpublished && !grouped.has(entry)),
+  ...folders,
 ]

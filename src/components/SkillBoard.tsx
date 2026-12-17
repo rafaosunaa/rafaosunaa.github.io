@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, CircuitBoard } from 'lucide-react'
 import { skills } from '../data/skills'
-import { projects } from '../data/projects'
+import { entries } from '../data/projects'
 import { useLanguage } from '../language'
 import type { OpenProject } from './Projects'
 
@@ -61,7 +61,7 @@ export function SkillBoard({ openProject }: { openProject: OpenProject }) {
   const { t } = useLanguage()
   const [active, setActive] = useState(0)
   const current = skills[active]
-  const project = projects.find((item) => item.id === current.project)!
+  const project = entries.find((item) => item.id === current.project)!
   return (
     <>
       <p className="board-hint">{t('Selecciona un componente para ver las tecnologías y un proyecto donde las utilicé.')}</p>

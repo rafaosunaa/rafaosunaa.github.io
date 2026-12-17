@@ -9,6 +9,11 @@ import { useLanguage } from '../language'
 
 // Short desktop labels. The list and project dialog retain the full titles.
 const folders: Record<string, [string, string, LucideIcon?]> = {
+  'lab-code': ['Programación y arquitectura', '#c4e7fa', Cpu],
+  'lab-sys': ['Sistemas y hardware', '#ffda79', Server],
+  'lab-net': ['Redes y seguridad', '#b9dfbd', Network],
+  'lab-web': ['Desarrollo web y datos', '#ced4ed', CodeXml],
+  'lab-db': ['Bases de datos y SQL', '#ff9878', Database],
   'gestion-agricola': ['Agro Telegram', '#c4e7fa'],
   invernadero: ['Invernadero', '#b9dfbd'],
   'lego-ev3': ['LEGO EV3', '#ff9878'],
