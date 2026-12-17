@@ -1,18 +1,68 @@
-# Mi portfolio · Rafael Osuna Ventura
+# Un portfolio en forma de escritorio
 
-Soy técnico superior en Administración de Sistemas Informáticos en Red e Ingeniero Informático. He creado este portfolio para reunir mis proyectos, compartir mi currículum y mostrar lo que he ido aprendiendo en desarrollo, sistemas, redes y ciberseguridad.
+![React · TypeScript · Vite · GSAP · Tailwind CSS](docs/images/tecnologias.svg)
 
-Entre mis proyectos destacados están una aplicación de Telegram para gestionar partes de trabajo agrícola, un invernadero automatizado con Arduino, un robot de reparto con LEGO EV3 y un simulador del sistema solar en C++ y OpenGL. En el catálogo también muestro trabajos de domótica con Raspberry Pi y Arduino, un proyecto de cableado estructurado con su plano original y prácticas de ASIR y de la universidad.
+La portada arranca como un ordenador clásico. Tras el arranque, el visitante puede explorar el catálogo, abrir fichas en ventanas y consultar formación, experiencia y habilidades. La ilustración del equipo y la placa base está construida en SVG.
 
-He desarrollado la web con React, TypeScript y Vite. Me inspiré en los escritorios clásicos para diseñar el arranque, las ventanas y el explorador de proyectos. Dibujé el ordenador y la placa base en SVG y usé GSAP para las animaciones al hacer scroll. Publico los cambios con GitHub Pages.
+<p align="center">
+<img src="docs/images/portada.png" alt="Inicio en escritorio" width="73%"> <img src="docs/images/movil.png" alt="Inicio móvil" width="24%"><br>
+<img src="docs/images/proyectos.png" alt="Catálogo de proyectos" width="73%"> <img src="docs/images/menu.png" alt="Menú móvil" width="24%"><br>
+<img src="docs/images/404.png" alt="Página de error" width="64%">
+</p>
 
-## Ejecutarlo en local
+_Capturas locales de la compilación de producción con Chrome y Playwright._
 
-Con Node.js 24 instalado, ejecuta estos comandos desde la carpeta del proyecto.
+## Componentes y decisiones técnicas
 
-```sh
-npm ci
-npm run dev
+| Componente | Responsabilidad y comportamiento |
+|:---|:---|
+| [Composición](src/App.tsx) | Reúne las secciones y la cabecera. La navegación móvil mantiene su propio estado de apertura y los enlaces internos dirigen al visitante a cada sección. |
+| [Explorador](src/components/Projects.tsx) | El componente mantiene categoría, consulta, selección y ventanas minimizadas. La lista de destacados procede de las mismas fichas que usa el catálogo. |
+| [Modelo de contenido](src/data/projects.ts) | El tipo `Project` reúne identificador, categoría, descripción, tecnologías y representación gráfica. `studyProjects.ts` amplía el catálogo académico. |
+| [Idiomas](src/language.tsx) | La selección de español, inglés o francés se integra con los textos de `translations.ts`. Los estilos residen en `src/styles/` y los recursos estáticos en `public/`. |
+| [Entrega](vite.config.ts) | Vite procesa la página principal y la 404. El middleware local atiende rutas desconocidas con la página de error. El flujo de Pages usa Node 24 y publica el contenido compilado de `dist/`. |
+
+**Material complementario** · [pages.yml](.github/workflows/pages.yml)
+
+## Funcionamiento
+
+```mermaid
+flowchart LR
+    A["Inicio y navegación"] --> B["Explorador de proyectos"]
+    B --> C["Ficha en ventana"]
+    C --> D["Recursos del proyecto"]
+    B --> E["Filtros y búsqueda"]
+    E --> C
 ```
 
-`npm run build` comprueba los tipos y genera el sitio en `dist/`. Los textos y las fichas del portfolio están en `src/data/`.
+## Preparación y ejecución
+
+Usa Node.js 24 y npm. Desde la raíz ejecuta `npm ci`, `npm run dev` y abre la dirección local indicada por Vite. Con `npm run build` se validan los tipos y se genera la distribución. `npm run preview` permite revisarla. También puedes visitar el [sitio publicado](https://rafaosunaa.github.io/).
+
+### Ejemplo de uso
+
+Pulsa Intro durante el arranque y selecciona Proyectos. En móvil abre Menú para ver los destinos disponibles. Para añadir una ficha en una futura revisión, comprueba que la categoría pertenece al catálogo y que el identificador es único.
+
+## Un recorrido por el escritorio
+
+![Detalle del proyecto de reparto EV3 en la compilación local](docs/images/detalle.png)
+
+| Interacción con Playwright | Resultado observado |
+|:---|:---|
+| Cambiar entre inglés, francés y español | El título cambia a `Projects`, `Projets` y `Proyectos`. |
+| Combinar Robótica con `ev3` | Queda una ficha. Se puede pasar a lista y abrirla con Intro. |
+| Buscar un término ausente | El recuento cae a cero. |
+| Minimizar y restaurar | A 1440 × 900, la sección `#sobre-mi` interceptó dos intentos con el puntero. Intro restauró la ventana y Escape la cerró. |
+| Menú a 390 × 844 | Escape cerró la navegación móvil. |
+
+La prueba HTTP se hizo contra la vista previa de Vite. El alojamiento público puede tener reglas de redirección diferentes. El componente `DownloadCV` está desactivado en `src/App.tsx`.
+
+## Verificación y límites
+
+TypeScript y Vite completaron la compilación. Se verificaron HTTP 200 en la raíz y 404 en una ruta inexistente, tres idiomas, búsqueda, filtro, ventanas y menú móvil. Se reprodujo un bloqueo de puntero al restaurar.
+
+**Próximo paso.** Revisar el solapamiento de la sección sobre mí con la ventana minimizada y repetir el recorrido con puntero y teclado tras el ajuste.
+
+---
+
+Rafael Osuna Ventura.
