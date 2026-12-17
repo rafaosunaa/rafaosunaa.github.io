@@ -47,7 +47,7 @@ export function ProjectFolder({ project, children }: { project: Project; childre
       <span className="folder-back"/>
       <span className="folder-sheet"/>
       <span className="folder-preview" style={{ backgroundColor: color, color: color === '#202747' ? '#fff' : undefined }}>
-        {Icon ? <><Icon strokeWidth={1.7}/><span className="preview-lines"/></> : children}
+        {Icon && !project.gallery?.length ? <><Icon strokeWidth={1.7}/><span className="preview-lines"/></> : children}
       </span>
       <span className="folder-front"/>
     </span>

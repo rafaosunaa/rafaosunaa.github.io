@@ -5,6 +5,9 @@ import { useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, Ref } from 'react'
 import {
   CirclePlus,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
   CodeXml,
   FileText,
   GitFork,
@@ -61,20 +64,57 @@ function ProjectMeta({ project }: { project: Project }) {
   )
 }
 
-function Media({ project }: { project: Project }) {
+function ProjectGallery({ project }: { project: Project }) {
   const { t } = useLanguage()
-  if (project.image) {
+  const [index, setIndex] = useState(0)
+  const images = project.gallery
+  if (!images?.length)
     return (
-      <img
-        className="project-image"
-        loading="lazy"
-        decoding="async"
-        src={assetUrl(project.image.src)}
-        alt={t(project.image.alt)}
-      />
+      <figure className="dialog-art">
+        <ProjectArtwork kind={project.artwork} />
+        <figcaption className="art-caption">{t('Ilustración conceptual')}</figcaption>
+      </figure>
     )
-  }
-  return <ProjectArtwork kind={project.artwork} />
+
+  const image = images[index]
+  const move = (step: number) => setIndex((current) => (current + step + images.length) % images.length)
+  return (
+    <figure
+      className="project-gallery"
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowLeft') move(-1)
+        if (event.key === 'ArrowRight') move(1)
+      }}
+    >
+      <a
+        className="gallery-view"
+        href={assetUrl(image.src)}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={t('Abrir imagen original')}
+        aria-label={t('Abrir imagen original') + ' · ' + t(image.alt)}
+      >
+        <img key={image.src} src={assetUrl(image.src)} alt={t(image.alt)} />
+        <span className="os-key">
+          <Expand size={17} />
+        </span>
+      </a>
+      <figcaption>
+        <span aria-live="polite">{t(image.alt)}</span>
+        {images.length > 1 && (
+          <div className="gallery-controls">
+            <button type="button" className="os-key" aria-label={t('Imagen anterior')} onClick={() => move(-1)}>
+              <ChevronLeft size={18} />
+            </button>
+            {index + 1} / {images.length}
+            <button type="button" className="os-key" aria-label={t('Imagen siguiente')} onClick={() => move(1)}>
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        )}
+      </figcaption>
+    </figure>
+  )
 }
 
 export type OpenProject = (project: Project, trigger: HTMLButtonElement) => void
@@ -105,6 +145,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
       project.category,
       project.context ?? '',
       project.description,
+      ...(project.languages ?? []),
       ...project.technologies,
       ...(project.examples ?? []),
     ]
@@ -329,7 +370,11 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                     >
                       {folders ? (
                         <ProjectFolder project={project}>
-                          <Media project={project} />
+                          {project.gallery?.length ? (
+                            <img className="project-image" src={assetUrl(project.gallery[0].src)} loading="lazy" alt="" />
+                          ) : (
+                            <ProjectArtwork kind={project.artwork} />
+                          )}
                         </ProjectFolder>
                       ) : (
                         <>
@@ -452,12 +497,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
               </button>
             </div>
             <div className="window-page">
-              <figure className="dialog-art">
-                <Media project={selected} />
-                {(!selected.image || selected.image.caption) && (
-                  <figcaption className="art-caption">{t(selected.image?.caption ?? 'Ilustración conceptual')}</figcaption>
-                )}
-              </figure>
+              <ProjectGallery key={selected.id} project={selected} />
               <div className="dialog-body">
                 <p className="eyebrow">
                   {t(selected.category)}
@@ -475,13 +515,25 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                     </ul>
                   </div>
                 ) : null}
-                {selected.technologies.length > 0 && (
-                  <ul className="tags">
-                    {selected.technologies.map((technology) => (
-                      <li key={technology}>{t(technology)}</li>
-                    ))}
-                  </ul>
-                )}
+                <div className="project-stack">
+                  {(
+                    [
+                      ['Lenguajes', selected.languages],
+                      ['Tecnologías y herramientas', selected.technologies],
+                    ] as const
+                  ).map(([label, items]) =>
+                    items?.length ? (
+                      <div key={label}>
+                        <h4>{t(label)}</h4>
+                        <ul className="tags">
+                          {items.map((item) => (
+                            <li key={item}>{t(item)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null,
+                  )}
+                </div>
                 {selected.video && (
                   <video controls preload="none" src={assetUrl(selected.video)}>
                     <a href={assetUrl(selected.video)}>{t('Descargar vídeo')}</a>
