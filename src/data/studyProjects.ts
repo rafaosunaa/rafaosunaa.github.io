@@ -5,10 +5,10 @@ const github = 'https://github.com/rafaosunaa/'
 export const studyProjects: Project[] = [
   {
     id: 'packet-tracer', title: 'Diseño y simulación de redes Cisco', category: 'Sistemas y redes', artwork: 'network', context: 'Prácticas ASIR',
-    description: 'Preparé tres escenarios en Packet Tracer para pasar de configurar un switch a separar los equipos de distintas aulas en redes virtuales.',
+    description: 'Tres topologías en Cisco Packet Tracer muestran cómo separar los equipos de distintas aulas en redes virtuales sin duplicar la infraestructura física.',
     examples: [
-      'Conecté cuatro ordenadores a dos switches y configuré un enlace troncal para transportar dos VLAN entre ambos.',
-      'Comprobé con ping qué equipos podían comunicarse. Al cambiar un puerto de VLAN, dos equipos que antes se alcanzaban dejaron de hacerlo.',
+      'En una de las topologías, cuatro equipos se reparten entre dos switches unidos por un enlace troncal que transporta dos VLAN.',
+      'Las pruebas de conectividad con ping confirmaron que al reasignar un puerto a otra VLAN, dos equipos que antes se comunicaban quedaron aislados.',
     ],
     gallery: [
       { src: '/projects/vlan-puertos.webp', alt: 'Asignación de puertos del switch' },
@@ -18,10 +18,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'servicios-red', title: 'Servicios de red e Internet', category: 'Sistemas y redes', artwork: 'network', context: 'Prácticas ASIR',
-    description: 'En dieciséis prácticas seguí el recorrido de una petición web, desde que el equipo recibe una IP por DHCP hasta que resuelve el nombre por DNS y accede al servidor HTTP.',
+    description: 'La documentación sigue el acceso a un sitio web desde la configuración IP del cliente hasta la respuesta del servidor HTTP. Esta secuencia permite distinguir un fallo de conectividad de un problema de resolución de nombres.',
     examples: [
-      'Configuré la asignación de direcciones con DHCP y la resolución directa e inversa de nombres con BIND9.',
-      'Para estudiar la continuidad del servicio, documenté un clúster en Debian con Corosync, Pacemaker y Apache y otro en Windows Server.',
+      'DHCP asigna las direcciones IP y BIND9 resuelve tanto los nombres de dominio como las consultas inversas a partir de una dirección.',
+      'El análisis de disponibilidad compara un clúster en Debian con Corosync, Pacemaker y Apache con otro en Windows Server.',
     ],
     gallery: [
       { src: '/projects/dns-directa.webp', alt: 'Zona DNS directa en BIND9' },
@@ -32,10 +32,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'admin-sistemas', title: 'Administración de sistemas y almacenamiento', category: 'Sistemas y redes', artwork: 'network', context: 'Prácticas ASIR',
-    description: 'Once prácticas sobre cómo crear máquinas virtuales, gestionar quién puede acceder a ellas y organizar el almacenamiento compartido.',
+    description: 'La administración del entorno combina virtualización con KVM, gestión de identidades en Active Directory y almacenamiento compartido para los usuarios de la red.',
     examples: [
-      'Trabajé con usuarios de Active Directory y máquinas virtuales KVM. También comparé la configuración de RAID en Windows y Ubuntu.',
-      'Configuré un NAS con Raspberry Pi y Samba y estudié cómo compartir archivos con FreeNAS.',
+      'La comparación entre Windows y Ubuntu detalla cómo crear y supervisar conjuntos RAID desde las herramientas de cada sistema.',
+      'El servidor NAS utiliza una Raspberry Pi y Samba para compartir archivos en la red local. La documentación también aborda la configuración de FreeNAS.',
     ],
     gallery: [
       { src: '/projects/raid-creacion.webp', alt: 'Creación de un RAID 1 en Ubuntu' },
@@ -46,10 +46,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'implantacion-web', title: 'Implantación de aplicaciones web', category: 'Web', artwork: 'agriculture', context: 'Prácticas ASIR',
-    description: 'En cinco ejercicios con PHP y MySQLi convertí los resultados de consultas SQL en tablas de inventario y listas desplegables.',
+    description: 'La interfaz de inventario permite identificar productos con pocas existencias. PHP consulta la base de datos mediante MySQLi y presenta los resultados en tablas y listas desplegables.',
     examples: [
-      'La primera y la última vista muestran productos con menos de 100 unidades. En la última alterné el color de las filas para facilitar la lectura.',
-      'En los ejercicios de PHP usé MySQLi para crear una tabla de empleados, insertar registros y consultar los apellidos.',
+      'La consulta filtra en el servidor los productos con menos de 100 unidades. Las filas alternan de color para facilitar la lectura de las cantidades.',
+      'El selector se genera a partir de los nombres de producto que devuelve la consulta SQL.',
     ],
     gallery: [
       { src: '/projects/Deplo-filas.png', alt: 'Existencias por producto' },
@@ -62,10 +62,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'lenguajes-marcas', title: 'Interfaces y lenguajes de marcas', category: 'Web', artwork: 'agriculture', context: 'Prácticas ASIR',
-    description: 'Creé un catálogo que lee datos de un archivo XML. Al elegir una categoría, JavaScript filtra los productos y reconstruye la tabla en el navegador.',
+    description: 'El catálogo permite consultar productos por categoría sin recargar la página. JavaScript lee los datos de un archivo XML y actualiza la tabla cada vez que cambia la selección.',
     examples: [
       'El visor separa las miniaturas y la imagen seleccionada en dos paneles HTML para mantener la galería a la vista.',
-      'Otro ejercicio genera un campo de formulario por cada elemento del XML. También trabajé con transformaciones XSLT y validación de esquemas XSD.',
+      'El formulario genera un campo por cada elemento del XML. Los esquemas XSD permiten validar la estructura de los documentos y las transformaciones XSLT definen su presentación.',
     ],
     gallery: [
       { src: '/projects/Marku-catalogo.png', alt: 'Catálogo XML filtrado por categoría' },
@@ -78,9 +78,9 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'gestion-bbdd', title: 'Modelado y consulta de bases de datos', category: 'Sistemas y redes', artwork: 'network', context: 'Prácticas ASIR',
-    description: 'Diseñé modelos relacionales y escribí consultas SQL para extraer información de empleados. El repositorio también reúne 47 programas independientes de consola en C y C++.',
+    description: 'El modelo relacional organiza los datos de empleados para consultar su antigüedad y sus comisiones mediante SQL.',
     examples: [
-      'Partí de diagramas entidad-relación y ejercicios de normalización antes de trabajar con consultas sobre empleados.',
+      'Los diagramas entidad-relación definen los vínculos entre los datos. La normalización permite reducir la información duplicada entre tablas.',
       'Las consultas calculan la antigüedad a partir de la fecha de contratación y muestran un texto alternativo cuando la comisión es nula.',
     ],
     gallery: [
@@ -92,9 +92,9 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'admin-bbdd', title: 'Administración de bases de datos', category: 'Sistemas y redes', artwork: 'network', context: 'Prácticas ASIR',
-    description: 'En 50 scripts de MySQL exploré cómo aplicar reglas desde el servidor, tratar duplicados y comunicar errores a la aplicación.',
+    description: 'La lógica de validación reside en MySQL. Un conjunto de 50 scripts reúne procedimientos, disparadores y mecanismos para comunicar errores a la aplicación.',
     examples: [
-      'En una base de datos bancaria de prácticas, un procedimiento inserta clientes y contempla el caso de claves duplicadas.',
+      'En un entorno bancario simulado, el procedimiento de alta de clientes incorpora un manejador de errores para claves duplicadas.',
       'En la prueba del disparador, al actualizar un movimiento con −2 se guardó 0. Al enviar 1000 se guardó 100 y los valores intermedios se conservaron.',
     ],
     gallery: [
@@ -106,10 +106,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'hardware', title: 'Hardware, RAID y presupuesto de un PC', category: 'Sistemas y redes', artwork: 'blueprint', context: 'Prácticas ASIR',
-    description: 'En doce documentos estudié cómo comprobar un circuito, elegir componentes compatibles para un PC y comparar la capacidad útil y la tolerancia a fallos de distintos niveles RAID.',
+    description: 'La propuesta de configuración de un PC relaciona compatibilidad, coste y capacidad de almacenamiento. El análisis de RAID compara el espacio útil y la tolerancia a fallos de cada configuración.',
     examples: [
-      'Preparé un presupuesto de PC por componentes y estudié distintas configuraciones RAID y servidores de almacenamiento.',
-      'Las prácticas de electrónica incluyen mediciones con multímetro y ejercicios de puertas lógicas.',
+      'El presupuesto desglosa nueve partidas para identificar el coste de la plataforma, los gráficos, el almacenamiento y la alimentación.',
+      'La verificación electrónica combina mediciones con multímetro y simulaciones de puertas lógicas para contrastar las salidas con sus tablas de verdad.',
     ],
     gallery: [
       { src: '/projects/logica-circuito.webp', alt: 'Circuito de puertas lógicas' },
@@ -120,10 +120,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'ensamblador', title: 'Arquitectura de computadores con el 8085', category: 'Software', artwork: 'blueprint', context: 'Prácticas universitarias',
-    description: 'Ejercicios de programación en ensamblador y simulación para estudiar cómo ejecuta instrucciones un microprocesador Intel 8085.',
+    description: 'La simulación del Intel 8085 permite seguir cómo una instrucción modifica los registros y los puertos de salida. El código en ensamblador DLX muestra cómo interviene la memoria en una operación aritmética.',
     examples: [
-      'En uno de los ocho ejercicios del 8085, el programa compara dos entradas. Si recibe 03 y 07, escribe 07 en el puerto de salida. Si ambas valen 04, escribe FF.',
-      'Otro bloque trabaja con ensamblador DLX. En el ejemplo enlazado se cargan dos números en registros, se dividen y se guarda el resultado en memoria.',
+      'El comparador del 8085 escribe el mayor de dos valores en el puerto de salida. Si ambos son iguales, devuelve FF en hexadecimal.',
+      'La rutina DLX carga los operandos en registros, ejecuta la división y guarda el resultado en memoria.',
     ],
     gallery: [
       { src: '/projects/Assem-puerto.svg', alt: 'Traza hexadecimal del puerto de salida' },
@@ -134,10 +134,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'fundamentos-c', title: 'Fundamentos de programación en C++', category: 'Software', artwork: 'connect', context: 'Prácticas universitarias',
-    description: 'Reuní 213 archivos de C++ que van desde bucles hasta recursividad y memoria dinámica. Al compilarlos por separado con G++, se generaron 203 ejecutables.',
+    description: 'La colección de algoritmos en C++ incluye un validador de sudokus y un detector de palíndromos. Ambos muestran cómo elegir una estructura de datos y dividir la solución en funciones.',
     examples: [
       'El validador de sudoku comprueba por separado cada fila, columna y bloque de nueve casillas.',
-      'Otros ejercicios trabajan con matrices, reservan memoria para vectores y resuelven problemas recursivos, como detectar palíndromos.',
+      'La compilación individual de 213 archivos fuente con G++ produjo 203 ejecutables independientes.',
     ],
     gallery: [
       { src: '/projects/Funda-resultados.svg', alt: 'Resultados de compilación con G++' },
@@ -148,10 +148,10 @@ export const studyProjects: Project[] = [
   },
   {
     id: 'emprendimiento', title: 'BOSS · Proyecto de emprendimiento', category: 'Otros', artwork: 'blueprint', context: 'Proyecto ASIR',
-    description: 'Propuesta académica de negocio para un local de ocio en Córdoba, con análisis de mercado y una propuesta de organización del espacio.',
+    description: 'BOSS es un plan de negocio para un local de ocio nocturno en el centro de Córdoba. El análisis de mercado orienta la elección del espacio, la organización del equipo y las necesidades de financiación.',
     examples: [
-      'Para la propuesta de BOSS, en Córdoba, planteé dos ambientes dentro del mismo local, uno para bailar y otro para conversar.',
-      'Relacioné el plano del local con el reparto de tareas, la forma jurídica y las necesidades de financiación para abrir el negocio.',
+      'El plano separa la pista de baile de una zona destinada a la conversación para ofrecer dos ambientes en el mismo local.',
+      'El organigrama distribuye las responsabilidades del equipo y complementa el estudio de la forma jurídica y la financiación inicial.',
     ],
     gallery: [
       { src: '/projects/Busin-plano.jpg', alt: 'Plano del local de BOSS' },
