@@ -3,23 +3,8 @@ import { useLanguage } from '../language'
 import { assetUrl } from '../assets'
 import { Fragment, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, Ref } from 'react'
-import {
-  CirclePlus,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  CodeXml,
-  FileText,
-  GitFork,
-  LayoutGrid,
-  List,
-  Play,
-  X,
-  Square,
-  Minus,
-  Copy,
-  FolderOpen,
-} from 'lucide-react'
+import { CirclePlus, ChevronLeft, ChevronRight, Expand, CodeXml, GitFork, Play } from 'lucide-react'
+import { LayoutGrid, List, FileText, X, Square, Minus, Copy, FolderOpen } from './PixelIcons'
 import { categories, projects } from '../data/projects'
 import type { Category, Project } from '../data/projects'
 import { AppPreview } from './AppPreviews'

@@ -65,3 +65,15 @@ nav a:active, .close:active { transform: translate(2px,2px); box-shadow: inset 2
   @keyframes float { 50% { transform: translateY(-4px); } }
   @keyframes blink { 0%, 76%, 83%, 100% { transform: none; } 80% { transform: scaleY(.1); } }
 }
+
+[data-theme=dark] { color-scheme:dark; }
+[data-theme=dark] body { background:#091512 radial-gradient(#28493a 1px,transparent 1px) center / 12px 12px; color:#dcf7ea; }
+[data-theme=dark] :is(header,section,.bar,.close,select,nav a) {
+  color:#dcf7ea; background:#112822; border-color:#42695e;
+  box-shadow:inset 2px 2px #365b4e,inset -2px -2px #091512,3px 3px #030a08;
+}
+[data-theme=dark] .home { background:#146448; }
+[data-theme=dark] .brand img { filter:brightness(0) invert(95%); }
+[data-theme=dark] p { color:#aecbbf; }
+[data-theme=dark] .code { fill:#80ffbc; }
+[data-theme=dark] .monitor rect[fill="#254cdb"] { fill:#146448; }

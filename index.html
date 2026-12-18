@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f7fc">
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#091512'
+        }
+      } catch {}
+    </script>
     <meta name="description" content="Portfolio de Rafael Osuna Ventura, técnico superior en ASIR y estudiante de Ingeniería Informática. Software, sistemas y ciberseguridad.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rafael Osuna Ventura · Portfolio">
@@ -47,6 +55,12 @@
         @keyframes boot-open { from { transform:translateY(12px); opacity:0; } }
         @keyframes boot-exit { to { clip-path:inset(50% 0); } from { clip-path:inset(0); } }
       }
+      html[data-theme=dark][data-preloading] .intro { background:#091512 radial-gradient(#28493a 1px,transparent 1px) center / 12px 12px; color:#dcf7ea; }
+      [data-theme=dark] .boot-window { background:#112822; border-color:#42695e; box-shadow:inset 2px 2px #365b4e,6px 6px #030a08; }
+      [data-theme=dark] .boot-logo { filter:brightness(0) invert(95%); }
+      [data-theme=dark] .boot-bar { background:#146448; }
+      [data-theme=dark] .boot-meter { background:#091512; box-shadow:inset 2px 2px #030a08; }
+      [data-theme=dark] .boot-meter div { background:repeating-linear-gradient(90deg,#63efac 0 4%,transparent 4% 5%); }
     </style>
   </head>
   <body>

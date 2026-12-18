@@ -1,4 +1,6 @@
 const rows = [
+['Activar modo claro','Switch to light mode','Activer le mode clair'],
+['Activar modo oscuro','Switch to dark mode','Activer le mode sombre'],
 ['Herramientas','Tools','Outils'],
 ['En el visor de imágenes, las miniaturas siguen visibles mientras se abre la foto seleccionada en otro panel.','In the image viewer, thumbnails stay visible as the selected photo opens in a separate panel.','Dans la visionneuse, les miniatures restent visibles quand la photo sélectionnée s’ouvre dans un autre volet.'],
 ['El repositorio de GitHub reúne el código Java de la aplicación y el programa en Python que ejecuta el robot.','The GitHub repository contains both the Java application and the Python program that runs on the robot.','Le dépôt GitHub regroupe le code Java de l’application et le programme Python exécuté par le robot.'],

@@ -1,3 +1,4 @@
+import { ThemeSwitch } from './components/ThemeSwitch'
 import { SectionTitle } from './components/SectionTitle'
 import { ShortcutIcon } from './components/ShortcutIcon'
 import { LanguageSelector, useLanguage } from './language'
@@ -7,7 +8,8 @@ import { SectionEdge } from './components/SectionEdge'
 import { assetUrl } from './assets'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { ArrowDown, Check, Copy, Save, CodeXml, BriefcaseBusiness, Menu, X } from 'lucide-react'
+import { ArrowDown, Check, CodeXml, BriefcaseBusiness } from 'lucide-react'
+import { Copy, Save, Menu, X } from './components/PixelIcons'
 import { personal } from './data/personal'
 import { Projects, type OpenProject } from './components/Projects'
 import { Resume } from './components/Resume'
@@ -62,7 +64,7 @@ function Header() {
         <img src={assetUrl('/mark.svg')} width="100" height="40" alt="RO"/>
       </a>
       <div className="header-controls">
-        <button className="menu-toggle os-control" ref={opener} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigation">
+        <button className="menu-toggle os-control" aria-label={t(open ? "Cerrar" : "Menú")} ref={opener} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigation">
           {open ? <X size={20}/> : <Menu size={20}/>}<span>{t(open ? 'Cerrar' : 'Menú')}</span>
         </button>
         <nav id="navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label={t('Navegación principal')}>
@@ -73,6 +75,7 @@ function Header() {
           ))}
         </nav>
         <ConsoleWindow/>
+        <ThemeSwitch/>
         <LanguageSelector/>
       </div>
     </div>

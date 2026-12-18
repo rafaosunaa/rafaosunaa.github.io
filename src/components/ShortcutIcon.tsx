@@ -1,32 +1,33 @@
+// Desktop shortcuts share a 16px grid and a two-tone palette.
 const icons = [
   <>
-    <path d="M1 5h8l2 2h11v13H1z" fill="#6a8fff" />
-    <path d="M4 10V8h16v6H4z" fill="#fff" />
-    <path d="M1 11h22l-2 9H1z" fill="#345cff" />
-    <path d="M3 13h17" stroke="#9ebaff" />
+    <path d="M0 2h7v1h2v1h6v3h1v4h-1v3H0z" />
+    <path fill="var(--pixel)" d="M1 3h5v1h2v1h6v1H2v4H1zM3 8h12v2h-1v3H2v-3h1z" />
+    <path fill="#fff" d="M3 6h10v1H3zM4 9h6v1H4z" />
   </>,
   <>
-    <path d="M2 3h20v18H2z" fill="#d2e0ff" />
-    <path d="M2 3h20v4H2z" fill="#345cff" />
-    <path d="M5 18v-3h2v-2h4v2h2v3z" fill="#4168e3" />
-    <path d="M7 9h4v4H7z" fill="#ffb987" />
-    <path d="M15 11h5m-5 3h5m-5 3h3" />
+    <path d="M0 1h16v14H0z" />
+    <path fill="var(--pixel)" d="M1 2h14v2H1zM2 11h1v-1h5v1h1v2H2z" />
+    <path fill="#ffb987" d="M4 6h3v3H4z" />
+    <path fill="white" d="M10 6h4v1h-4zM10 9h4v1h-4zM10 12h3v1h-3zM13 2h1v1h-1z" />
   </>,
   <>
-    <path d="M4 1h12l4 4v17H4z" fill="white" />
-    <path d="M16 1v5h4M7 10h10M7 13h10M7 16h7" />
-    <path d="M7 5h5v2H7z" fill="#345cff" stroke="none" />
+    <path d="M2 0h9v1h1v1h1v1h1v13H2z" />
+    <path fill="#fff" d="M3 1h7v4h3v10H3z" />
+    <path fill="var(--pixel)" d="M11 2h1v1h1v1h-2zM4 3h5v2H4z" />
+    <path d="M5 7h6v1H5zM5 10h6v1H5zM5 13h4v1H5z" />
   </>,
   <>
-    <path d="M1 5h22v14H1z" fill="#bfd1ff" />
-    <path d="M1 19l11-9 11 9z" fill="#e1eaff" />
-    <path d="M1 5l11 9 11-9z" fill="#fff" />
+    <path d="M0 3h16v11H0z" />
+    <path fill="var(--pixel)" d="M1 5h14v8H1z" />
+    <path fill="#fff" d="M1 4h14v1h-2v1h-2v1H9v1H7V7H5V6H3V5H1z" />
+    <path d="M1 5h2v1H1zM3 6h2v1H3zM5 7h2v1H5zM7 8h2v1H7zM9 7h2v1H9zM11 6h2v1h-2zM13 5h2v1h-2z" />
   </>,
 ]
 
 export function ShortcutIcon({ index }: { index: number }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" stroke="#142849" strokeWidth="1.35" fill="none" strokeLinejoin="round">
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="#142849" shapeRendering="crispEdges">
       {icons[index]}
     </svg>
   )

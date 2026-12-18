@@ -452,3 +452,16 @@ body:has(.console-window[open]) { overflow:hidden; }
 .practice-list summary:hover,.practice-list details[open] summary { color:var(--selection); }
 .practice-list details>div { padding-bottom:1.5rem; }
 .practice-list figure { margin-bottom:1rem; border:1px solid var(--folio-rule); }
+
+.board { --track:#ffb664; --pulse:#fff9cb; --traffic:#91e7ff; }
+.board .live-track { stroke:var(--track); stroke-dasharray:1; animation:connect-chip .45s ease-out both; }
+@keyframes connect-chip { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+.traffic path { stroke:var(--traffic); stroke-width:2; stroke-dasharray:.035 .965; animation:data-flow 4.8s linear infinite; }
+.traffic path:nth-child(2) { animation-direction:reverse; }
+.board-pulse { stroke:var(--pulse); stroke-linecap:round; filter:drop-shadow(0 0 3px var(--track)); }
+.signal-port { fill:var(--pulse); stroke:var(--track); stroke-width:2; }
+.chip[aria-pressed=true] i,.signal-port { animation:chip-led 1.4s ease-in-out infinite alternate; }
+@keyframes chip-led { to { filter:drop-shadow(0 0 4px var(--pulse)) brightness(1.6); } }
+@media(prefers-reduced-motion:reduce) {
+  .board .live-track,.traffic path,.signal-port,.chip[aria-pressed=true] i { animation:none; stroke-dashoffset:0; }
+}

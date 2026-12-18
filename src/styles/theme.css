@@ -1,0 +1,120 @@
+.theme-switch { min-width:2.75rem; min-height:2.75rem; box-shadow:inset 2px 2px white,inset -2px -2px #a4afc4,2px 2px var(--frame); }
+@media (max-width:380px) {
+  .theme-switch { min-width:2rem; min-height:2.35rem; }
+}
+@media (min-width:701px) and (max-width:850px) {
+  .header-inner { padding-inline:2vw; }
+  .header-controls { gap:.45rem; }
+  .main-nav a.os-control { padding-inline:.3rem; font-size:.78rem; }
+  .brand img { width:3.35rem; }
+}
+
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --canvas:#091512;
+  --canvas-secondary:#0e201c;
+  --desktop:#112822;
+  --frame:#91bbaa;
+  --folio-ink:#dcf7ea;
+  --deep-ink:#e0faef;
+  --folio-rule:#42695e;
+  --inverse-rule:#41665b;
+  --muted:#aecbbf;
+  --inverse-muted:#b1d1c5;
+  --light-ink:#b8ffd5;
+  --hot:#63efac;
+  --hot-light:#80ffbc;
+  --selection:#146448;
+  --surface:#18372e;
+  --shadow:#030a08;
+  --key-bevel:inset 2px 2px #365b4e,inset -2px -2px #0b1c16,2px 2px #030a08;
+}
+[data-theme=dark] {
+  & .brand img { filter:brightness(0) invert(96%) sepia(10%) hue-rotate(95deg); }
+  & .dark-section { color:var(--folio-ink); background:#06100e; }
+  & .work::before { opacity:.28; }
+  & .work::after,& .contact::before { background:linear-gradient(#47df981c,transparent); }
+  & .os-control,& .os-key,& .console-launch,& .language-select,& .catalog-views button {
+    background:var(--surface);
+    color:var(--folio-ink);
+    box-shadow:var(--key-bevel);
+    border-color:var(--folio-rule);
+  }
+  & :is(.os-control,.os-key,.console-launch,.language-select):enabled:hover,
+  & a.os-control:hover, & .filters button[aria-pressed=false]:hover, & .catalog-views button[aria-pressed=false]:hover {
+    color:var(--hot-light); background:#215140;
+  }
+  & :is(.os-key,.console-launch,.os-control):active { box-shadow:inset 2px 2px var(--shadow); }
+  & .hero-actions .scroll-link, & .head-label, & .catalog-views button[aria-pressed=true] {
+    color:#052415; background:var(--hot); box-shadow:inset 2px 2px #baffdb,inset -2px -2px #2ca66e,2px 2px var(--shadow);
+  }
+  & [data-tip]::after { background:#173127; color:var(--folio-ink); box-shadow:2px 2px var(--shadow); }
+  & .hero-index a:is(:hover,:focus-visible),& .chapter-nav a:is(:hover,[aria-current]) { background:var(--selection); color:white; }
+  & .orbit-guides,& .orbit-rings,& .orbit-stars { stroke:var(--hot); }
+  & #glass stop { stop-color:#051510; }
+  & #glass stop:first-child { stop-color:#194635; }
+  & .computer-output { stroke:var(--hot); }
+  & .terminal-button,& .console-window { color:var(--hot-light); }
+  & .mini-processes { color:var(--folio-ink); }
+  & .console-window { background:#03100a; }
+  & .console-window input { color:var(--folio-ink); }
+  & .project, & .catalog-search { background:var(--canvas-secondary); }
+  & .catalog-search input, & .contact .link-row a.pill:hover { color:var(--folio-ink); }
+  & .contact .link-row .pill { background:none; box-shadow:none; }
+  & .project, & .os-frame, & .explorer, & .window-dock, & .board { border-color:var(--folio-rule); box-shadow:4px 5px var(--shadow); }
+  & .project-trigger { color:var(--folio-ink); }
+  & .demo-caption { color:var(--muted); }
+  & .title-strip, & .explorer, & .properties, & .chip-info { color:var(--folio-ink); }
+  & .title-strip::after { background:repeating-linear-gradient(#42695e 0 1px, transparent 1px 3px); }
+  & .filters, & .explorer-status, & .property-tabs button:not([aria-pressed=true]), & .project-gallery figcaption { background:var(--surface); }
+  & .property-body a, & .chip-summary button, & .practice-list summary:hover, & .practice-list details[open] summary { color:var(--hot); }
+  & .folder { --frame:#07120e; }
+  & .folder-back,& .folder-back::before { background:#51c991; }
+  & .catalog-folders li:not(.lab-folder) .folder-front {
+    background:repeating-conic-gradient(#2caa79 0 25%,#238a65 0 50%) 0 0 / 6px 6px;
+    box-shadow:inset 0 2px #91eab4,inset 0 -2px #145a43;
+  }
+  & .project-gallery { background:#0b1f19; }
+  & .gallery-view { background-image:radial-gradient(#224a3c .8px,transparent 1px); }
+  & .project-dialog::backdrop,& .console-window::backdrop { background:#010b08cc; }
+  & .board {
+    background:linear-gradient(130deg,#104435,#08271e);
+    --track:#5effa6; --pulse:#ebffcf; --traffic:#55db9e;
+  }
+  & .board > svg g[stroke] { stroke:#327858; }
+  & .chip { background:#0b1915; border-color:#518a75; box-shadow:inset 2px 2px #244539,3px 4px #04100c; }
+  & .chip span { color:#a0dcc2; }
+  & .chip:hover { background:#174837; }
+  & .chip[aria-pressed=true] { color:#051e13; background:var(--hot); box-shadow:inset 2px 2px #baffdc,0 0 16px #36ff9755; }
+  & .chip[aria-pressed=true] span { color:inherit; }
+  & .chip[aria-pressed=true] i { background:#093e24; border-color:#093e24; }
+  & .dark-section .os-control:focus-visible, & .explorer button:focus-visible { outline-color:var(--hot); }
+  /* Preserve the original artwork palette inside embedded software previews. */
+  & .app-stage, & .dialog-art .project-art { --folio-ink:#152e55; --desktop:#f4f6fb; --hot:#ba4119; }
+}
+@media (min-width:701px) {
+  [data-theme=dark] .main-nav a.os-control, [data-theme=dark] .main-nav a.os-control:hover {
+    background:none; border-color:transparent; box-shadow:none;
+  }
+}
+
+.header-inner { gap:.8rem; }
+.brand { flex:none; }
+.hero-index { --pixel:#537bfa; }
+[data-theme=dark] .hero-index { --pixel:#4be0a4; }
+[data-theme=dark] .hero-index svg { filter:drop-shadow(0 1px 0 #83bca4); }
+[data-theme=dark] .chat-demo { background:#0f2623; color:var(--deep-ink); }
+[data-theme=dark] .chat-head,[data-theme=dark] .chat-nav { background:#213e37; border-color:#42695e; }
+[data-theme=dark] .bubble { background:#17372e; border-color:#52756a; }
+[data-theme=dark] .bubble:nth-child(even) { background:#175339; }
+[data-theme=dark] .mini-report { background:#18372e; }
+[data-theme=dark] .mini-report span { background:#071e18; }
+@media (max-width:415px) {
+  .header-inner { padding-inline:3vw; }
+  .menu-toggle { padding-inline:.4rem; }
+  .language-select { padding-inline:.2rem; }
+}
+@media (max-width:389px) {
+  .menu-toggle span { display:none; }
+  .menu-toggle { justify-content:center; width:2.35rem; }
+}

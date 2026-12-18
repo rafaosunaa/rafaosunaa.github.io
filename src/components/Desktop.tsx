@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, CircuitBoard, Terminal, X } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
+import { CircuitBoard, Terminal, X } from './PixelIcons'
 import { useLanguage } from '../language'
 import { personal } from '../data/personal'
 import { education } from '../data/education'

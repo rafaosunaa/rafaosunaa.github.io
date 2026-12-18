@@ -1,4 +1,4 @@
-import { Cpu, Database, Network, ShieldCheck, MemoryStick, Radio, Globe, Wrench, Boxes } from 'lucide-react'
+import { Cpu, MemoryStick, Network, Database, ShieldCheck, Radio, Globe, Wrench, Boxes } from '../components/PixelIcons'
 
 export const skills = [
   {

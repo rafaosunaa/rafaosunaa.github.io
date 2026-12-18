@@ -1,15 +1,16 @@
 import { useState } from 'react'
-import { ArrowUpRight, CircuitBoard } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { CircuitBoard } from './PixelIcons'
 import { skills } from '../data/skills'
 import { entries } from '../data/projects'
 import { useLanguage } from '../language'
 import type { OpenProject } from './Projects'
 
-// All rows connect to the output along the right edge. Only the selected trace carries a pulse.
+// Feed the selected chip from above, then route its output to the inspector.
 function Circuit({ active }: { active: number }) {
-  const x = 104 + (active % 3) * 146
-  const y = 123 + Math.floor(active / 3) * 104
-  const trace = `M${x} ${y - 33}v21l12 12H459L480 ${y - 21}H500`
+  const x = [96, 250, 404][active % 3]
+  const y = [73, 180, 287][Math.floor(active / 3)]
+  const trace = `M0 ${y - 32}h30l16 -16H${x - 12}l12 12v72l12 12H454l16 -16h30`
   return (
     <svg viewBox="0 0 500 360" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -49,9 +50,22 @@ function Circuit({ active }: { active: number }) {
           )
         })}
       </g>
+      <g className="traffic" fill="none">
+        {[67, 176, 285].map((row, i) => (
+          <path
+            key={row}
+            pathLength="1"
+            style={{ animationDelay: -1.6 * i + 's' }}
+            d={`M0 ${row + 15}h15l14 14h436l14-14h21`}
+          />
+        ))}
+      </g>
       <g key={active} fill="none">
-        <path className="live-track" pathLength="1" d={trace} strokeWidth="3" stroke="#ffc783" />
-        <path className="board-pulse" pathLength="1" d={trace} strokeWidth="4" stroke="#fff9dc" />
+        <path className="live-track" pathLength="1" d={trace} strokeWidth="2.5" />
+        <path className="board-pulse" pathLength="1" d={trace} strokeWidth="4" />
+        {[7, 493].map((cx) => (
+          <circle key={cx} className="signal-port" cx={cx} cy={cx === 7 ? y - 32 : y + 32} r="4" />
+        ))}
       </g>
     </svg>
   )
