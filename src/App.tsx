@@ -68,8 +68,9 @@ function Header() {
           {open ? <X size={20}/> : <Menu size={20}/>}<span>{t(open ? 'Cerrar' : 'Menú')}</span>
         </button>
         <nav id="navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label={t('Navegación principal')}>
-          {navigation.map(([label, href]) => (
+          {navigation.map(([label, href], index) => (
             <a key={href} href={href} className="os-control" aria-current={active === href.slice(1) ? 'location' : undefined} onClick={() => setOpen(false)}>
+              <ShortcutIcon index={index}/>
               <span className="nav-label">{t(label)}</span>
             </a>
           ))}
