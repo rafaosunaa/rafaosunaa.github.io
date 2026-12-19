@@ -37,7 +37,13 @@ flowchart LR
 
 ## Preparación y ejecución
 
-Usa Node.js 24 y npm. Desde la raíz ejecuta `npm ci`, `npm run dev` y abre la dirección local indicada por Vite. Con `npm run build` se validan los tipos y se genera la distribución. `npm run preview` permite revisarla. También puedes visitar el [sitio publicado](https://rafaosunaa.github.io/).
+Usa Node.js 24 y npm. Desde la raíz ejecuta `npm ci`, `npm run dev` y abre la dirección local indicada por Vite. Con `npm run build` se validan los tipos y se genera la distribución. `npm run preview` permite revisarla. También puedes visitar el [sitio publicado](https://rafaelosuna.dev/).
+
+### Dominio y publicación
+
+El portfolio se sirve desde la raíz de [rafaelosuna.dev](https://rafaelosuna.dev/). Mantengo el dominio personalizado en GitHub Pages, en Settings → Pages → Custom domain. Con GitHub Actions, esa configuración es la que determina el dominio. Vite copia `public/CNAME`, `robots.txt` y `sitemap.xml` a la raíz de `dist/`. Antes de publicar, el flujo comprueba que el dominio configurado en Pages y los archivos de la compilación coincidan.
+
+El sitemap incluye solo la portada. Las secciones comparten la misma URL canónica y la página 404 lleva `noindex`.
 
 ### Ejemplo de uso
 

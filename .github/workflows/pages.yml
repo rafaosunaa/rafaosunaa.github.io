@@ -22,6 +22,18 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5
+      - name: Verificar el dominio de Pages y los archivos publicados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          domain=rafaelosuna.dev
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .cname)" = "$domain"
+          test "$(cat dist/CNAME)" = "$domain"
+          grep -Fq "rel=\"canonical\" href=\"https://$domain/\"" dist/index.html
+          grep -Fq "Sitemap: https://$domain/sitemap.xml" dist/robots.txt
+          grep -Fq "<loc>https://$domain/</loc>" dist/sitemap.xml
+          test -s dist/og-image.png
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
