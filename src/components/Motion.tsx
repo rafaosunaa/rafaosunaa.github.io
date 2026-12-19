@@ -9,7 +9,7 @@ function observeHeroTitle(root: HTMLElement, isIntroPlaying: () => boolean) {
   const title = root.querySelector<HTMLElement>('#hero-title')
   const fill = title?.querySelector<HTMLElement>('.hero-name--fill')
   if (
-    !title || !fill ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches || !title || !fill ||
     !CSS.supports('-webkit-text-stroke', '1px currentColor') ||
     !CSS.supports('clip-path', 'inset(0 100% 0 0)')
   ) return
@@ -167,10 +167,11 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
           scrollTrigger: { trigger: contactLine, start: 'top 93%', once: true },
         })
       }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
       for (const item of root.querySelectorAll('[data-reveal]')) {
         if (item.getBoundingClientRect().top <= innerHeight) continue
         gsap.from(item, {
-          y: 12, opacity: .75, delay: item.matches('.about-copy') ? .14 : 0,
+          y: 12, opacity: .9, delay: item.matches('.about-copy') ? .14 : 0,
           duration: .45, ease: 'power2.out', clearProps: 'transform,opacity',
           scrollTrigger: { trigger: item, start: 'top 93%', once: true },
         })

@@ -200,6 +200,7 @@ function Contact() {
       <div className="footer-bar">
         <span>© {new Date().getFullYear()} {personal.name}</span>
         {import.meta.env.VITE_SOURCE_ARCHIVE && <a href={import.meta.env.VITE_SOURCE_ARCHIVE} download>{t('Descargar código fuente')}</a>}
+        <a href="/privacidad.html">{t('Privacidad')}</a>
         <a href="#inicio">{t('Volver arriba')}</a>
       </div>
     </div>
@@ -215,7 +216,7 @@ export default function App() {
   return <div ref={scope}>
     <a className="skip-link" href="#contenido">{t('Saltar al contenido')}</a>
     <Header/>
-    <main id="contenido">
+    <main id="contenido" tabIndex={-1}>
       <Hero/>
       <Projects ref={openProject}/>
       <About/>

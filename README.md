@@ -43,7 +43,7 @@ Usa Node.js 24 y npm. Desde la raíz ejecuta `npm ci`, `npm run dev` y abre la d
 
 El portfolio se sirve desde la raíz de [rafaelosuna.dev](https://rafaelosuna.dev/). Mantengo el dominio personalizado en GitHub Pages, en Settings → Pages → Custom domain. Con GitHub Actions, esa configuración es la que determina el dominio. Vite copia `public/CNAME`, `robots.txt` y `sitemap.xml` a la raíz de `dist/`. Antes de publicar, el flujo comprueba que el dominio configurado en Pages y los archivos de la compilación coincidan.
 
-El sitemap incluye solo la portada. Las secciones comparten la misma URL canónica y la página 404 lleva `noindex`.
+El sitemap incluye la portada y la página de privacidad. Las secciones comparten la misma URL canónica y la página 404 lleva `noindex`.
 
 ### Ejemplo de uso
 
@@ -62,6 +62,15 @@ Pulsa Intro durante el arranque y selecciona Proyectos. En móvil abre Menú par
 | Menú a 390 × 844 | Escape cerró la navegación móvil. |
 
 La prueba HTTP se hizo contra la vista previa de Vite. El alojamiento público puede tener reglas de redirección diferentes. El componente `DownloadCV` está desactivado en `src/App.tsx`.
+
+## Comprobaciones automáticas y servicios opcionales
+
+Con cada cambio en main y los lunes, GitHub Actions comprueba los enlaces y la accesibilidad. Para repetirlo en local uso `npm run build`, `npx playwright install chromium`, `npm run audit:site` y `npm run check:links`. Reviso manualmente los enlaces que bloquean los accesos automatizados.
+
+En Settings → Secrets and variables → Actions → Variables puedo configurar dos identificadores públicos y volver a ejecutar el despliegue. Ninguno requiere guardar contraseñas ni claves API.
+
+- Para Search Console, añado la propiedad de prefijo de URL `https://rafaelosuna.dev/` y guardo solo el contenido de `content` de la etiqueta HTML en `GOOGLE_SITE_VERIFICATION`. Tras publicar, confirmo la verificación en Google y envío [el sitemap](https://rafaelosuna.dev/sitemap.xml).
+- Para Cloudflare Web Analytics, guardo el token de instalación manual en `CF_ANALYTICS_TOKEN` y dejo desactivada la inserción automática. La medición solo se carga en el dominio público si el visitante la acepta en [Privacidad](https://rafaelosuna.dev/privacidad.html). Allí puede retirar su consentimiento.
 
 ## Verificación y límites
 

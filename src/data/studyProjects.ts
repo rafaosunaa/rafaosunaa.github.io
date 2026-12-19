@@ -147,6 +147,7 @@ export const studyProjects: Project[] = [
     resource: { label: 'Ver código', url: github + 'Fundamentals-of-Programming-in-C/blob/main/Tema6-Funciones/sudoku.cc' },
   },
   {
+    thumbnail: '/thumbs/emprendimiento.webp',
     id: 'emprendimiento', title: 'BOSS · Proyecto de emprendimiento', category: 'Otros', artwork: 'blueprint', context: 'Proyecto ASIR',
     description: 'BOSS es un plan de negocio para un local de ocio nocturno en el centro de Córdoba. El análisis de mercado orienta la elección del espacio, la organización del equipo y las necesidades de financiación.',
     examples: [

@@ -15,6 +15,22 @@
     <meta name="description" content="Portfolio de Rafael Osuna Ventura, técnico superior en ASIR y estudiante de Ingeniería Informática. Software, sistemas y ciberseguridad.">
     <meta name="author" content="Rafael Osuna Ventura">
     <meta property="og:site_name" content="Rafael Osuna Ventura">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://rafaelosuna.dev/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://rafaelosuna.dev/#rafael",
+          "name": "Rafael Osuna Ventura",
+          "url": "https://rafaelosuna.dev/",
+          "description": "Técnico Superior en ASIR y estudiante de Ingeniería Informática.",
+          "knowsAbout": ["Desarrollo de software", "Administración de sistemas", "Redes", "Ciberseguridad", "Robótica"],
+          "sameAs": ["https://github.com/rafaosunaa", "https://www.linkedin.com/in/rafael-osuna-ventura/"]
+        }
+      }
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rafael Osuna Ventura · Portfolio">
     <meta property="og:description" content="Proyectos y trayectoria en software, sistemas y ciberseguridad.">
@@ -32,7 +48,7 @@
     <meta name="twitter:image:alt" content="Rafael Osuna Ventura · Software, sistemas y ciberseguridad">
     <link rel="canonical" href="https://rafaelosuna.dev/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Rafael Osuna Ventura · Portfolio</title>
+    <title>Rafael Osuna Ventura · Software, sistemas y ciberseguridad</title>
     <style>
       .intro { display:none; }
       html[data-preloading] .intro {
@@ -81,6 +97,7 @@
           <a href="https://github.com/rafaosunaa">GitHub</a> ·
           <a href="https://www.linkedin.com/in/rafael-osuna-ventura/">LinkedIn</a> ·
           <button type="button" disabled>Descargar CV</button></p>
+        <a href="/privacidad.html">Privacidad</a>
         <p>Esta web necesita JavaScript para mostrar el portfolio completo.</p>
       </div>
     </noscript>
@@ -100,7 +117,7 @@
     </div>
     <script>
       (() => {
-        if (location.hash && location.hash !== '#inicio') return
+        if ((location.hash && location.hash !== '#inicio') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const page = document.documentElement
         const app = document.getElementById('root')
         const intro = document.querySelector('.intro')

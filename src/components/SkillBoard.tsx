@@ -86,7 +86,7 @@ export function SkillBoard({ openProject }: { openProject: OpenProject }) {
             <button
               type="button"
               key={code}
-              aria-label={t(title)}
+              aria-description={t(title)}
               aria-pressed={i === active}
               aria-controls="chip-details"
               className={'chip chip-' + code}

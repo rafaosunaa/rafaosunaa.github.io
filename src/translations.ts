@@ -1,4 +1,5 @@
 const rows = [
+['Privacidad','Privacy','Confidentialité'],
 ['Activar modo claro','Switch to light mode','Activer le mode clair'],
 ['Activar modo oscuro','Switch to dark mode','Activer le mode sombre'],
 ['Herramientas','Tools','Outils'],

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacidad · Rafael Osuna Ventura</title>
+    <meta name="description" content="Información sobre privacidad, alojamiento, preferencias y contacto en el portfolio de Rafael Osuna Ventura.">
+    <link rel="canonical" href="https://rafaelosuna.dev/privacidad.html">
+    <link rel="icon" href="/favicon.svg">
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/styles/privacy.css">
+  </head>
+  <body>
+    <header>
+      <a href="/#inicio"><img src="/mark.svg" width="70" height="28" alt="Rafael Osuna Ventura"></a>
+      <select aria-label="Idioma" hidden>
+        <option value="es" lang="es">Español</option>
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </header>
+    <main>
+      <div class="bar">privacy.txt <a href="/#contacto" aria-label="Volver al portfolio">×</a></div>
+      <article>
+        <h1>Privacidad</h1>
+        <p>Rafael Osuna Ventura es el responsable de este portfolio personal. Para cualquier consulta sobre tus datos, escribe a <a href="mailto:rafaelosunaventura@gmail.com">rafaelosunaventura@gmail.com</a>.</p>
+        <h2>Contacto</h2>
+        <p>Si me escribes, utilizaré tu dirección y el contenido del mensaje para responder a tu consulta. La base es el interés legítimo de atender tu solicitud o, si solicitas una propuesta, la aplicación de medidas precontractuales. Conservaré la conversación mientras sea necesaria para atenderla y, si procede, durante los plazos legales aplicables.</p>
+        <h2>Alojamiento y servicios externos</h2>
+        <p>GitHub Pages aloja la web y registra direcciones IP por seguridad. Google presta el servicio de correo de Gmail. Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. Sus políticas detallan las garantías aplicables. Al seguir un enlace externo, visitas un sitio con sus propias condiciones.</p>
+        <nav><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> · <a href="https://policies.google.com/privacy">Google</a></nav>
+        <h2>Preferencias del navegador</h2>
+        <p>La web guarda el idioma y el tema en el almacenamiento local de tu navegador hasta que los cambies o borres los datos del sitio. La terminal procesa los comandos en tu dispositivo.</p>
+        <h2>Analítica</h2>
+        <p id="measurement">Este sitio no tiene activada la analítica de visitas.</p>
+        <div id="options" hidden>
+          <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>
+          <button type="button" aria-pressed="false"></button>
+          <span role="status"></span>
+        </div>
+        <h2>Tus derechos</h2>
+        <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando corresponda mediante el correo indicado. También puedes retirar tu consentimiento y presentar una reclamación ante la Agencia Española de Protección de Datos.</p>
+        <nav><a href="https://www.aepd.es/">AEPD</a></nav>
+        <a class="return" href="/#contacto">Volver al portfolio</a>
+      </article>
+    </main>
+    <script type="module" src="/src/privacy.ts"></script>
+  </body>
+</html>

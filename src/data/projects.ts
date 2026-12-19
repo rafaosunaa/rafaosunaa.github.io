@@ -19,6 +19,7 @@ export interface Project {
   context?: string
   examples?: string[]
   languages?: string[]
+  thumbnail?: string
   gallery?: ProjectImage[]
   video?: string
   walkthrough?: string
@@ -41,6 +42,7 @@ export const entries: Project[] = [
     technologies: ['Telegram Mini Apps', 'Google Drive', 'PDF'],
   },
   {
+    thumbnail: '/thumbs/invernadero.webp',
     id: 'invernadero', title: 'Domótica de invernadero', category: 'Domótica', artwork: 'greenhouse', featured: true,
     description: 'Un controlador en C++ regula la ventilación y la iluminación de un invernadero a escala. La maqueta integra sensores y actuadores en una placa Arduino Uno.',
     examples: [
@@ -56,6 +58,7 @@ export const entries: Project[] = [
     resource: { label: 'Ver memoria', url: github + 'Automated-Greenhouse-Project/blob/master/Documentaci%C3%B3n.pdf' },
   },
   {
+    thumbnail: '/thumbs/lego-ev3.webp',
     id: 'lego-ev3', title: 'Robot de reparto LEGO EV3', category: 'Robótica', artwork: 'robot', featured: true, context: 'Proyecto en equipo',
     description: 'El operador selecciona un punto de recogida y un destino en un mapa interactivo. El robot LEGO EV3 calcula la ruta más corta y la convierte en maniobras para repartir paquetes en una ciudad a escala.',
     examples: [
@@ -65,13 +68,14 @@ export const entries: Project[] = [
     gallery: [
       { src: '/projects/LegoE-mapa.jpg', alt: 'Mapa de reparto' },
       { src: '/projects/LegoE-pedido.jpg', alt: 'Confirmación del pedido' },
-      { src: '/projects/LegoE-reparto.gif', alt: 'Cliente Swing con posiciones simuladas' },
+      { src: '/projects/LegoE-reparto.webp', alt: 'Cliente Swing con posiciones simuladas' },
     ],
     languages: ['Java', 'Python'],
     technologies: ['LEGO EV3', 'Swing', 'Pybricks', 'MQTT', 'BFS'], github: github + 'LegoEv3-FollowRoute-DeliverPackages', walkthrough: 'https://youtu.be/USjFG8ZzcyE',
     resource: { label: 'Ver memoria', url: github + 'LegoEv3-FollowRoute-DeliverPackages/blob/main/HowToMakeIt.pdf' },
   },
   {
+    thumbnail: '/thumbs/solar-system.webp',
     id: 'solar-system', title: 'Solar System Explorer', category: 'Software', artwork: 'solar', featured: true,
     description: 'Este simulador 3D permite seguir diez cuerpos del sistema solar y cambiar de cámara sin interrumpir la animación. El motor gráfico en C++ y OpenGL calcula por separado la rotación de cada planeta y su desplazamiento orbital.',
     examples: [
@@ -81,13 +85,14 @@ export const entries: Project[] = [
     gallery: [
       { src: '/projects/Solar-planta.png', alt: 'La Tierra desde arriba' },
       { src: '/projects/Solar-dividida.png', alt: 'Tres cámaras en pantalla dividida' },
-      { src: '/projects/Solar-recorrido.gif', alt: 'Recorrido por el sistema solar' },
+      { src: '/projects/Solar-recorrido.webp', alt: 'Recorrido por el sistema solar' },
     ],
     languages: ['C++14'],
     technologies: ['OpenGL', 'FreeGLUT', 'CMake', 'LodePNG'], github: github + 'Solar-System-Explorer-OpenGL', walkthrough: 'https://youtu.be/zb7eA66MRnI',
     resource: { label: 'Ver memoria', url: github + 'Solar-System-Explorer-OpenGL/blob/master/Documentaci%C3%B3n%20.pdf' },
   },
   {
+    thumbnail: '/thumbs/cableado.webp',
     id: 'cableado', title: 'Cableado estructurado para un edificio de oficinas', category: 'Sistemas y redes', artwork: 'blueprint', context: 'Proyecto ASIR',
     description: 'La propuesta define la red de voz, datos y Wi‑Fi de un edificio de tres plantas. Los planos, el pliego técnico y el presupuesto detallan dónde instalar cada toma y qué material requiere el tendido.',
     examples: [
@@ -109,6 +114,7 @@ export const entries: Project[] = [
     technologies: ['Raspberry Pi', 'Arduino', 'Sensores', 'Alarmas'],
   },
   {
+    thumbnail: '/thumbs/portfolio.webp',
     id: 'portfolio', title: 'Portfolio personal', category: 'Web', artwork: 'blueprint',
     description: 'Este portfolio convierte la navegación en un escritorio retro. El explorador organiza los proyectos en carpetas y permite abrir, mover, minimizar y restaurar cada ficha en su propia ventana.',
     examples: [
@@ -130,6 +136,7 @@ export const entries: Project[] = [
     technologies: [],
   },
   {
+    thumbnail: '/thumbs/connect-4.webp',
     id: 'connect-4', context: 'Proyecto en equipo', title: 'Connect 4 con IA', category: 'Videojuegos', artwork: 'connect',
     description: 'La versión de Conecta 4 en Java permite comparar dos estrategias en un mismo tablero. Un rival elige columnas al azar y el otro anticipa las respuestas del adversario con Minimax. También admite partidas entre dos personas.',
     examples: [
@@ -138,7 +145,7 @@ export const entries: Project[] = [
     ],
     gallery: [
       { src: '/projects/IA-Pl-ventana.png', alt: 'Tablero en Swing' },
-      { src: '/projects/IA-Pl-partida.gif', alt: 'Tres turnos por jugador' },
+      { src: '/projects/IA-Pl-partida.webp', alt: 'Tres turnos por jugador' },
       { src: '/projects/IA-Pl-columna.png', alt: 'Prueba de columna llena' },
     ],
     languages: ['Java'],
@@ -146,6 +153,7 @@ export const entries: Project[] = [
     resource: { label: 'Ver memoria', url: github + 'IA-Player-for-Line-Up-4/blob/main/Osuna-Ventura-RafaelGuion4.pdf' },
   },
   {
+    thumbnail: '/thumbs/flappy-ia.webp',
     id: 'flappy-ia', context: 'Proyecto en equipo', title: 'Flappy Bird con IA', category: 'Videojuegos', artwork: 'flappy',
     description: 'Una población de 50 redes neuronales aprende a esquivar obstáculos en Flappy Bird. Cada agente decide cuándo impulsarse según su altura y la posición del siguiente hueco.',
     examples: [
@@ -154,7 +162,7 @@ export const entries: Project[] = [
     ],
     gallery: [
       { src: '/projects/Flapp-mutacion.png', alt: 'Variante de mutación' },
-      { src: '/projects/Flapp-evolucion.gif', alt: 'Cruce y mutación en ejecución' },
+      { src: '/projects/Flapp-evolucion.webp', alt: 'Cruce y mutación en ejecución' },
       { src: '/projects/Flapp-resultados.svg', alt: 'Pesos heredados sin mutación' },
     ],
     languages: ['JavaScript'],
@@ -162,6 +170,7 @@ export const entries: Project[] = [
     resource: { label: 'Ver memoria', url: github + 'Flappy-Bird-AI-Genetic-Algorithms/blob/main/Osuna-Ventura-Rafael-Analisis-Guion3.pdf' },
   },
   {
+    thumbnail: '/thumbs/qualityfood.webp',
     id: 'qualityfood', title: 'QualityFood', category: 'Software', artwork: 'connect', context: 'Modelado académico',
     description: 'QualityFood es el diseño funcional de una aplicación de nutrición. El modelo UML describe cómo identificar un alimento, consultar su composición y registrar las calorías consumidas.',
     examples: [

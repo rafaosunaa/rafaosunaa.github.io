@@ -270,7 +270,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
               <button
                 type="button"
                 className="project-trigger"
-                aria-label={`${t('Ver destacado')}: ${t(project.title)}`}
+                aria-haspopup="dialog"
                 onClick={(event) => openProject(project, event.currentTarget)}
               >
                 <span className="art-wrap">
@@ -377,7 +377,7 @@ export function Projects({ ref }: { ref: Ref<OpenProject> }) {
                         {folders ? (
                           <ProjectFolder project={project}>
                             {project.gallery?.length ? (
-                              <img className="project-image" src={assetUrl(project.gallery[0].src)} loading="lazy" alt="" />
+                              <img className="project-image" src={assetUrl(project.thumbnail ?? project.gallery[0].src)} decoding="async" loading="lazy" alt="" />
                             ) : (
                               <ProjectArtwork kind={project.artwork} />
                             )}
