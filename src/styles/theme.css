@@ -59,8 +59,7 @@
   & .console-window { background:#03100a; }
   & .console-window input { color:var(--folio-ink); }
   & .project, & .catalog-search { background:var(--canvas-secondary); }
-  & .catalog-search input, & .contact .link-row a.pill:hover { color:var(--folio-ink); }
-  & .contact .link-row .pill { background:none; box-shadow:none; }
+  & .catalog-search input { color:var(--folio-ink); }
   & .project, & .os-frame, & .explorer, & .window-dock, & .board { border-color:var(--folio-rule); box-shadow:4px 5px var(--shadow); }
   & .project-trigger { color:var(--folio-ink); }
   & .demo-caption { color:var(--muted); }

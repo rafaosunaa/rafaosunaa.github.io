@@ -287,8 +287,6 @@ body:has(.console-window[open]) { overflow:hidden; }
 }
 .mini-report span { background:var(--folio-ink); color:white; padding:1.2cqw; border-radius:.35em; }
 .mini-report b { color:#b8f0ce; }
-.contact-details .email { font-size:clamp(.875rem,4.7vw,3.8rem); }
-.contact-details .link-row a { text-decoration:underline; text-underline-offset:.25em; }
 .project-details { margin-top:1.35rem; padding-top:.9rem; border-top:1px solid var(--folio-rule); }
 .project-details h4 { font:600 .85rem var(--folio-mono); text-transform:uppercase; letter-spacing:.06em; }
 .project-details li::marker { color:var(--hot); }

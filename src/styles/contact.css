@@ -1,0 +1,47 @@
+.mail-layout {
+  display:grid;
+  grid-template-columns:minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items:center;
+  gap:3vw;
+}
+.contact-details { min-width:0; }
+.contact-details .email { font-size:clamp(1rem,3.15vw,3.1rem); }
+.contact .link-row:not(:empty) { margin-top:.5rem; gap:.75rem; }
+.contact .link-row a { font-weight:600; }
+.contact .link-row a::after { content:'↗'; margin-left:.3em; transition:transform .2s; }
+.contact .link-row a:hover::after { transform:translate(2px,-2px); }
+.mail-art {
+  --mail-dark:#070f25;
+  --mail-blue:#4977ff;
+  --mail-shade:#1b3ca8;
+  --mail-glint:#a0caff;
+  width:100%;
+  background:radial-gradient(circle,#9cbfff45 1px,transparent 1.2px) center / 15px 15px;
+  mask-image:radial-gradient(ellipse, black 62%,transparent 76%);
+}
+[data-theme=dark] .mail-art {
+  --mail-dark:#010805;
+  --mail-blue:#39d693;
+  --mail-shade:#086343;
+  --mail-glint:#baffdc;
+}
+.mail-float { animation:mail-hover 4s ease-in-out infinite; }
+.mail-letter { animation:mail-peek 4s ease-in-out infinite; }
+.mail-spark { animation:mail-blink 3s steps(4) infinite; }
+.mail-symbol { animation:mail-stamp .35s ease-out; transform-origin:48px 27px; }
+@keyframes mail-stamp { from { transform:scale(.5); } 65% { transform:scale(1.2); } }
+@keyframes mail-hover { 50% { transform:translateY(-3px); } }
+@keyframes mail-peek { 0%,100% { transform:translateY(4px); } 50% { transform:translateY(-2px); } }
+@keyframes mail-blink { 0%,100% { opacity:.15; } 45%,65% { opacity:1; } }
+@media (max-width:800px) {
+  .mail-layout { grid-template-columns:1fr; gap:1rem; }
+  .mail-art { grid-row:1; width:min(55vw,15rem); justify-self:center; }
+  .contact-details .email { font-size:clamp(.875rem,4.7vw,2.4rem); }
+  .contact .contact-details h2 { font-size:clamp(3rem,13vw,5rem); }
+  .contact .link-row:not(:empty) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:27rem; }
+  .contact .link-row button { grid-column:1/-1; }
+  .contact .link-row .pill { padding-inline:.65rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mail-art * { animation:none; }
+}

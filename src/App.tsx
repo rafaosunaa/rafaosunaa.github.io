@@ -1,3 +1,4 @@
+import { MailArt } from './components/MailArt'
 import { ThemeSwitch } from './components/ThemeSwitch'
 import { SectionTitle } from './components/SectionTitle'
 import { ShortcutIcon } from './components/ShortcutIcon'
@@ -181,21 +182,24 @@ function Contact() {
   return <footer id="contacto" className="contact dark-section">
     <SectionEdge/>
     <div className="shell">
-      <p className="eyebrow"><span className="section-mark"/> {t(personal.location)}</p>
-      <div className="contact-details">
-        <SectionTitle as="h2" effect="terminal" dot>{t('Contacto')}</SectionTitle>
-        {personal.email && <div className="email-line">
-          <span className="email">{personal.email}</span>
-          <button type="button" className="copy-button os-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
-            {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
-          </button>
-        </div>}
-        <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
-        <div className="link-row">
-          {personal.github && <a className="pill os-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
-          {personal.linkedin && <a className="pill os-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
-          <DownloadCV/>
+      <div className="mail-layout">
+        <div className="contact-details">
+          <p className="eyebrow"><span className="section-mark"/> {t(personal.location)}</p>
+          <SectionTitle as="h2" effect="terminal" dot>{t('Contacto')}</SectionTitle>
+          {personal.email && <div className="email-line">
+            <span className="email">{personal.email}</span>
+            <button type="button" className="copy-button os-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
+              {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
+            </button>
+          </div>}
+          <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
+          <div className="link-row">
+            {personal.github && <a className="pill os-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
+            {personal.linkedin && <a className="pill os-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
+            <DownloadCV/>
+          </div>
         </div>
+        <MailArt copied={copied}/>
       </div>
       <div className="footer-bar">
         <span>© {new Date().getFullYear()} {personal.name}</span>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
+@import "./contact.css";
 
 :root {
   --frame: #151933;
@@ -483,10 +484,6 @@ button:disabled { cursor: not-allowed; }
   animation: feedback-in .18s ease-out both;
 }
 .copy-status { color: var(--inverse-muted); min-height: 1.2rem; font: 400 .875rem var(--folio-mono); margin-top: .45rem; }
-.contact .link-row { gap: .55rem 1.15rem; margin-top: .65rem; }
-.contact .link-row .pill { border: 0; background: none; box-shadow: none; color: var(--inverse-muted); padding-inline: 0; transform: none; }
-
-.contact .link-row .pill:is(:hover, :focus-visible):where(:not(:disabled)) { color: var(--canvas); text-decoration: underline; text-underline-offset: .25em; }
 .footer-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.4rem; flex-wrap: wrap; margin-top: clamp(2.8rem, 6vw, 6rem); border-top: 1px solid var(--inverse-rule); padding: 1.25rem 0; color: var(--inverse-muted); font: 400 .875rem var(--folio-mono); }
 .footer-bar a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
