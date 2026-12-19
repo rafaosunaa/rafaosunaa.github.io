@@ -63,14 +63,11 @@ Pulsa Intro durante el arranque y selecciona Proyectos. En móvil abre Menú par
 
 La prueba HTTP se hizo contra la vista previa de Vite. El alojamiento público puede tener reglas de redirección diferentes. El componente `DownloadCV` está desactivado en `src/App.tsx`.
 
-## Comprobaciones automáticas y servicios opcionales
+## Comprobaciones automáticas y SEO
 
 Con cada cambio en main y los lunes, GitHub Actions comprueba los enlaces y la accesibilidad. Para repetirlo en local uso `npm run build`, `npx playwright install chromium`, `npm run audit:site` y `npm run check:links`. Reviso manualmente los enlaces que bloquean los accesos automatizados.
 
-En Settings → Secrets and variables → Actions → Variables puedo configurar dos identificadores públicos y volver a ejecutar el despliegue. Ninguno requiere guardar contraseñas ni claves API.
-
-- Para Search Console, añado la propiedad de prefijo de URL `https://rafaelosuna.dev/` y guardo solo el contenido de `content` de la etiqueta HTML en `GOOGLE_SITE_VERIFICATION`. Tras publicar, confirmo la verificación en Google y envío [el sitemap](https://rafaelosuna.dev/sitemap.xml).
-- Para Cloudflare Web Analytics, guardo el token de instalación manual en `CF_ANALYTICS_TOKEN` y dejo desactivada la inserción automática. La medición solo se carga en el dominio público si el visitante la acepta en [Privacidad](https://rafaelosuna.dev/privacidad.html). Allí puede retirar su consentimiento.
+El portfolio no mide las visitas. Para verificar el dominio en Search Console de forma opcional, añado la propiedad de prefijo de URL `https://rafaelosuna.dev/`. En Settings → Secrets and variables → Actions → Variables guardo el valor de `content` de la etiqueta HTML en `GOOGLE_SITE_VERIFICATION` y vuelvo a ejecutar el despliegue. Después confirmo la verificación en Google y envío [el sitemap](https://rafaelosuna.dev/sitemap.xml).
 
 ## Verificación y límites
 

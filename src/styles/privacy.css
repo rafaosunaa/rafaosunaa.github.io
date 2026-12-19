@@ -11,8 +11,8 @@ body { margin:auto; width:min(92%,48rem); padding-bottom:3rem; }
 header,.bar { display:flex; align-items:center; justify-content:space-between; }
 header { padding:1.2rem 0; }
 img { display:block; }
-a,button,select { color:var(--link); cursor:url('/hand.svg') 10 2,pointer; overflow-wrap:anywhere; }
-button,select,.return { display:inline-block; padding:.65rem; background:var(--bg); border:2px solid; font:600 .9rem 'IBM Plex Mono',monospace; }
+a,select { color:var(--link); cursor:url('/hand.svg') 10 2,pointer; overflow-wrap:anywhere; }
+select,.return { display:inline-block; padding:.65rem; background:var(--bg); border:2px solid; font:600 .9rem 'IBM Plex Mono',monospace; }
 main { background:var(--bg); border:2px solid; box-shadow:5px 5px var(--bar); }
 .bar { padding:.4rem .8rem; color:white; background:var(--bar); font-family:'IBM Plex Mono',monospace; }
 .bar a { text-decoration:none; color:inherit; font-size:1.5rem; padding:0 .6rem; }
