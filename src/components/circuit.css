@@ -1,0 +1,171 @@
+.bus {
+  position: relative;
+  height: clamp(10rem, 15vw, 14rem);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.bus:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#c0edff38 1px, transparent 1px) 50% 50%/16px 16px;
+}
+.bus > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.trace,
+.via {
+  stroke: #99caff;
+  stroke-width: 1.5;
+}
+.via {
+  fill: var(--contact-bg);
+}
+.signal {
+  stroke: var(--contact-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 94;
+  animation: travel 5s linear infinite;
+  filter: drop-shadow(0 0 2px var(--contact-accent));
+}
+@keyframes travel {
+  from {
+    stroke-dashoffset: 106;
+  }
+  to {
+    stroke-dashoffset: 6;
+  }
+}
+.cpu {
+  position: relative;
+  width: clamp(5rem, 7.75vw, 7.25rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  --rim: #98c4ff;
+}
+.cpu-core {
+  color: #ecf7ff;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  background: #111f50;
+  border: 3px solid #06143e;
+  box-shadow:
+    inset 3px 3px #7696db,
+    inset -3px -3px #080f32,
+    0 0 0 1px var(--rim),
+    0 0 30px #77deff55;
+  transition: box-shadow 0.3s;
+}
+.cpu-core:before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1px solid var(--rim);
+  background: #203674;
+  box-shadow: 0 2px 0 #0005;
+}
+.cpu-core:after {
+  content: '';
+  position: absolute;
+  left: 5%;
+  top: 5%;
+  background: var(--contact-accent);
+  width: 4px;
+  height: 4px;
+}
+.cpu-core span {
+  position: relative;
+  width: 55%;
+  aspect-ratio: 25/10;
+  background: linear-gradient(90deg, currentColor 80%, var(--contact-accent) 80%);
+  mask: url('/mark.svg') center/contain no-repeat;
+}
+.pins {
+  position: absolute;
+  inset: 0;
+}
+.pins:before {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 11%;
+  bottom: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 5%,
+    #95b3d5 5% 7%,
+    #eefaff 7% 11%,
+    transparent 11% 12.5%
+  );
+}
+.contact:has(
+    .inline-copy[data-copied='true'],
+    .link-row a:is(:hover, :focus-visible),
+    .inline-copy:is(:hover, :focus-visible)
+  )
+  .cpu-core {
+  box-shadow:
+    0 0 0 2px var(--contact-accent),
+    0 0 32px var(--contact-accent);
+}
+.contact:has(
+    .inline-copy[data-copied='true'],
+    .link-row a:is(:hover, :focus-visible),
+    .inline-copy:is(:hover, :focus-visible)
+  )
+  .signal {
+  stroke-dasharray: 19 14;
+  stroke-width: 3;
+}
+
+[data-theme='dark'] :is(.trace, .via) {
+  stroke: #57c6b7;
+}
+[data-theme='dark'] .cpu-core {
+  background: #092328;
+  color: #dbfff9;
+  --rim: #62d3bd;
+  border-color: #06191b;
+  box-shadow:
+    inset 3px 3px #49897d,
+    inset -3px -3px #041e1e,
+    0 0 0 1px var(--rim);
+}
+[data-theme='dark'] .cpu-core:before {
+  background: #103d40;
+}
+.closing {
+  background: linear-gradient(transparent, #0b216e80);
+}
+[data-theme='dark'] .closing {
+  background: linear-gradient(transparent, #00191db0);
+}
+.bus {
+  background: radial-gradient(ellipse at center, #57a3ff1c, transparent 70%);
+}
+.bus > svg,
+.bus:before {
+  mask-image: linear-gradient(transparent, #000 16%, #000 73%, transparent 100%);
+}
+
+@media (max-width: 700px) {
+  .bus {
+    height: 135px;
+  }
+  .cpu {
+    width: 70px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal {
+    animation: none;
+  }
+}

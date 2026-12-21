@@ -1,4 +1,9 @@
 const rows = [
+['Copiar','Copy','Copier'],
+['Modo claro','Light mode','Mode clair'],
+['Modo oscuro','Dark mode','Mode sombre'],
+['Córdoba','Córdoba','Cordoue'],
+['Pie de página','Footer','Pied de page'],
 ['Privacidad','Privacy','Confidentialité'],
 ['Activar modo claro','Switch to light mode','Activer le mode clair'],
 ['Activar modo oscuro','Switch to dark mode','Activer le mode sombre'],

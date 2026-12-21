@@ -2,10 +2,8 @@ import { useState } from 'react'
 import { useLanguage } from '../language'
 import { Sun, Moon } from './PixelIcons'
 
-export function ThemeSwitch() {
-  const { t } = useLanguage()
+export function useTheme() {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
-  const label = t(dark ? 'Activar modo claro' : 'Activar modo oscuro')
 
   function toggle() {
     const theme = dark ? 'light' : 'dark'
@@ -19,6 +17,14 @@ export function ThemeSwitch() {
     }
   }
 
+  return { dark, toggle }
+}
+
+export type Theme = ReturnType<typeof useTheme>
+
+export function ThemeSwitch({ dark, toggle }: Theme) {
+  const { t } = useLanguage()
+  const label = t(dark ? 'Activar modo claro' : 'Activar modo oscuro')
   return (
     <button type="button" className="theme-switch os-key" onClick={toggle} aria-label={label} data-tip={label}>
       {dark ? <Sun size={18} /> : <Moon size={18} />}

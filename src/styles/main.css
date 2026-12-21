@@ -79,8 +79,7 @@ button:disabled { cursor: not-allowed; }
 .brand { display: grid; place-items: center; min-height: 2.75rem; }
 .brand img { display: block; width: 4.5rem; height: auto; }
 .main-nav { display: flex; align-items: center; gap: clamp(.4rem, .9vw, .95rem); }
-.main-nav a, .footer-bar a { text-decoration: none; }
-.footer-bar a { color: inherit; }
+.main-nav a { text-decoration: none; }
 .main-nav a {
   display: inline-flex;
   align-items: center;
@@ -428,7 +427,6 @@ button:disabled { cursor: not-allowed; }
 .accordion ul { padding: .1rem .55rem 1rem; }
 .accordion ul:not(.tags) { list-style: disc; padding-left: 1.5rem; color: var(--muted); }
 
-.footer-bar a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 @media (max-width: 700px) {
   .header-inner { height: 4.2rem; }

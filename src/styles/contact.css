@@ -30,7 +30,7 @@
 }
 .contact .shell {
   position: relative;
-  padding-top: clamp(2.5rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 3.3vw, 4rem) 2rem;
 }
 .contact-layout { text-align: center; }
 .contact-heading .eyebrow { justify-content: center; }
@@ -38,67 +38,74 @@
   font-size: min(15vw, clamp(7rem, 10.2vw, 9.5rem));
   margin: 1rem 0 1.15rem;
 }
+
+.inline-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: .3rem;
+}
 .email {
   color: var(--contact-accent);
-  font-size: min(5.55vw, 3.8rem);
+  font-size: min(4.65vw, 3.55rem);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -.035em;
   user-select: all;
   overflow-wrap: anywhere;
 }
-.contact .link-row {
-  justify-content: center;
-  gap: .85rem;
+.copy-label {
+  min-width: 7ch;
+  font: 600 .85rem var(--folio-mono);
+  text-decoration: underline;
+  text-underline-offset: .3em;
 }
-.contact .link-row:not(:empty) { margin-top: clamp(1.6rem, 2.4vw, 2.5rem); }
-.contact .link-row .pill {
-  min-height: 3.15rem;
-  font-size: .96rem;
-  padding-inline: 1.15rem;
-}
-.contact .link-row button.copy-button {
-  background: var(--contact-accent);
-  color: #112548;
-  border-color: #132646;
-  box-shadow: inset 2px 2px #ffffff90, inset -2px -2px #1216374d, 3px 3px #111936;
-  font-weight: 650;
-}
-.contact .link-row .copy-button:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--contact-accent) 78%, white);
-}
-.contact .link-row .copy-button:active { box-shadow: inset 2px 2px #12163755; }
-.copy-label { display: grid; }
-.copy-label span { grid-area: 1/1; }
-.copy-confirmation { animation: feedback-in .18s ease-out both; }
-.copy-status { color: var(--contact-text); font: .875rem var(--folio-mono); }
-.copy-status:not(:empty):not(:has(.sr-only)) { margin-top: 1rem; }
+.inline-copy:is(:hover, :focus-visible) .copy-label { color: var(--contact-accent); }
+.inline-copy[data-copied=true] .copy-label { color: #a4ffcd; text-decoration: none; }
+.contact .link-row { justify-content: center; gap: .85rem; }
+.contact .link-row:not(:empty) { margin-top: 1.55rem; }
+.contact .link-row .pill { min-height: 3.15rem; min-width: 8.5rem; font-size: .96rem; padding-inline: 1.15rem; }
 .contact .link-row a { font-weight: 600; }
-.contact .link-row a::after { content: '↗'; margin-left: .3em; transition: transform .2s; }
-.contact .link-row a:hover::after { transform: translate(2px,-2px); }
-.contact .footer-bar {
+.copy-status { font: .875rem var(--folio-mono); }
+.copy-status:not(:empty):not(:has(.sr-only)) { margin-top: 1rem; }
+.footer-bar, .footer-bar div {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .75rem 1.4rem;
-  margin-top: clamp(2rem, 4vw, 4rem);
-  border-top: 1px solid #ffffff66;
-  padding: 1.25rem 0;
-  color: var(--contact-text);
-  font: 400 .875rem var(--folio-mono);
+  gap: 0 clamp(.65rem, 1.9vw, 2rem);
 }
-@media (max-width: 920px) {
+.footer-bar {
+  padding: .5rem var(--pad) 1.15rem;
+  max-width: 100rem;
+  margin-inline: auto;
+  font: 600 .88rem var(--folio-mono);
+}
+.footer-bar small { font-size: .81rem; font-weight: 400; }
+.footer-bar a, .footer-bar button { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-bar :is(a,button):is(:hover,:focus-visible) {
+  color: var(--contact-accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.footer-bar > a { flex-basis: 100%; justify-content: center; }
+@media (max-width: 1020px) {
+  .footer-bar small { display: none; }
+}
+@media (max-width: 700px) {
+  .footer-bar { flex-direction: column; font-size: .84rem; padding: .3rem .85rem 1rem; }
+  .footer-bar div { width: min(100%, 24rem); }
+  .inline-copy { flex-direction: column; gap: .55rem; }
+  .email { font-size: min(5.5vw, 2.25rem); }
   .contact .link-row:not(:empty) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 32rem;
+    max-width: 26rem;
     margin-inline: auto;
   }
-  .contact .link-row .pill { font-size: .875rem; padding-inline: .5rem; }
+  .contact .link-row .pill { font-size: .875rem; min-width: 0; padding-inline: .5rem; }
   .contact .link-row button { grid-column: 1/-1; }
-}
-@media (max-width: 560px) {
-  .contact .footer-bar { font-size: .8rem; }
-  .contact .footer-bar span { width: 100%; }
 }

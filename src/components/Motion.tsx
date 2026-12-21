@@ -77,15 +77,6 @@ function animateSectionHandoffs(root: HTMLElement) {
       scrollTrigger: { trigger: work, start: 'top bottom', end: 'top 34%', scrub: .24 },
     })
   }
-
-  const horizon = root.querySelector('.horizon')
-  const disc = horizon?.querySelector('.disc')
-  if (horizon && disc) {
-    gsap.fromTo(disc, { y: 92 }, {
-      y: 0, ease: 'none',
-      scrollTrigger: { trigger: horizon, start: 'top bottom', end: 'max', scrub: .3 },
-    })
-  }
 }
 
 function connectResumeTitle(root: HTMLElement) {

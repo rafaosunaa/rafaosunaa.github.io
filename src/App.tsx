@@ -1,5 +1,5 @@
-import { Horizon } from './components/Horizon'
-import { ThemeSwitch } from './components/ThemeSwitch'
+import { ContactEnd } from './components/ContactEnd'
+import { ThemeSwitch, useTheme, type Theme } from './components/ThemeSwitch'
 import { SectionTitle } from './components/SectionTitle'
 import { ShortcutIcon } from './components/ShortcutIcon'
 import { LanguageSelector, useLanguage } from './language'
@@ -9,8 +9,8 @@ import { SectionEdge } from './components/SectionEdge'
 import { assetUrl } from './assets'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { ArrowDown, Check, CodeXml, BriefcaseBusiness } from 'lucide-react'
-import { Copy, Save, Menu, X } from './components/PixelIcons'
+import { ArrowDown } from 'lucide-react'
+import { Save, Menu, X } from './components/PixelIcons'
 import { personal } from './data/personal'
 import { Projects, type OpenProject } from './components/Projects'
 import { Resume } from './components/Resume'
@@ -49,7 +49,7 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
-function Header() {
+function Header({ theme }: { theme: Theme }) {
   const { t } = useLanguage()
   const active = useActiveSection(sectionIds)
   const [open, setOpen] = useState(false)
@@ -77,7 +77,7 @@ function Header() {
           ))}
         </nav>
         <ConsoleWindow/>
-        <ThemeSwitch/>
+        <ThemeSwitch {...theme}/>
         <LanguageSelector/>
       </div>
     </div>
@@ -134,9 +134,9 @@ function Hero() {
   </section>
 }
 
-function DownloadCV() {
+function DownloadCV({ showIcon = true }: { showIcon?: boolean }) {
   const { t } = useLanguage()
-  return <button type="button" className="pill os-control" disabled><Save className="disk" size={18} aria-hidden="true"/> {t('Descargar CV')}</button>
+  return <button type="button" className="pill os-control" disabled>{showIcon && <Save className="disk" size={18} aria-hidden="true"/>}{t('Descargar CV')}</button>
 }
 
 function About() {
@@ -160,7 +160,7 @@ function About() {
   </section>
 }
 
-function Contact() {
+function Contact({ theme }: { theme: Theme }) {
   const { t } = useLanguage()
   const [copyStatus, setCopyStatus] = useState('')
   const copyTimer = useRef<number | undefined>(undefined)
@@ -187,50 +187,41 @@ function Contact() {
           <SectionTitle as="h2" effect="terminal" dot>{t('Contacto')}</SectionTitle>
         </div>
         <div className="contact-details">
-          {personal.email && <p className="email">{personal.email}</p>}
+          {personal.email && (
+            <button type="button" className="inline-copy" onClick={copyEmail} data-copied={copied}>
+              <span className="email">{personal.email}</span>
+              <span className="copy-label">{t(copied ? 'Copiado' : 'Copiar')}</span>
+            </button>
+          )}
           <div className="link-row">
-            {personal.email && (
-              <button type="button" className="pill copy-button os-control" onClick={copyEmail}>
-                {copied ? <Check size={19} aria-hidden="true"/> : <Copy size={19}/>}
-                <span className="copy-label">
-                  <span style={{ visibility: copied ? 'hidden' : 'visible' }}>{t('Copiar correo')}</span>
-                  {copied && <span className="copy-confirmation">{t('Copiado')}</span>}
-                </span>
-              </button>
-            )}
-            {personal.github && <a className="pill os-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
-            {personal.linkedin && <a className="pill os-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
-            <DownloadCV/>
+            {personal.github && <a className="pill os-control" href={personal.github}>GitHub</a>}
+            {personal.linkedin && <a className="pill os-control" href={personal.linkedin}>LinkedIn</a>}
+            <DownloadCV showIcon={false}/>
           </div>
           <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
         </div>
       </div>
-      <div className="footer-bar">
-        <span>© {new Date().getFullYear()} {personal.name}</span>
-        {import.meta.env.VITE_SOURCE_ARCHIVE && <a href={import.meta.env.VITE_SOURCE_ARCHIVE} download>{t('Descargar código fuente')}</a>}
-        <a href="/privacidad.html">{t('Privacidad')}</a>
-        <a href="#inicio">{t('Volver arriba')}</a>
-      </div>
     </div>
-    <Horizon/>
+    <ContactEnd theme={theme}/>
   </footer>
 }
 
 export default function App() {
   const { t } = useLanguage()
+  const theme = useTheme()
   const openProject = useRef<OpenProject>(null)
   const scope = useRef<HTMLDivElement>(null)
   usePortfolioMotion(scope)
   usePointerEffects(scope)
   return <div ref={scope}>
     <a className="skip-link" href="#contenido">{t('Saltar al contenido')}</a>
-    <Header/>
+    <Header theme={theme}/>
     <main id="contenido" tabIndex={-1}>
       <Hero/>
       <Projects ref={openProject}/>
       <About/>
       <Resume openProject={(project,button)=>openProject.current?.(project,button)}/>
     </main>
-    <Contact/>
+    <Contact theme={theme}/>
   </div>
 }
