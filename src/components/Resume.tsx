@@ -144,7 +144,6 @@ export function Resume({ openProject }: { openProject: OpenProject }) {
             </section>
           </div>
         </div>
-        <div className="resume-end" aria-hidden="true" />
       </div>
     </section>
   )

@@ -1,8 +1,37 @@
+/*
+ * Rows of scattered squares dissolve the last pixels of Trayectoria
+ * into the solid colour behind the contact details.
+ */
 .contact {
-  background: var(--canvas-secondary);
-  padding-top: clamp(1rem, 2vw, 2rem);
+  --contact-bg: #2442ba;
+  --contact-accent: #ffd594;
+  --contact-text: #fff;
+  background: var(--contact-bg);
+  color: var(--contact-text);
 }
-.contact .shell { position: relative; z-index: 1; }
+[data-theme=dark] .contact {
+  --contact-bg: #074954;
+  --contact-accent: #83ffca;
+  --contact-text: #edfff8;
+}
+.contact::before {
+  content: '';
+  display: block;
+  height: 56px;
+  background: var(--canvas-secondary);
+  mask: url('/pixels.svg') repeat-x center top / 64px 56px;
+}
+.contact .accent, .contact .section-mark { color: var(--contact-accent); }
+.contact .section-mark { animation: contact-blink 1.5s steps(2) infinite; }
+.contact .os-control:focus-visible { outline-color: var(--contact-text); }
+@keyframes contact-blink { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) {
+  .contact .section-mark { animation: none; }
+}
+.contact .shell {
+  position: relative;
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+}
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
@@ -25,7 +54,7 @@
 }
 .contact .copy-button { flex: none; }
 .contact .copy-confirmation { color: var(--canvas); background: var(--folio-ink); }
-.copy-status { color: var(--muted); font: .875rem var(--folio-mono); }
+.copy-status { color: var(--contact-text); font: .875rem var(--folio-mono); }
 .contact .link-row { gap: .75rem; }
 .contact .link-row a { font-weight: 600; }
 .contact .link-row a::after { content: '↗'; margin-left: .3em; transition: transform .2s; }
@@ -37,9 +66,9 @@
   flex-wrap: wrap;
   gap: .75rem 1.4rem;
   margin-top: clamp(2rem, 4vw, 4rem);
-  border-top: 1px solid var(--folio-rule);
+  border-top: 1px solid #ffffff66;
   padding: 1.25rem 0;
-  color: var(--muted);
+  color: var(--contact-text);
   font: 400 .875rem var(--folio-mono);
 }
 @media (max-width: 1040px) {

@@ -1,40 +1,29 @@
 .horizon {
+  --sun-top: #fff3a8;
+  --sun-base: #ff686e;
+  --mesh-base: #101744;
+  --mesh-bright: #a7eaff;
+  --mesh-dim: #445ce0;
+  height: clamp(12rem, 21vw, 29rem);
+  background: radial-gradient(ellipse 42% 91% at 50% 70%, #ff8a958c, transparent 75%),
+    linear-gradient(transparent, #643eca 60%, #292063);
   overflow: hidden;
-  background: linear-gradient(transparent calc(100% - 2px), #10132a calc(100% - 2px));
   pointer-events: none;
-  margin-top: max(-5vw, -5rem);
 }
-.panorama {
-  position: relative;
-  width: max(100%, 48rem);
-  aspect-ratio: 720 / 210;
-  left: 50%;
-  transform: translateX(-50%);
-  image-rendering: pixelated;
+[data-theme=dark] .horizon {
+  --sun-top: #ecffd6;
+  --sun-base: #5afbc9;
+  --mesh-base: #021b22;
+  --mesh-bright: #b6ffe0;
+  --mesh-dim: #117466;
+  background: radial-gradient(ellipse 42% 91% at 50% 70%, #38e2ac73, transparent 75%),
+    linear-gradient(transparent, #083854 60%, #061e31);
 }
-.panorama > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.valley {
-  background: url('/horizon/valley.webp') center / cover;
-  mask-image: linear-gradient(transparent, black 17%);
-}
-.hill { background: url('/horizon/hill.webp') center / cover; }
-[data-theme=dark] .valley { background-image: url('/horizon/valley-night.webp'); }
-[data-theme=dark] .hill { background-image: url('/horizon/hill-night.webp'); }
-[data-theme=dark] .swifts { stroke: #081c2c; }
+.horizon svg { width: 100%; height: 100%; }
+.horizon .pulse { stroke-dasharray: 80 1900; }
 @media (prefers-reduced-motion: no-preference) {
-  .crt-cursor { animation: crt-blink 1.15s steps(1) infinite; }
-  .steam { animation: cup-steam 3s steps(7) infinite; }
-  .steam + .steam { animation-delay: -1.5s; }
-  .swifts { animation: glide 17s ease-in-out infinite alternate; }
+  .horizon .glints { animation: glint 3s ease-in-out infinite alternate; }
+  .horizon .pulse { animation: transmit 7s linear infinite; }
 }
-@keyframes crt-blink { 55% { opacity: 0; } }
-@keyframes cup-steam {
-  from { opacity: 0; }
-  35% { opacity: .8; }
-  to { transform: translate(2px, -9px); opacity: 0; }
-}
-@keyframes glide {
-  0% { transform: translate(-31px, 8px); }
-  45% { transform: translate(0, -7px); }
-  100% { transform: translate(38px, 5px); }
-}
+@keyframes glint { to { opacity: .2; } }
+@keyframes transmit { to { stroke-dashoffset: -1980; } }

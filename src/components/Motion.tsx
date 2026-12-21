@@ -78,20 +78,13 @@ function animateSectionHandoffs(root: HTMLElement) {
     })
   }
 
-  const contact = root.querySelector('.contact')
-  const endpoint = root.querySelector('.resume-end')
-  if (contact && endpoint) {
-    gsap.timeline({
-      scrollTrigger: { trigger: contact, start: 'top 96%', end: 'clamp(top 46%)', scrub: .22 },
+  const horizon = root.querySelector('.horizon')
+  const disc = horizon?.querySelector('.disc')
+  if (horizon && disc) {
+    gsap.fromTo(disc, { y: 92 }, {
+      y: 0, ease: 'none',
+      scrollTrigger: { trigger: horizon, start: 'top bottom', end: 'max', scrub: .3 },
     })
-      .to(endpoint, { '--end-signal': 1, duration: .45, ease: 'none' })
-    const valley = contact.querySelector('.valley')
-    if (valley) {
-      gsap.fromTo(valley, { yPercent: 12 }, {
-        yPercent: 0, ease: 'none',
-        scrollTrigger: { trigger: valley.parentElement, start: 'top bottom', end: 'max', scrub: .3 },
-      })
-    }
   }
 }
 

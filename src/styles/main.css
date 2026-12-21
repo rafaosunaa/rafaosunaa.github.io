@@ -343,26 +343,6 @@ button:disabled { cursor: not-allowed; }
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.resume-end {
-  --end-signal: 0;
-  --end-color: color-mix(in srgb, var(--hot) calc(var(--end-signal) * 100%), var(--folio-rule));
-  position: relative;
-  height: 1px;
-  margin-top: clamp(2.4rem, 5vw, 5.2rem);
-  background: linear-gradient(90deg, var(--end-color), transparent min(46%, 28rem));
-}
-.resume-end::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: .56rem;
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  border: 1px solid var(--end-color);
-  background: color-mix(in srgb, var(--hot) calc(var(--end-signal) * 100%), var(--canvas-secondary));
-  box-shadow: 0 0 0 calc(var(--end-signal) * 4px) #ba411929;
-}
 .resume h2, .contact h2 { margin-top: .68rem; }
 .resume-layout { display: grid; grid-template-columns: minmax(10rem, .55fr) minmax(0, 2.3fr); gap: clamp(1.4rem, 4.5vw, 5rem); margin-top: clamp(1.5rem, 3.6vw, 3.5rem); padding-top: clamp(1.4rem, 2.8vw, 2.5rem); border-top: 1px solid var(--folio-rule); }
 .chapter-nav { display: grid; align-self: start; position: sticky; top: 7rem; border-top: 1px solid var(--folio-rule); border-left: 1px solid var(--folio-rule); }

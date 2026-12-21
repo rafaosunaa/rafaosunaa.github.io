@@ -208,7 +208,7 @@ function Contact() {
         <a href="#inicio">{t('Volver arriba')}</a>
       </div>
     </div>
-    <Horizon copied={copied}/>
+    <Horizon/>
   </footer>
 }
 
