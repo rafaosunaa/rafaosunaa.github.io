@@ -1,4 +1,4 @@
-import { MailArt } from './components/MailArt'
+import { Horizon } from './components/Horizon'
 import { ThemeSwitch } from './components/ThemeSwitch'
 import { SectionTitle } from './components/SectionTitle'
 import { ShortcutIcon } from './components/ShortcutIcon'
@@ -179,13 +179,14 @@ function Contact() {
       setCopyStatus('Puedes seleccionar y copiar la dirección de correo.')
     }
   }
-  return <footer id="contacto" className="contact dark-section">
-    <SectionEdge/>
+  return <footer id="contacto" className="contact">
     <div className="shell">
-      <div className="mail-layout">
-        <div className="contact-details">
+      <div className="contact-layout">
+        <div className="contact-heading">
           <p className="eyebrow"><span className="section-mark"/> {t(personal.location)}</p>
           <SectionTitle as="h2" effect="terminal" dot>{t('Contacto')}</SectionTitle>
+        </div>
+        <div className="contact-details">
           {personal.email && <div className="email-line">
             <span className="email">{personal.email}</span>
             <button type="button" className="copy-button os-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
@@ -199,7 +200,6 @@ function Contact() {
             <DownloadCV/>
           </div>
         </div>
-        <MailArt copied={copied}/>
       </div>
       <div className="footer-bar">
         <span>© {new Date().getFullYear()} {personal.name}</span>
@@ -208,6 +208,7 @@ function Contact() {
         <a href="#inicio">{t('Volver arriba')}</a>
       </div>
     </div>
+    <Horizon copied={copied}/>
   </footer>
 }
 

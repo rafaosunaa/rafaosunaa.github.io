@@ -209,7 +209,7 @@ button:disabled { cursor: not-allowed; }
   pointer-events: none;
   z-index: -1;
 }
-.about > .section-edge, .contact > .section-edge { transform: scaleX(-1); }
+.about > .section-edge { transform: scaleX(-1); }
 .work, .about, .resume { padding-block: clamp(3.75rem, 7vw, 7.5rem); }
 .work::before {
   content: '';
@@ -224,17 +224,13 @@ button:disabled { cursor: not-allowed; }
   opacity: var(--work-grid-strength, 1);
   pointer-events: none;
 }
-.work::after, .contact::before {
+.work::after {
   content: '';
   position: absolute;
   z-index: -2;
   inset: 0 0 auto;
-  height: clamp(7rem, 19vw, 17rem);
-  background: linear-gradient(180deg, #6f9bc166, transparent);
   opacity: var(--edge-light, 0);
   pointer-events: none;
-}
-.work::after {
   height: clamp(11rem, 25vw, 22rem);
   background: linear-gradient(180deg, #6f9bc19e, #527fa364 28%, transparent);
 }
@@ -452,22 +448,6 @@ button:disabled { cursor: not-allowed; }
 .accordion ul { padding: .1rem .55rem 1rem; }
 .accordion ul:not(.tags) { list-style: disc; padding-left: 1.5rem; color: var(--muted); }
 
-.contact { padding-top: clamp(3.75rem, 7vw, 7.5rem); background: var(--deep-ink); }
-.contact::before { background: linear-gradient(180deg, #507ba459, transparent); }
-.contact .email-line { display: grid; grid-template-columns: fit-content(calc(100% - 3.55rem)) auto; justify-content: start; align-items: center; gap: .8rem; margin-top: clamp(1.5rem, 3vw, 3rem); border-top: 1px solid var(--inverse-rule); padding-top: clamp(1rem, 2.2vw, 2rem); }
-.contact .email-line { position: relative; --contact-trace: 0; }
-.contact .email-line::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 2px;
-  background: var(--hot-light);
-  transform: scaleX(var(--contact-trace));
-  transform-origin: left center;
-  pointer-events: none;
-}
-.email { font-size: clamp(1.2rem, 3.8vw, 3.6rem); font-weight: 560; line-height: 1.15; letter-spacing: -.025em; user-select: all; overflow-wrap: anywhere; }
-
 .copy-button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
 .copy-confirmation {
   position: absolute;
@@ -483,8 +463,6 @@ button:disabled { cursor: not-allowed; }
   pointer-events: none;
   animation: feedback-in .18s ease-out both;
 }
-.copy-status { color: var(--inverse-muted); min-height: 1.2rem; font: 400 .875rem var(--folio-mono); margin-top: .45rem; }
-.footer-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.4rem; flex-wrap: wrap; margin-top: clamp(2.8rem, 6vw, 6rem); border-top: 1px solid var(--inverse-rule); padding: 1.25rem 0; color: var(--inverse-muted); font: 400 .875rem var(--folio-mono); }
 .footer-bar a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 @media (max-width: 700px) {

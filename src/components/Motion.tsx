@@ -85,7 +85,13 @@ function animateSectionHandoffs(root: HTMLElement) {
       scrollTrigger: { trigger: contact, start: 'top 96%', end: 'clamp(top 46%)', scrub: .22 },
     })
       .to(endpoint, { '--end-signal': 1, duration: .45, ease: 'none' })
-      .fromTo(contact, { '--edge-light': .95 }, { '--edge-light': 0, duration: .7, ease: 'none' }, '<.18')
+    const valley = contact.querySelector('.valley')
+    if (valley) {
+      gsap.fromTo(valley, { yPercent: 12 }, {
+        yPercent: 0, ease: 'none',
+        scrollTrigger: { trigger: valley.parentElement, start: 'top bottom', end: 'max', scrub: .3 },
+      })
+    }
   }
 }
 
@@ -158,13 +164,6 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
           '--reading-progress': 1,
           ease: 'none',
           scrollTrigger: { start: 0, end: 'max', scrub: true },
-        })
-      }
-      const contactLine = root.querySelector('.contact .email-line')
-      if (contactLine) {
-        gsap.to(contactLine, {
-          '--contact-trace': 1, delay: .12, duration: .83, ease: 'power2.out',
-          scrollTrigger: { trigger: contactLine, start: 'top 93%', once: true },
         })
       }
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return

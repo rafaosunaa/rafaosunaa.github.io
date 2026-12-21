@@ -33,7 +33,7 @@
   & .brand img { filter:brightness(0) invert(96%) sepia(10%) hue-rotate(95deg); }
   & .dark-section { color:var(--folio-ink); background:#06100e; }
   & .work::before { opacity:.28; }
-  & .work::after,& .contact::before { background:linear-gradient(#47df981c,transparent); }
+  & .work::after { background:linear-gradient(#47df981c,transparent); }
   & .os-control,& .os-key,& .console-launch,& .language-select,& .catalog-views button {
     background:var(--surface);
     color:var(--folio-ink);

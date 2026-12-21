@@ -55,7 +55,7 @@
 @keyframes disk-insert { 0%,72%,100% { transform:none } 80% { transform:translateY(-3px) } 90% { transform:translateY(1px) } }
 .edge-wires path,.live-track { stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--power,1)); }
 .edge-wires circle { opacity:var(--power,1); }
-.work .edge-wires,.contact .edge-wires { stroke:var(--hot-light); }
+.work .edge-wires { stroke:var(--hot-light); }
 
 /* Computer and command line */
 .terminal-next { animation:terminal-type .4s steps(8) 1.5s both; color:var(--hot-light); }
