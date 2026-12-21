@@ -1,7 +1,6 @@
 import { ContactEnd } from './components/ContactEnd'
 import { ThemeSwitch, useTheme, type Theme } from './components/ThemeSwitch'
 import { SectionTitle } from './components/SectionTitle'
-import { ShortcutIcon } from './components/ShortcutIcon'
 import { LanguageSelector, useLanguage } from './language'
 import { Properties, ConsoleWindow } from './components/Desktop'
 import { Orbit } from './components/Orbit'
@@ -69,9 +68,8 @@ function Header({ theme }: { theme: Theme }) {
           {open ? <X size={20}/> : <Menu size={20}/>}<span>{t(open ? 'Cerrar' : 'Menú')}</span>
         </button>
         <nav id="navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label={t('Navegación principal')}>
-          {navigation.map(([label, href], index) => (
+          {navigation.map(([label, href]) => (
             <a key={href} href={href} className="os-control" aria-current={active === href.slice(1) ? 'location' : undefined} onClick={() => setOpen(false)}>
-              <ShortcutIcon index={index}/>
               <span className="nav-label">{t(label)}</span>
             </a>
           ))}
@@ -118,16 +116,15 @@ function Hero() {
           >
             <a className="scroll-link os-control" href="#proyectos">
               {t('Explorar proyectos')}
-              <ArrowDown className="scroll-icon" size={16} aria-hidden="true"/>
             </a>
-            <DownloadCV/>
+            <DownloadCV showIcon={false}/>
           </div>
         </div>
         <Orbit location={t(personal.location)}/>
       </div>
       <nav className="hero-index" aria-label={t('Índice de secciones')}>
-        {navigation.map(([label, href], index) => (
-          <a key={href} href={href}><ShortcutIcon index={index}/>{t(label)}<i className="idx" aria-hidden="true">{String(index + 1).padStart(2, '0')}</i></a>
+        {navigation.map(([label, href]) => (
+          <a key={href} href={href}>{t(label)}</a>
         ))}
       </nav>
     </div>

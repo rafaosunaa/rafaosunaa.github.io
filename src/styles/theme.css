@@ -99,9 +99,6 @@
 
 .header-inner { gap:.8rem; }
 .brand { flex:none; }
-.hero-index { --pixel:#537bfa; }
-[data-theme=dark] :is(.hero-index,.main-nav) { --pixel:#4be0a4; }
-[data-theme=dark] :is(.hero-index,.main-nav) svg { filter:drop-shadow(0 1px 0 #83bca4); }
 [data-theme=dark] .chat-demo { background:#0f2623; color:var(--deep-ink); }
 [data-theme=dark] .chat-head,[data-theme=dark] .chat-nav { background:#213e37; border-color:#42695e; }
 [data-theme=dark] .bubble { background:#17372e; border-color:#52756a; }
