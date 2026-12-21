@@ -57,14 +57,10 @@
   user-select: all;
   overflow-wrap: anywhere;
 }
-.copy-label {
-  min-width: 7ch;
-  font: 600 .85rem var(--folio-mono);
-  text-decoration: underline;
-  text-underline-offset: .3em;
-}
-.inline-copy:is(:hover, :focus-visible) .copy-label { color: var(--contact-accent); }
-.inline-copy[data-copied=true] .copy-label { color: #a4ffcd; text-decoration: none; }
+.inline-copy svg { flex: none; opacity: .8; }
+.inline-copy:is(:hover, :focus-visible) svg { opacity: 1; }
+.inline-copy[data-copied=true] svg { color: #a4ffcd; opacity: 1; }
+.inline-copy[data-tip]::after { top: auto; bottom: 100%; }
 .contact .link-row { justify-content: center; gap: .85rem; }
 .contact .link-row:not(:empty) { margin-top: 1.55rem; }
 .contact .link-row .pill { min-height: 3.15rem; min-width: 8.5rem; font-size: .96rem; padding-inline: 1.15rem; }
@@ -98,8 +94,9 @@
 @media (max-width: 700px) {
   .footer-bar { flex-direction: column; font-size: .84rem; padding: .3rem .85rem 1rem; }
   .footer-bar div { width: min(100%, 24rem); }
-  .inline-copy { flex-direction: column; gap: .55rem; }
-  .email { font-size: min(5.5vw, 2.25rem); }
+  .inline-copy { gap: .5rem; }
+  .inline-copy svg { width: 18px; height: 18px; }
+  .email { font-size: min(5.1vw, 2.25rem); }
   .contact .link-row:not(:empty) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

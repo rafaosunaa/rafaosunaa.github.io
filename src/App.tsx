@@ -9,8 +9,8 @@ import { SectionEdge } from './components/SectionEdge'
 import { assetUrl } from './assets'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { ArrowDown } from 'lucide-react'
-import { Save, Menu, X } from './components/PixelIcons'
+import { ArrowDown, Check } from 'lucide-react'
+import { Copy, Save, Menu, X } from './components/PixelIcons'
 import { personal } from './data/personal'
 import { Projects, type OpenProject } from './components/Projects'
 import { Resume } from './components/Resume'
@@ -188,9 +188,13 @@ function Contact({ theme }: { theme: Theme }) {
         </div>
         <div className="contact-details">
           {personal.email && (
-            <button type="button" className="inline-copy" onClick={copyEmail} data-copied={copied}>
+            <button
+              type="button" className="inline-copy" onClick={copyEmail} data-copied={copied}
+              aria-label={`${personal.email} · ${t('Copiar correo')}`}
+              data-tip={t(copied ? 'Copiado' : 'Copiar correo')}
+            >
               <span className="email">{personal.email}</span>
-              <span className="copy-label">{t(copied ? 'Copiado' : 'Copiar')}</span>
+              {copied ? <Check size={22} aria-hidden="true"/> : <Copy size={22}/>}
             </button>
           )}
           <div className="link-row">
