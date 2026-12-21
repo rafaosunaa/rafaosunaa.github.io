@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react'
 import { useLanguage } from '../language'
 import { personal } from '../data/personal'
-import type { Theme } from './ThemeSwitch'
+import { ThemeSwitch, type Theme } from './ThemeSwitch'
 import './circuit.css'
 
 // Draw one half of the board and mirror it around the processor.
@@ -87,6 +87,9 @@ function CordobaClock() {
   }, [])
   return (
     <span className="tray">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M1 16V13H4V16ZM6 16V10H9V16ZM11 16V7H14V16ZM16 16V4H19V16Z" />
+      </svg>
       {t('Córdoba')} <time dateTime={time}>{time}</time>
     </span>
   )
@@ -107,9 +110,7 @@ export function ContactEnd({ theme }: { theme: Theme }) {
           © {new Date().getFullYear()} {personal.name}
         </small>
         <div>
-          <button type="button" onClick={theme.toggle}>
-            {t(theme.dark ? 'Modo claro' : 'Modo oscuro')}
-          </button>
+          <ThemeSwitch {...theme} className="footer-theme" />
           <CordobaClock />
         </div>
         {import.meta.env.VITE_SOURCE_ARCHIVE && (

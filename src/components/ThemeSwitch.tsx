@@ -22,11 +22,11 @@ export function useTheme() {
 
 export type Theme = ReturnType<typeof useTheme>
 
-export function ThemeSwitch({ dark, toggle }: Theme) {
+export function ThemeSwitch({ dark, toggle, className = 'theme-switch os-key' }: Theme & { className?: string }) {
   const { t } = useLanguage()
   const label = t(dark ? 'Activar modo claro' : 'Activar modo oscuro')
   return (
-    <button type="button" className="theme-switch os-key" onClick={toggle} aria-label={label} data-tip={label}>
+    <button type="button" className={className} onClick={toggle} aria-label={label} data-tip={label}>
       {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   )
