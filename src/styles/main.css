@@ -428,21 +428,6 @@ button:disabled { cursor: not-allowed; }
 .accordion ul { padding: .1rem .55rem 1rem; }
 .accordion ul:not(.tags) { list-style: disc; padding-left: 1.5rem; color: var(--muted); }
 
-.copy-button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
-.copy-confirmation {
-  position: absolute;
-  inset: calc(100% + .35rem) 0 auto auto;
-  z-index: 1;
-  width: max-content;
-  border: 1px solid #b7a98f;
-  border-radius: 3px;
-  padding: .19rem .43rem;
-  color: var(--deep-ink);
-  background: var(--canvas);
-  font: 500 .85rem/1.2 var(--folio-mono);
-  pointer-events: none;
-  animation: feedback-in .18s ease-out both;
-}
 .footer-bar a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 @media (max-width: 700px) {

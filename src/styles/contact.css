@@ -32,30 +32,47 @@
   position: relative;
   padding-top: clamp(2.5rem, 5vw, 5rem);
 }
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  align-items: center;
-  gap: 4vw;
-}
-.contact .contact-heading h2 { font-size: min(7.5vw, 7.3rem); }
-.contact .email-line {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
+.contact-layout { text-align: center; }
+.contact-heading .eyebrow { justify-content: center; }
+.contact .contact-heading h2 {
+  font-size: min(15vw, clamp(7rem, 10.2vw, 9.5rem));
+  margin: 1rem 0 1.15rem;
 }
 .email {
-  font-size: min(2.55vw, 2.5rem);
-  font-weight: 560;
+  color: var(--contact-accent);
+  font-size: min(5.55vw, 3.8rem);
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -.025em;
+  letter-spacing: -.035em;
   user-select: all;
   overflow-wrap: anywhere;
 }
-.contact .copy-button { flex: none; }
-.contact .copy-confirmation { color: var(--canvas); background: var(--folio-ink); }
+.contact .link-row {
+  justify-content: center;
+  gap: .85rem;
+}
+.contact .link-row:not(:empty) { margin-top: clamp(1.6rem, 2.4vw, 2.5rem); }
+.contact .link-row .pill {
+  min-height: 3.15rem;
+  font-size: .96rem;
+  padding-inline: 1.15rem;
+}
+.contact .link-row button.copy-button {
+  background: var(--contact-accent);
+  color: #112548;
+  border-color: #132646;
+  box-shadow: inset 2px 2px #ffffff90, inset -2px -2px #1216374d, 3px 3px #111936;
+  font-weight: 650;
+}
+.contact .link-row .copy-button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--contact-accent) 78%, white);
+}
+.contact .link-row .copy-button:active { box-shadow: inset 2px 2px #12163755; }
+.copy-label { display: grid; }
+.copy-label span { grid-area: 1/1; }
+.copy-confirmation { animation: feedback-in .18s ease-out both; }
 .copy-status { color: var(--contact-text); font: .875rem var(--folio-mono); }
-.contact .link-row { gap: .75rem; }
+.copy-status:not(:empty):not(:has(.sr-only)) { margin-top: 1rem; }
 .contact .link-row a { font-weight: 600; }
 .contact .link-row a::after { content: '↗'; margin-left: .3em; transition: transform .2s; }
 .contact .link-row a:hover::after { transform: translate(2px,-2px); }
@@ -71,13 +88,17 @@
   color: var(--contact-text);
   font: 400 .875rem var(--folio-mono);
 }
-@media (max-width: 1040px) {
-  .contact-layout { grid-template-columns: 1fr; gap: 1.6rem; }
-  .contact .contact-heading h2 { font-size: clamp(2.75rem, 13vw, 5.5rem); }
-  .contact .email { font-size: clamp(.875rem, 4.7vw, 2.4rem); }
+@media (max-width: 920px) {
+  .contact .link-row:not(:empty) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+  .contact .link-row .pill { font-size: .875rem; padding-inline: .5rem; }
+  .contact .link-row button { grid-column: 1/-1; }
 }
 @media (max-width: 560px) {
-  .contact .link-row:not(:empty) { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .contact .link-row button { grid-column: 1/-1; }
-  .contact .link-row .pill { padding-inline: .65rem; }
+  .contact .footer-bar { font-size: .8rem; }
+  .contact .footer-bar span { width: 100%; }
 }

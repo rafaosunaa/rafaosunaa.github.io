@@ -187,18 +187,22 @@ function Contact() {
           <SectionTitle as="h2" effect="terminal" dot>{t('Contacto')}</SectionTitle>
         </div>
         <div className="contact-details">
-          {personal.email && <div className="email-line">
-            <span className="email">{personal.email}</span>
-            <button type="button" className="copy-button os-control" onClick={copyEmail} aria-label={t('Copiar correo')} data-tip={copied ? undefined : t('Copiar correo')}>
-              {copied ? <><Check size={19}/><span className="copy-confirmation" aria-hidden="true">{t('Copiado')}</span></> : <Copy size={19}/>}
-            </button>
-          </div>}
-          <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
+          {personal.email && <p className="email">{personal.email}</p>}
           <div className="link-row">
+            {personal.email && (
+              <button type="button" className="pill copy-button os-control" onClick={copyEmail}>
+                {copied ? <Check size={19} aria-hidden="true"/> : <Copy size={19}/>}
+                <span className="copy-label">
+                  <span style={{ visibility: copied ? 'hidden' : 'visible' }}>{t('Copiar correo')}</span>
+                  {copied && <span className="copy-confirmation">{t('Copiado')}</span>}
+                </span>
+              </button>
+            )}
             {personal.github && <a className="pill os-control" href={personal.github}><CodeXml size={17}/> GitHub</a>}
             {personal.linkedin && <a className="pill os-control" href={personal.linkedin}><BriefcaseBusiness size={17}/> LinkedIn</a>}
             <DownloadCV/>
           </div>
+          <p className="copy-status" role="status">{copied ? <span className="sr-only">{t(copyStatus)}</span> : t(copyStatus)}</p>
         </div>
       </div>
       <div className="footer-bar">
